@@ -46,6 +46,7 @@ function pool(){return BANK.map(function(q,i){q.id=i;return q}).filter(function(
  if(F.figs&&!q.img)return false;
  if(F.flag=="only"&&!q.flag)return false;if(F.flag=="no"&&q.flag)return false;return true})}
 function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+function shufQ(q){var ix=q.opts.map(function(_,k){return k});ix=shuffle(ix);var o={};for(var k in q)o[k]=q[k];o.opts=ix.map(function(j){return q.opts[j]});o.ans=ix.indexOf(q.ans);return o}
 function qhtml(q){return '<div class="src">'+esc(q.src)+' | '+CHAPT[q.bk].n.split(": ")[0]+' | '+CHAPT[q.bk].t[q.ch]+'</div>'+(q.flag?'<div class="flag"><b>راجعها مع المدرس:</b> '+esc(q.flag)+'</div>':'')+'<div class="stem">'+esc(q.stem)+'</div>'+(q.img?'<img class="fig" src="'+q.img+'" alt="">':'')}
 function filters(){var o='';
  o+='<label>الفصل<select id="fbk">';
@@ -81,7 +82,7 @@ function home(){
  $("bs").onclick=stats;$("be").onclick=essays;
  ["fbk","ft","fy","ff","fl"].forEach(function(id){$(id).onchange=function(){readF();home()}})}
 var S;var timer;
-function start(list,mode){if(!list.length){alert("مفيش أسئلة بالاختيارات دي");return}
+function start(list,mode){list=list.map(shufQ);if(!list.length){alert("مفيش أسئلة بالاختيارات دي");return}
  clearInterval(timer);S={list:list,i:0,ok:0,mode:mode,ans:[],end:Date.now()+F.min*60000};
  if(mode=="exam"){timer=setInterval(tick,1000)}show()}
 function tick(){var r=Math.max(0,S.end-Date.now());var e=$("tm");if(e)e.textContent=ar(Math.floor(r/60000))+":"+ar(("0"+Math.floor(r%60000/1000)).slice(-2));if(r<=0){clearInterval(timer);finish()}}
@@ -127,7 +128,7 @@ function essays(){var ety={};ESS.forEach(function(e){ety[e.type]=1});
    h+='<details><summary>'+ar(n)+'. '+esc(e.q)+'</summary><div class="src">'+esc(e.src)+' | '+CHAPT[e.bk].n.split(": ")[0]+' | '+(CHAPT[e.bk].t[e.ch]||"")+'</div>'+(e.img?'<img class="fig" src="'+e.img+'" alt="">':'')+'<div class="ans">'+e.a+'</div></details>'});
   $("elist").innerHTML=h||'<p>مفيش أسئلة بالاختيارات دي.</p>'}
  $("eb").onchange=draw;$("et").onchange=draw;$("hm").onclick=home;draw()}
-function paper(list){var o='<div class="noprint"><button class="btn" onclick="window.print()">طباعة</button><button class="btn sec" id="hm">رجوع</button><button class="btn sec" id="rr">امتحان جديد</button></div><div class="paper"><h1>امتحان فيزياء</h1><p>الاسم: ................ &nbsp; الدرجة: ........ / '+ar(list.length)+'</p>';
+function paper(list){list=list.map(shufQ);var o='<div class="noprint"><button class="btn" onclick="window.print()">طباعة</button><button class="btn sec" id="hm">رجوع</button><button class="btn sec" id="rr">امتحان جديد</button></div><div class="paper"><h1>امتحان فيزياء</h1><p>الاسم: ................ &nbsp; الدرجة: ........ / '+ar(list.length)+'</p>';
  list.forEach(function(q,i){o+='<div class="q"><b>'+ar(i+1)+'.</b> '+esc(q.stem)+(q.img?'<img class="fig" src="'+q.img+'" alt="">':'')+'<div>'+q.opts.map(function(t,k){return lett(q,k)+') '+esc(t)}).join(' &nbsp; ')+'</div></div>'});
  o+='<div class="pb"><h2>ورقة الإجابات</h2><p>'+list.map(function(q,i){return ar(i+1)+'-'+lett(q,q.ans)}).join(' &nbsp; ')+'</p></div></div>';
  $("app").innerHTML=o;$("hm").onclick=home;$("rr").onclick=function(){paper(shuffle(pool()).slice(0,F.n))}}
