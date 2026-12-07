@@ -73,7 +73,7 @@ function home(){
  o+='<label>مدة الامتحان التجريبي بالدقائق<input type="number" id="fm" min="5" max="180" value="'+F.min+'"></label>';
  o+='<button class="btn" id="bt">امتحان تجريبي بوقت</button><button class="btn sec" id="ba">امتحان ورقي A4 (للطباعة)</button>';
  o+='<br><button class="btn sec" id="bs">الإحصائيات</button><button class="btn sec" id="be">مقالي ('+ar(ESS.length)+')</button>';
- o+='<div class="note">الأسئلة المكتوب عليها "أسئلة الكتاب" هي أسئلة كتاب المدرسة نفسه وإجاباتها محلولة. الأسئلة المكتوب عليها "من إعداد نور" مكتوبة على شرح الكتاب، وأي سؤال فيه نقطة مش مؤكدة عليه علامة "راجعها مع المدرس". أسئلة كتاب الامتحان والتفوق هتتضاف في نسخة بعد كده.</div>';
+ o+='<div class="note">الأسئلة المكتوب عليها "أسئلة الكتاب" هي أسئلة كتاب المدرسة نفسه وإجاباتها محلولة. الأسئلة المكتوب عليها "من إعداد نور" مكتوبة على شرح الكتاب، وأي سؤال فيه نقطة مش مؤكدة عليه علامة "راجعها مع المدرس". وكل الأسئلة هنا من كتاب المدرسة ومن شرحه.</div>';
  $("app").innerHTML=o;
  $("bp").onclick=function(){readF();F.n=+$("fn").value||20;start(shuffle(pool()).slice(0,F.n),"practice")};
  $("bm").onclick=function(){var ids=Object.keys(ST.mist).map(Number);start(shuffle(ids.map(function(i){return BANK[i]})),"practice")};
