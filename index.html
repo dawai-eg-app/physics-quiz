@@ -212,4 +212,4 @@ function paper(list){var o='<div class="noprint"><button class="btn" onclick="wi
  $("app").innerHTML=o;$("hm").onclick=home;$("rr").onclick=function(){paper(shuffle(pool()).slice(0,F.n))}}
 home();
 
-</script></body></html>
+</script><script>if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(function(r){r.update()}).catch(function(){});</script></body></html>
