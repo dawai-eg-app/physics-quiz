@@ -20,7 +20,8 @@ details{background:#fff;border:1px solid #cfd8e3;border-radius:10px;margin:8px 0
 .ans{background:#eef6ee;border-radius:8px;padding:8px 12px;margin-top:8px}
 .paper{background:#fff;padding:14px}.paper .q{margin:14px 0;page-break-inside:avoid}.paper .fig{max-height:260px}
 @media print{body{background:#fff;font-size:14px}.noprint{display:none}main{padding:0}.pb{page-break-before:always}}
-</style><script src="data.js"></script><script src="figs_c1.js"></script><script src="data_c1.js"></script><script src="figs_c2.js"></script><script src="data_c2.js"></script><script src="figs_c3.js"></script><script src="data_c3.js"></script><script src="figs_c4.js"></script><script src="data_c4.js"></script><script src="figs_c5.js"></script><script src="data_c5.js"></script><script src="figs_c6.js"></script><script src="data_c6.js"></script><script src="figs_c7.js"></script><script src="data_c7.js"></script><script src="figs_c8.js"></script><script src="data_c8.js"></script></head><body><main id="app"></main>
+</style><script src="data.js"></script><script src="figs_c1.js"></script><script src="data_c1.js"></script>
+<script src="data_c1_emt.js"></script><script src="figs_c2.js"></script><script src="data_c2.js"></script><script src="figs_c3.js"></script><script src="data_c3.js"></script><script src="figs_c4.js"></script><script src="data_c4.js"></script><script src="figs_c5.js"></script><script src="data_c5.js"></script><script src="figs_c6.js"></script><script src="data_c6.js"></script><script src="figs_c7.js"></script><script src="data_c7.js"></script><script src="figs_c8.js"></script><script src="data_c8.js"></script></head><body><main id="app"></main>
 <script>
 var AR="٠١٢٣٤٥٦٧٨٩";function ar(n){return String(n).replace(/\d/g,function(d){return AR[d]})}
 var LET=["أ","ب","ج","د","هـ"];
@@ -38,7 +39,7 @@ function record(i,ok){var r=ST.res[i]||{a:0,c:0};r.a++;if(ok)r.c++;ST.res[i]=r;
  var t=today();var d=ST.days[t]||{a:0,c:0};d.a++;if(ok)d.c++;ST.days[t]=d;
  if(ST.last!==t){ST.streak=(ST.last===yest())?ST.streak+1:1;ST.last=t}
  save()}
-var TYPES=[["all","الكل"],["tf","صح وغلط"],["book","أسئلة الكتاب"],["mine","من إعداد نور"],["exam","امتحانات"]];
+var TYPES=[["all","الكل"],["tf","صح وغلط"],["book","أسئلة الكتاب"],["emt","كتاب الامتحان"],["taf","كتاب التفوق"],["mine","من إعداد نور"],["exam","امتحانات"]];
 function tmatch(q,t){if(t=="all")return true;if(t=="tf")return q.kind=="tf";return q.type==t}
 var F={bk:1,topic:0,type:"all",figs:false,flag:"all",n:20,min:30};
 function pool(){return BANK.map(function(q,i){q.id=i;return q}).filter(function(q){
