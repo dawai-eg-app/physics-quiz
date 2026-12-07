@@ -1,4 +1,4 @@
-var C='masbah-phy-v11';
+var C='masbah-phy-v12';
 var ASSETS=['./','index.html','data.js','data_c1.js','data_c2.js','data_c3.js','data_c3b.js','figs_c1.js','figs_c2.js','icon.svg','manifest.webmanifest'];
 self.addEventListener('install',function(e){self.skipWaiting();e.waitUntil(caches.open(C).then(function(c){return c.addAll(ASSETS).catch(function(){})}))});
 self.addEventListener('activate',function(e){e.waitUntil(caches.keys().then(function(k){return Promise.all(k.filter(function(x){return x!=C}).map(function(x){return caches.delete(x)}))}).then(function(){return self.clients.claim()}))});
