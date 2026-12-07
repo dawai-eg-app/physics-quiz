@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#123f6d"><title>واحة الفيزياء</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:"Traditional Arabic","Noto Naskh Arabic","Droid Arabic Naskh",Tahoma,sans-serif;background:#eef2f6;color:#222;font-size:19px;line-height:1.7}
+main{max-width:760px;margin:0 auto;padding:14px}h1{margin:.3em 0;color:#123f6d;font-size:28px}h2{color:#123f6d;font-size:22px}
+label{display:block;margin:8px 0;font-weight:700}select,input[type=number]{display:block;width:100%;font:inherit;padding:9px;margin-top:4px;border-radius:8px;border:1px solid #889;background:#fff}
+.chk{display:flex;gap:8px;align-items:center;font-weight:400;margin:6px 0}.chk input{width:22px;height:22px}
+button{font:inherit;cursor:pointer}.btn{background:#123f6d;color:#fff;border:0;border-radius:10px;padding:11px 18px;margin:6px 0 6px 8px}.btn.sec{background:#fff;color:#123f6d;border:1px solid #123f6d}.btn[disabled]{opacity:.35}
+.opt{display:flex;gap:10px;width:100%;text-align:right;background:#fff;border:2px solid #cdd;border-radius:10px;padding:10px 12px;margin:7px 0;color:#222}.opt .l{font-weight:700;color:#123f6d;min-width:1.5em}
+.opt.r{background:#dff3df;border-color:#2a7a2a}.opt.w{background:#fbdcdc;border-color:#b33}.opt.sel{border-color:#123f6d;background:#e6eef4}
+.fb{border-radius:10px;padding:10px 14px;margin:10px 0}.fb.r{background:#e8f6e8}.fb.w{background:#fdeaea}
+.bar{height:8px;background:#ddd;border-radius:4px;overflow:hidden}.bar div{height:100%;background:#123f6d}.src{color:#666;font-size:15px;margin:6px 0}
+.stem{font-size:21px;font-weight:700}.fig{max-width:100%;border:1px solid #ccd;border-radius:8px;background:#fff;margin:8px 0;display:block}
+.hud{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;background:#fff;border-radius:10px;padding:6px 12px;margin:8px 0;font-size:16px;font-weight:700;color:#123f6d}
+.flag{background:#fff3c4;border:2px solid #e0b000;border-radius:8px;padding:6px 10px;margin:8px 0;font-size:16px}.flag b{color:#8a5a00}
+.note{background:#fff3c4;padding:10px;border-radius:8px;font-size:16px;margin-top:16px}
+table.st{border-collapse:collapse;width:100%;background:#fff}table.st td,table.st th{border:1px solid #cfd8e3;padding:6px;font-size:16px}
+details{background:#fff;border:1px solid #cfd8e3;border-radius:10px;margin:8px 0;padding:8px 12px}summary{font-weight:bold;cursor:pointer}
+.ans{background:#eef6ee;border-radius:8px;padding:8px 12px;margin-top:8px}
+.paper{background:#fff;padding:14px}.paper .q{margin:14px 0;page-break-inside:avoid}.paper .fig{max-height:260px}
+@media print{body{background:#fff;font-size:14px}.noprint{display:none}main{padding:0}.pb{page-break-before:always}}
+</style><script>
+var CHAPT={
+1:{n:"الفصل الأول: التيار الكهربي وقانون أوم وقانونا كيرشوف",t:["","مقدمة: التيار الكهربي وفرق الجهد والمقاومة (ص ٣)","قانون أوم (ص ٤)","أولا: توصيل المقاومات على التوالي (ص ٤)","ثانيا: توصيل المقاومات على التوازي (ص ٦)","قانون أوم للدائرة المغلقة (ص ٨)","قانونا كيرشوف (ص ١٣)","تلخيص القوانين الأساسية (ص ١٩)","أسئلة وتمارين الفصل (ص ٢١)"]},
+2:{n:"الفصل الثاني: التأثير المغناطيسي للتيار الكهربي وأجهزة القياس الكهربي",t:["","المجال المغناطيسي لتيار في سلك مستقيم","الملف الدائري","الملف اللولبي","القوة المؤثرة على سلك يمر به تيار","تطبيقات: أجهزة القياس الكهربية"]},
+3:{n:"الفصل الثالث: الحث الكهرومغناطيسي",t:["","قاعدة لنز","دينامو التيار المتردد","المحول الكهربي","الموتور"]},
+4:{n:"الفصل الرابع: دوائر التيار المتردد",t:["","الأميتر الحراري","المفاعلة الحثية","المكثف","دائرة الرنين"]},
+5:{n:"الفصل الخامس: ازدواجية الموجة والجسيم",t:["","إشعاع الجسم الأسود","الظاهرة الكهروضوئية","ظاهرة كومبتون","الطبيعة الموجية للجسيم","المجهر الإلكتروني"]},
+6:{n:"الفصل السادس: الأطياف الذرية",t:["","مستويات الطاقة في ذرة الهيدروجين","متسلسلات بالمر وباشن","المطياف وتقدير حرارة النجوم","فروض بور"]},
+7:{n:"الفصل السابع: الليزر",t:["","الانبعاث التلقائي","الانبعاث المستحث","مكونات جهاز الليزر","الهولوجرافي","تطبيقات الليزر"]},
+8:{n:"الفصل الثامن: الإلكترونيات الحديثة",t:["","أشباه الموصلات","الفجوات","الوصلة الثنائية وتقويم التيار"]}
+};
+
+var BANK=[
+/* ===== الدرس ١: مقدمة ===== */
+{bk:1,ch:1,type:"book",src:"كتاب المدرسة ص ٢١ (أسئلة وتمارين)",stem:"عندما يمر تيار كهربي شدته 3A عبر مقطع من موصل، فإن الشحنة الكهربية التي تمر خلال دقيقة تساوى:",opts:["3 كولوم","30 كولوم","180 كولوم","0.05 كولوم"],ans:2,why:"Q = I × t = 3 × 60 = 180 كولوم."},
+{bk:1,ch:1,type:"book",src:"كتاب المدرسة ص ٢١ (أسئلة وتمارين)",stem:"فرق الجهد بالفولت المطلوب لكي يمر تيار مقداره 3A خلال مقاومة 6Ω يساوى:",opts:["2 فولت","18 فولت","0.5 فولت","9 فولت"],ans:1,why:"V = I R = 3 × 6 = 18 فولت."},
+{bk:1,ch:1,type:"book",src:"كتاب المدرسة ص ٢١ (أسئلة وتمارين)",stem:"إذا كان فرق الجهد بين طرفي مقاومة 25Ω يساوي 6V فإن شدة التيار التي تمر فيها تساوى:",opts:["150 أمبير","0.24 أمبير","4.17 أمبير","31 أمبير"],ans:1,why:"I = V / R = 6 ÷ 25 = 0.24 أمبير."},
+{bk:1,ch:1,type:"book",src:"كتاب المدرسة ص ٢١ (أسئلة وتمارين)",stem:"القوة الدافعة الكهربية تقاس بنفس وحدات قياس:",opts:["شدة التيار (الأمبير)","فرق الجهد (الفولت)","المقاومة (الأوم)","الشحنة (الكولوم)"],ans:1,why:"القوة الدافعة الكهربية هي الشغل المبذول لنقل وحدة الشحنة، فتقاس بالفولت مثل فرق الجهد."},
+{bk:1,ch:1,type:"mine",src:"من إعداد نور (شرح الكتاب ص ٣-٤)",stem:"شدة التيار الكهربي هي:",opts:["الشغل المبذول لنقل وحدة الشحنة بين نقطتين","كمية الشحنة الكهربية التي تمر عبر مقطع من الموصل في وحدة الزمن","مقاومة الموصل لمرور التيار الكهربي","فرق الجهد بين طرفي الموصل"],ans:1,why:"شدة التيار I = Q / t، أي الشحنة المارة في مقطع في وحدة الزمن، وتقاس بالأمبير = كولوم/ثانية."},
+{bk:1,ch:1,type:"mine",src:"من إعداد نور (شرح الكتاب ص ٣)",stem:"إذا بُذل شغل مقداره 12 جول لنقل شحنة 4 كولوم بين نقطتين، فإن فرق الجهد بينهما يساوى:",opts:["0.33 فولت","3 فولت","48 فولت","16 فولت"],ans:1,why:"V = W / Q = 12 ÷ 4 = 3 فولت."},
+{bk:1,ch:1,type:"mine",src:"من إعداد نور (شرح الكتاب ص ٤)",stem:"وحدة قياس المقاومة النوعية للمادة هي:",opts:["الأوم (Ω)","أوم × متر (Ω·m)","أوم لكل متر (Ω/m)","أمبير لكل متر (A/m)"],ans:1,why:"من R = ρL/A تكون ρ = RA/L، وحدتها Ω·m²  ÷ m = Ω·m."},
+{bk:1,ch:1,type:"mine",src:"من إعداد نور (شرح الكتاب ص ٤)",stem:"التوصيلية الكهربية لمادة (معامل التوصيل الكهربي) هي:",opts:["مقلوب المقاومة النوعية للمادة","نفس المقاومة النوعية للمادة","مقلوب مقاومة الموصل","حاصل ضرب المقاومة النوعية في طول الموصل"],ans:0,why:"σ = 1/ρ، وتقاس بـ Ω⁻¹·m⁻¹."},
+
+/* ===== الدرس ٢: قانون أوم ===== */
+{bk:1,ch:2,type:"mine",src:"من إعداد نور (شرح الكتاب ص ٤)",stem:"ينص قانون أوم على أن شدة التيار المار في موصل:",opts:["تتناسب طرديًا مع فرق الجهد بين طرفيه عند ثبوت درجة الحرارة","تتناسب عكسيًا مع فرق الجهد بين طرفيه","تتناسب طرديًا مع مقاومة الموصل","لا تتأثر بفرق الجهد بين طرفي الموصل"],ans:0,why:"V = I R، فعند ثبوت المقاومة (وثبوت درجة الحرارة) يكون التيار متناسبًا طرديًا مع فرق الجهد."},
+{bk:1,ch:2,type:"mine",src:"من إعداد نور (شرح الكتاب ص ٤)",stem:"إذا تضاعف فرق الجهد بين طرفي موصل ثابت المقاومة، فإن شدة التيار المار فيه:",opts:["تقل إلى النصف","تتضاعف","تظل كما هي","تزيد إلى أربعة أمثالها"],ans:1,why:"I = V/R، فمضاعفة V مع ثبوت R تضاعف I."},
+{bk:1,ch:2,type:"mine",src:"من إعداد نور (شرح الكتاب ص ٤)",stem:"سلك طوله L ومساحة مقطعه A، إذا تضاعف طوله مع ثبوت مساحة المقطع ونوع المادة، فإن مقاومته:",opts:["تقل إلى النصف","تتضاعف","تظل كما هي","تزيد إلى أربعة أمثالها"],ans:1,why:"R = ρL/A، فالمقاومة تتناسب طرديًا مع الطول."},
+{bk:1,ch:2,type:"mine",src:"من إعداد نور (شرح الكتاب ص ٤)",stem:"إذا زادت مساحة مقطع سلك إلى الضعف مع ثبوت الطول ونوع المادة، فإن مقاومته:",opts:["تقل إلى النصف","تتضاعف","تظل كما هي","تزيد أربع مرات"],ans:0,why:"R = ρL/A، فالمقاومة تتناسب عكسيًا مع مساحة المقطع."},
+{bk:1,ch:2,type:"mine",src:"من إعداد نور (شرح الكتاب ص ٤)",stem:"وحدة قياس المقاومة الكهربية هي الأوم، وهي تكافئ:",opts:["فولت / أمبير","أمبير / فولت","جول / كولوم","كولوم / ثانية"],ans:0,why:"من R = V/I تكون وحدة المقاومة فولت/أمبير = الأوم."},
+
+/* ===== الدرس ٣: التوالي ===== */
+{bk:1,ch:3,type:"book",src:"كتاب المدرسة ص ٢١ (أسئلة وتمارين)",stem:"إذا وصلت مقاومتان متساويتان كل منهما تساوي 1Ω على التوالي، فإن المقاومة المكافئة تساوى:",opts:["0.5Ω","1Ω","2Ω","4Ω"],ans:2,why:"في التوالي R = R1 + R2 = 1 + 1 = 2Ω."},
+{bk:1,ch:3,type:"book",src:"كتاب المدرسة ص ٩ (مثال محلول)",stem:"ثلاث مقاومات 25Ω و70Ω و85Ω موصلة على التوالي، فإن المقاومة المكافئة تساوى:",opts:["60Ω","180Ω","25Ω","59500Ω"],ans:1,why:"R = 25 + 70 + 85 = 180Ω (مثال الكتاب ص ٩)."},
+{bk:1,ch:3,type:"mine",src:"من إعداد نور (شرح الكتاب ص ٤-٥)",stem:"في التوصيل على التوالي:",opts:["شدة التيار ثابتة في جميع المقاومات وفرق الجهد يتوزع بينها","فرق الجهد ثابت بين جميع المقاومات والتيار يتوزع بينها","شدة التيار وفرق الجهد ثابتان","شدة التيار وفرق الجهد يتوزعان"],ans:0,why:"المقاومات على التوالي يمر بها نفس التيار، ويتوزع فرق جهد المصدر بينها."},
+{bk:1,ch:3,type:"mine",src:"من إعداد نور (شرح الكتاب ص ٥)",stem:"مجموع فروق الجهد على المقاومات المتصلة على التوالي يساوى:",opts:["فرق جهد المصدر","أكبر فرق جهد بينها","صفرًا","مقلوب فرق جهد المصدر"],ans:0,why:"V = V1 + V2 + V3 = فرق جهد المصدر."},
+
+/* ===== الدرس ٤: التوازي ===== */
+{bk:1,ch:4,type:"book",src:"كتاب المدرسة ص ٢١ (أسئلة وتمارين)",stem:"إذا وصلت المقاومتان السابقتان (كل منهما 1Ω) على التوازي، فإن المقاومة المكافئة تساوى:",opts:["0.5Ω","1Ω","2Ω","4Ω"],ans:0,why:"1/R = 1/1 + 1/1 = 2، إذن R = 0.5Ω."},
+{bk:1,ch:4,type:"book",src:"كتاب المدرسة ص ١١ (مثال محلول)",stem:"مقاومتان 3Ω و6Ω موصلتان على التوازي، فإن المقاومة المكافئة تساوى:",opts:["9Ω","2Ω","4.5Ω","1.5Ω"],ans:1,why:"R = (3×6)/(3+6) = 18/9 = 2Ω (مثال الكتاب ص ١١)."},
+{bk:1,ch:4,type:"mine",src:"من إعداد نور (شرح الكتاب ص ٦-٨)",stem:"المقاومة المكافئة لمجموعة مقاومات متصلة على التوازي تكون:",opts:["أقل من أصغر مقاومة في المجموعة","أكبر من أكبر مقاومة في المجموعة","مساوية لمتوسط المقاومات","مساوية لمجموع المقاومات"],ans:0,why:"في التوازي تزيد مسار مرور التيار، فتكون المقاومة المكافئة أقل من أصغر مقاومة."},
+{bk:1,ch:4,type:"mine",src:"من إعداد نور (شرح الكتاب ص ٦-٨)",stem:"في التوصيل على التوازي:",opts:["فرق الجهد ثابت بين جميع المقاومات والتيار يتوزع بينها","شدة التيار ثابتة في جميع المقاومات وفرق الجهد يتوزع","شدة التيار وفرق الجهد ثابتان","شدة التيار وفرق الجهد يتوزعان"],ans:0,why:"كل مقاومة موصولة بين نفس النقطتين، ففرق الجهد واحد، ويتوزع التيار بحسب المقاومة."},
+{bk:1,ch:4,type:"book",src:"كتاب المدرسة ص ٢٢ (اختر الإجابة الصحيحة)",stem:"وصلت أربع لمبات مقاومة كل منها 6Ω على التوازي ثم وصلت المجموعة ببطارية 12V ذات مقاومة داخلية مهملة. المقاومة الكلية للمبات الأربع تساوى:",opts:["2/3 Ω","24 Ω","3/2 Ω","6 Ω","12 Ω"],ans:2,why:"R = 6/4 = 1.5 = 3/2 Ω."},
+
+/* ===== الدرس ٥: الدائرة المغلقة ===== */
+{bk:1,ch:5,type:"mine",src:"من إعداد نور (شرح الكتاب ص ٨)",stem:"شدة التيار المار في دائرة مغلقة تحتوي بطارية قوتها الدافعة VB ومقاومتها الداخلية r ومقاومة خارجية R تساوى:",opts:["VB / R","VB / r","VB / (R + r)","(R + r) / VB"],ans:2,why:"I = VB/(R + r)، لأن المقاومة الكلية للدائرة هي R + r."},
+{bk:1,ch:5,type:"mine",src:"من إعداد نور (شرح الكتاب ص ٨)",stem:"بطارية قوتها الدافعة الكهربية 12V ومقاومتها الداخلية 1Ω موصولة بمقاومة خارجية 5Ω. شدة التيار المار في الدائرة تساوى:",opts:["12 أمبير","2.4 أمبير","2 أمبير","0.5 أمبير"],ans:2,why:"I = VB/(R+r) = 12/(5+1) = 2 أمبير."},
+{bk:1,ch:5,type:"mine",src:"من إعداد نور (شرح الكتاب ص ٨)",stem:"في السؤال السابق، فرق الجهد بين قطبي البطارية يساوى:",opts:["12 فولت","10 فولت","2 فولت","6 فولت"],ans:1,why:"V = VB − I r = 12 − (2 × 1) = 10 فولت، أو V = I R = 2 × 5 = 10 فولت."},
+{bk:1,ch:5,type:"mine",src:"من إعداد نور (شرح الكتاب ص ٨)",stem:"فرق الجهد بين قطبي بطارية يمر بها تيار يساوى:",opts:["القوة الدافعة الكهربية زائد الجهد المفقود داخلها","القوة الدافعة الكهربية ناقص الجهد المفقود داخلها (I r)","القوة الدافعة الكهربية مضروبة في المقاومة الداخلية","صفرًا دائمًا"],ans:1,why:"V = VB − I r، أي أن فرق الجهد يقل عن القوة الدافعة بمقدار الجهد المفقود داخل البطارية."},
+{bk:1,ch:5,type:"mine",src:"من إعداد نور (شرح الكتاب ص ٩)",stem:"عندما تكون الدائرة مفتوحة (المقاومة الخارجية لانهائية)، فإن فرق الجهد بين قطبي البطارية:",opts:["يساوى صفرًا","يساوى القوة الدافعة الكهربية للبطارية تقريبًا","يساوى نصف القوة الدافعة","يساوى الجهد المفقود داخلها"],ans:1,why:"عند I = 0 لا يوجد جهد مفقود داخل البطارية، فيكون V = VB."},
+
+/* ===== الدرس ٦: كيرشوف ===== */
+{bk:1,ch:6,type:"mine",src:"من إعداد نور (شرح الكتاب ص ١٣)",stem:"القانون الأول لكيرشوف يعبر عن:",opts:["قانون حفظ الشحنة الكهربية","قانون حفظ الطاقة","قانون أوم","قانون بقاء الكتلة"],ans:0,why:"مجموع التيارات الداخلة إلى نقطة = مجموع التيارات الخارجة منها، وهو تعبير عن حفظ الشحنة."},
+{bk:1,ch:6,type:"mine",src:"من إعداد نور (شرح الكتاب ص ١٣)",stem:"القانون الثاني لكيرشوف يعبر عن:",opts:["قانون حفظ الشحنة الكهربية","قانون حفظ الطاقة","قانون أوم","قانون حفظ كمية الحركة"],ans:1,why:"مجموع فروق الجهد في أي مسار مغلق = صفر، وهو تعبير عن حفظ الطاقة."},
+{bk:1,ch:6,type:"book",src:"كتاب المدرسة ص ١٣ (مثال محلول)",stem:"عند نقطة تفرع، التيارات الداخلة إليها 2A و4A و5A، والتيارات الخارجة منها 8A وتيار مجهول I. فإن I تساوى:",opts:["3 أمبير داخلة إلى النقطة","3 أمبير خارجة من النقطة","11 أمبير خارجة من النقطة","19 أمبير داخلة إلى النقطة"],ans:1,why:"ΣIin = ΣIout: 2 + 4 + 5 = 8 + I، إذن I = 3 أمبير خارجة من النقطة."},
+{bk:1,ch:6,type:"mine",src:"من إعداد نور (شرح الكتاب ص ١٣-١٤)",stem:"مجموع فروق الجهد في أي مسار مغلق داخل دائرة كهربية يساوى:",opts:["صفرًا","فرق جهد المصدر","مجموع المقاومات","شدة التيار الكلي"],ans:0,why:"هذا نص القانون الثاني لكيرشوف: ΣV = 0 في أي مسار مغلق."},
+
+/* ===== الدرس ٧: تلخيص ===== */
+{bk:1,ch:7,type:"mine",src:"من إعداد نور (تلخيص الكتاب ص ١٩)",stem:"قانون توصيل المقاومات على التوازي هو:",opts:["R = R1 + R2 + R3","1/R = 1/R1 + 1/R2 + 1/R3","R = R1 × R2 × R3","1/R = R1 + R2 + R3"],ans:1,why:"مقلوب المقاومة المكافئة يساوي مجموع مقلوب المقاومات."},
+{bk:1,ch:7,type:"mine",src:"من إعداد نور (تلخيص الكتاب ص ١٩)",stem:"إذا كانت جميع المقاومات المكونة للمجموعة متساوية وقيمة كل منها R وعددها N وموصلة على التوازي، فإن المقاومة المكافئة تساوى:",opts:["N R","R / N","N / R","R + N"],ans:1,why:"1/R̄ = N/R، إذن R̄ = R/N."},
+{bk:1,ch:7,type:"mine",src:"من إعداد نور (تلخيص الكتاب ص ١٩)",stem:"العلاقة الصحيحة للمقاومة بدلالة المقاومة النوعية هي:",opts:["R = ρ A / L","R = ρ L / A","R = ρ L A","R = L / (ρ A)"],ans:1,why:"R = ρL/A حيث L الطول وA مساحة المقطع."},
+
+/* ===== الدرس ٨: أسئلة الفصل (اختر) ===== */
+{bk:1,ch:8,type:"book",src:"كتاب المدرسة ص ٢٢ (اختر الإجابة الصحيحة)",stem:"وصلت أربع لمبات مقاومة كل منها 6Ω على التوازي ثم وصلت المجموعة ببطارية 12V ذات مقاومة داخلية مهملة. التيار المار بالبطارية يساوى:",opts:["8 أمبير","6 أمبير","4 أمبير","2 أمبير","0 أمبير"],ans:0,why:"R = 1.5Ω، إذن I = V/R = 12 ÷ 1.5 = 8 أمبير."},
+{bk:1,ch:8,type:"book",src:"كتاب المدرسة ص ٢٢ (اختر الإجابة الصحيحة)",stem:"في نفس الدائرة (أربع لمبات 6Ω على التوازي وبطارية 12V)، الشحنة الكلية التي تترك البطارية في 10s تكون:",opts:["80 كولوم","60 كولوم","40 كولوم","20 كولوم","صفر"],ans:0,why:"Q = I t = 8 × 10 = 80 كولوم."},
+{bk:1,ch:8,type:"book",src:"كتاب المدرسة ص ٢٢ (اختر الإجابة الصحيحة)",stem:"في نفس الدائرة، شدة التيار المار بكل لمبة تساوى:",opts:["2/3 أمبير","8 أمبير","1 أمبير","2 أمبير","1.5 أمبير"],ans:3,why:"التيار الكلي 8A يتوزع بالتساوي على 4 لمبات متساوية: 8 ÷ 4 = 2 أمبير لكل لمبة."},
+{bk:1,ch:8,type:"book",src:"كتاب المدرسة ص ٢٢ (اختر الإجابة الصحيحة)",stem:"في نفس الدائرة، فرق الجهد بين طرفي كل لمبة يساوى:",opts:["3 فولت","12 فولت","6 فولت","2 فولت","4 فولت"],ans:1,why:"اللمبات على التوازي مع البطارية، ففرق الجهد بين طرفي كل لمبة يساوي جهد البطارية 12 فولت."},
+{bk:1,ch:8,type:"book",src:"كتاب المدرسة ص ٢٢ (اختر الإجابة الصحيحة)",stem:"إذا وصلت اللمبات الأربع (كل منها 6Ω) على التوالي، تكون مقاومتها الكلية:",opts:["2/3 Ω","24 Ω","3/2 Ω","6 Ω","12 Ω"],ans:1,why:"في التوالي R = 4 × 6 = 24Ω."}
+];
+
+var ESS=[
+{bk:1,ch:3,type:"علل",src:"كتاب المدرسة ص ٢٣ (أسئلة المقال)",q:"اشرح كيف يمكن إثبات أن المقاومة المكافئة لثلاث مقاومات متصلة معًا على التوالي تساوي مجموعها.",a:"<p>نوصل الثلاث مقاومات على التوالي بمصدر وبأميتر وفولتميتر. نقيس شدة التيار I (وهي واحدة في المقاومات الثلاث) وفرق الجهد الكلي V بين طرفي المجموعة، وكذلك فرق الجهد على كل مقاومة V1 وV2 وV3.</p><p>نجد أن V = V1 + V2 + V3. وبقانون أوم: V = I R̄ وV1 = I R1 وV2 = I R2 وV3 = I R3.</p><p>إذن I R̄ = I (R1 + R2 + R3)، وبقسمة الطرفين على I: R̄ = R1 + R2 + R3.</p>"},
+{bk:1,ch:4,type:"علل",src:"كتاب المدرسة ص ٢٣ (أسئلة المقال)",q:"اشرح كيف تثبت أن مقلوب المقاومة المكافئة لثلاث مقاومات متصلة على التوازي تساوي مجموع مقلوب المقاومات الثلاث.",a:"<p>نوصل المقاومات الثلاث على التوازي بمصدر، ونقيس فرق الجهد V بين طرفي المجموعة (وهو واحد لكل مقاومة)، والتيار الكلي I والتيار في كل مقاومة I1 وI2 وI3.</p><p>نجد أن I = I1 + I2 + I3، وبقانون أوم: I = V/R̄ وI1 = V/R1 وI2 = V/R2 وI3 = V/R3.</p><p>إذن V/R̄ = V/R1 + V/R2 + V/R3، وبقسمة الطرفين على V: 1/R̄ = 1/R1 + 1/R2 + 1/R3.</p>"},
+{bk:1,ch:2,type:"علل",src:"كتاب المدرسة ص ٢٣ (أسئلة المقال)",q:"ما هي العوامل التي تتوقف عليها مقاومة موصل؟",a:"<p>من العلاقة R = ρL/A تتوقف مقاومة الموصل على:</p><p>١- نوع مادة الموصل (المقاومة النوعية ρ).<br>٢- طول الموصل L: تتناسب المقاومة طرديًا معه.<br>٣- مساحة مقطع الموصل A: تتناسب المقاومة عكسيًا معها.<br>٤- درجة حرارة الموصل (لأن المقاومة النوعية تتغير بها).</p>"},
+{bk:1,ch:4,type:"علل",src:"من إعداد نور (شرح الكتاب ص ٦-٨)",q:"علل: لا يمكن أن تكون المقاومة المكافئة لمجموعة مقاومات متصلة على التوازي أكبر من أصغر مقاومة في المجموعة.",a:"<p>لأن التوصيل على التوازي يزيد مسارات مرور التيار الكهربي، فتزيد سهولة مرور التيار، أي تقل المقاومة. وكل مقاومة إضافية على التوازي تفتح مسارًا جديدًا للتيار، فتكون المقاومة المكافئة أقل من أصغر مقاومة في المجموعة.</p>"},
+{bk:1,ch:1,type:"علل",src:"من إعداد نور (شرح الكتاب ص ٣)",q:"علل: تقاس القوة الدافعة الكهربية بنفس وحدات قياس فرق الجهد.",a:"<p>لأن القوة الدافعة الكهربية هي الشغل المبذول لنقل وحدة الشحنة داخل المصدر، وفرق الجهد هو الشغل المبذول لنقل وحدة الشحنة بين نقطتين. وبما أن كليهما شغل مقسومًا على شحنة، فكلاهما يقاس بالفولت (جول/كولوم).</p>"},
+{bk:1,ch:6,type:"علل",src:"من إعداد نور (شرح الكتاب ص ١٣)",q:"اذكر نص قانوني كيرشوف.",a:"<p><b>القانون الأول:</b> مجموع التيارات الكهربية الداخلة إلى نقطة تفرع يساوي مجموع التيارات الخارجة منها (تعبير عن قانون حفظ الشحنة الكهربية): ΣIin = ΣIout.</p><p><b>القانون الثاني:</b> مجموع فروق الجهد في أي مسار مغلق داخل الدائرة يساوي صفرًا (تعبير عن قانون حفظ الطاقة): ΣV = 0.</p>"},
+{bk:1,ch:5,type:"علل",src:"من إعداد نور (شرح الكتاب ص ٨)",q:"علل: يزداد فرق الجهد بين قطبي البطارية عند نقصان شدة التيار المار في الدائرة.",a:"<p>لأن V = VB − I r. فعندما تقل شدة التيار I يقل الجهد المفقود داخل البطارية (I r)، وبالتالي يقترب فرق الجهد بين القطبين من القوة الدافعة الكهربية VB.</p>"},
+{bk:1,ch:3,type:"قارن",src:"من إعداد نور (شرح الكتاب ص ٤-٨)",q:"قارن بين التوصيل على التوالي والتوصيل على التوازي.",a:"<p><b>شدة التيار:</b> في التوالي ثابتة في جميع المقاومات، وفي التوازي تتوزع بينها.</p><p><b>فرق الجهد:</b> في التوالي يتوزع بين المقاومات، وفي التوازي ثابت بين جميعها.</p><p><b>المقاومة المكافئة:</b> في التوالي تساوي مجموع المقاومات (أكبر من أكبر مقاومة)، وفي التوازي مقلوبها يساوي مجموع المقلوبات (أقل من أصغر مقاومة).</p>"}
+];
+
+</script></head><body><main id="app"></main>
+<script>
+var AR="٠١٢٣٤٥٦٧٨٩";function ar(n){return String(n).replace(/\d/g,function(d){return AR[d]})}
+var LET=["أ","ب","ج","د","هـ"];
+function lett(q,k){return q.kind=="tf"?(k==0?"✓":"✗"):LET[k]}
+var $=function(id){return document.getElementById(id)};
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;")}
+function today(){var d=new Date();return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate()}
+function yest(){var d=new Date(Date.now()-864e5);return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate()}
+var LS="waha_phy_v1",ST;
+function load(){try{ST=JSON.parse(localStorage.getItem(LS))||{}}catch(e){ST={}}ST.res=ST.res||{};ST.mist=ST.mist||{};ST.days=ST.days||{};ST.streak=ST.streak||0;ST.last=ST.last||"";}
+function save(){try{localStorage.setItem(LS,JSON.stringify(ST))}catch(e){}}
+load();
+function record(i,ok){var r=ST.res[i]||{a:0,c:0};r.a++;if(ok)r.c++;ST.res[i]=r;
+ if(ok)delete ST.mist[i];else ST.mist[i]=1;
+ var t=today();var d=ST.days[t]||{a:0,c:0};d.a++;if(ok)d.c++;ST.days[t]=d;
+ if(ST.last!==t){ST.streak=(ST.last===yest())?ST.streak+1:1;ST.last=t}
+ save()}
+var TYPES=[["all","الكل"],["tf","صح وغلط"],["book","أسئلة الكتاب"],["mine","من إعداد نور"],["exam","امتحانات"]];
+function tmatch(q,t){if(t=="all")return true;if(t=="tf")return q.kind=="tf";return q.type==t}
+var F={bk:1,topic:0,type:"all",figs:false,flag:"all",n:20,min:30};
+function pool(){return BANK.map(function(q,i){q.id=i;return q}).filter(function(q){
+ if(F.bk&&q.bk!=F.bk)return false;if(F.topic&&q.ch!=F.topic)return false;if(!tmatch(q,F.type))return false;
+ if(F.figs&&!q.img)return false;
+ if(F.flag=="only"&&!q.flag)return false;if(F.flag=="no"&&q.flag)return false;return true})}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+function qhtml(q){return '<div class="src">'+esc(q.src)+' | '+CHAPT[q.bk].n.split(": ")[0]+' | '+CHAPT[q.bk].t[q.ch]+'</div>'+(q.flag?'<div class="flag"><b>راجعها مع المدرس:</b> '+esc(q.flag)+'</div>':'')+'<div class="stem">'+esc(q.stem)+'</div>'+(q.img?'<img class="fig" src="'+q.img+'" alt="">':'')}
+function filters(){var o='';
+ o+='<label>الفصل<select id="fbk">';
+ var avail={};BANK.forEach(function(q){avail[q.bk]=1});
+ for(var b=1;b<=8;b++)if(avail[b])o+='<option value="'+b+'"'+(F.bk==b?' selected':'')+'>'+CHAPT[b].n+'</option>';
+ o+='</select></label>';
+ o+='<label>الدرس<select id="ft"><option value="0">كل الدروس</option>';
+ if(F.bk){var ts=CHAPT[F.bk].t;for(var i=1;i<ts.length;i++)o+='<option value="'+i+'"'+(F.topic==i?' selected':'')+'>'+ts[i]+'</option>'}
+ o+='</select></label>';
+ o+='<label>نوع الأسئلة<select id="fy">';TYPES.forEach(function(t){o+='<option value="'+t[0]+'"'+(F.type==t[0]?' selected':'')+'>'+t[1]+'</option>'});o+='</select></label>';
+ o+='<label class="chk"><input type="checkbox" id="ff"'+(F.figs?' checked':'')+'> أسئلة الرسومات فقط</label>';
+ o+='<label>أسئلة "راجعها مع المدرس"<select id="fl"><option value="all"'+(F.flag=="all"?' selected':'')+'>اعرضها مع الباقي</option><option value="no"'+(F.flag=="no"?' selected':'')+'>اخفيها</option><option value="only"'+(F.flag=="only"?' selected':'')+'>هي بس</option></select></label>';
+ return o}
+function readF(){if(!$("ft"))return;var nb=+$("fbk").value;if(nb!=F.bk){F.bk=nb;F.topic=0}else F.topic=+$("ft").value;F.type=$("fy").value;F.figs=$("ff").checked;F.flag=$("fl").value}
+function home(){
+ var p=pool(),nm=Object.keys(ST.mist).length;var d=ST.days[today()]||{a:0,c:0};
+ var o='<h1>واحة الفيزياء</h1><p>'+ar(BANK.length)+' سؤال على الفصل الأول (التيار الكهربي وقانون أوم وقانونا كيرشوف)، ومعاهم أسئلة مقالي. باقي الفصول هتتضاف بالترتيب.</p>';
+ o+='<div class="hud"><span>🔥 أيام متتالية: '+ar(ST.streak)+'</span><span>اليوم: '+ar(d.a)+' سؤال، '+ar(d.c)+' صح'+(d.a?' ('+ar(Math.round(100*d.c/d.a))+'٪)':'')+'</span></div>';
+ o+=filters();
+ o+='<p>الأسئلة المطابقة: <b>'+ar(p.length)+'</b></p>';
+ o+='<label>عدد الأسئلة<input type="number" id="fn" min="1" max="100" value="'+F.n+'"></label>';
+ o+='<button class="btn" id="bp">تدريب</button><button class="btn sec" id="bm"'+(nm?'':' disabled')+'>أخطائي ('+ar(nm)+')</button>';
+ o+='<label>مدة الامتحان التجريبي بالدقائق<input type="number" id="fm" min="5" max="180" value="'+F.min+'"></label>';
+ o+='<button class="btn" id="bt">امتحان تجريبي بوقت</button><button class="btn sec" id="ba">امتحان ورقي A4 (للطباعة)</button>';
+ o+='<br><button class="btn sec" id="bs">الإحصائيات</button><button class="btn sec" id="be">مقالي ('+ar(ESS.length)+')</button>';
+ o+='<div class="note">الأسئلة المكتوب عليها "أسئلة الكتاب" هي أسئلة كتاب المدرسة نفسه وإجاباتها محلولة. الأسئلة المكتوب عليها "من إعداد نور" مكتوبة على شرح الكتاب، وأي سؤال فيه نقطة مش مؤكدة عليه علامة "راجعها مع المدرس". أسئلة كتاب الامتحان والتفوق هتتضاف في نسخة بعد كده.</div>';
+ $("app").innerHTML=o;
+ $("bp").onclick=function(){readF();F.n=+$("fn").value||20;start(shuffle(pool()).slice(0,F.n),"practice")};
+ $("bm").onclick=function(){var ids=Object.keys(ST.mist).map(Number);start(shuffle(ids.map(function(i){return BANK[i]})),"practice")};
+ $("bt").onclick=function(){readF();F.n=+$("fn").value||20;F.min=+$("fm").value||30;start(shuffle(pool()).slice(0,F.n),"exam")};
+ $("ba").onclick=function(){readF();F.n=+$("fn").value||20;paper(shuffle(pool()).slice(0,F.n))};
+ $("bs").onclick=stats;$("be").onclick=essays;
+ ["fbk","ft","fy","ff","fl"].forEach(function(id){$(id).onchange=function(){readF();home()}})}
+var S;var timer;
+function start(list,mode){if(!list.length){alert("مفيش أسئلة بالاختيارات دي");return}
+ clearInterval(timer);S={list:list,i:0,ok:0,mode:mode,ans:[],end:Date.now()+F.min*60000};
+ if(mode=="exam"){timer=setInterval(tick,1000)}show()}
+function tick(){var r=Math.max(0,S.end-Date.now());var e=$("tm");if(e)e.textContent=ar(Math.floor(r/60000))+":"+ar(("0"+Math.floor(r%60000/1000)).slice(-2));if(r<=0){clearInterval(timer);finish()}}
+function show(){var q=S.list[S.i];var ex=S.mode=="exam";
+ var o='<div class="hud"><span>سؤال '+ar(S.i+1)+' من '+ar(S.list.length)+'</span>'+(ex?'<span>⏱ <b id="tm"></b></span>':'<span>صح: '+ar(S.ok)+'</span>')+'</div><div class="bar"><div style="width:'+(100*S.i/S.list.length)+'%"></div></div>';
+ o+=qhtml(q);
+ q.opts.forEach(function(t,k){o+='<button class="opt" data-k="'+k+'"><span class="l">'+lett(q,k)+'</span><span>'+esc(t)+'</span></button>'});
+ o+='<div id="fb"></div><div><button class="btn" id="nx" disabled>'+(S.i+1<S.list.length?'التالي':'النتيجة')+'</button><button class="btn sec" id="qt">خروج</button></div>';
+ $("app").innerHTML=o;if(ex)tick();
+ var bs=document.querySelectorAll(".opt");
+ for(var j=0;j<bs.length;j++)bs[j].onclick=function(){pick(+this.getAttribute("data-k"))};
+ $("qt").onclick=function(){clearInterval(timer);home()};
+ $("nx").onclick=function(){S.i++;if(S.i<S.list.length)show();else finish()}}
+function pick(k){var q=S.list[S.i];var ex=S.mode=="exam";if(S.ans[S.i]!==undefined&&!ex)return;
+ S.ans[S.i]=k;var bs=document.querySelectorAll(".opt");
+ if(ex){for(var j=0;j<bs.length;j++)bs[j].className="opt"+(j==k?" sel":"");$("nx").disabled=false;return}
+ var ok=k==q.ans;if(ok)S.ok++;record(q.id,ok);
+ for(var j=0;j<bs.length;j++){if(j==q.ans)bs[j].className="opt r";else if(j==k)bs[j].className="opt w"}
+ $("fb").innerHTML='<div class="fb '+(ok?'r':'w')+'"><b>'+(ok?'صح، ممتاز 👏':'غلط. الصح: '+lett(q,q.ans))+'</b><p>'+esc(q.why||"")+'</p></div>';$("nx").disabled=false}
+function finish(){clearInterval(timer);var ex=S.mode=="exam";var wrong=[];
+ if(ex){S.ok=0;S.list.forEach(function(q,i){var ok=S.ans[i]===q.ans;if(ok)S.ok++;record(q.id,ok);if(!ok)wrong.push(i)})}
+ var pct=Math.round(100*S.ok/S.list.length);
+ var o='<h1>النتيجة</h1><div class="hud"><span>'+ar(S.ok)+' من '+ar(S.list.length)+'</span><span>'+ar(pct)+'٪</span></div>';
+ if(ex){o+='<h2>مراجعة الأخطاء والأسئلة المتروكة</h2>';wrong.forEach(function(i){var q=S.list[i];o+='<div class="fb w">'+qhtml(q)+'<p>إجابتك: '+(S.ans[i]===undefined?'متروك':lett(q,S.ans[i]))+' | الصح: <b>'+lett(q,q.ans)+' '+esc(q.opts[q.ans])+'</b></p><p>'+esc(q.why||"")+'</p></div>'})}
+ o+='<button class="btn" id="hm">الرئيسية</button>';$("app").innerHTML=o;$("hm").onclick=home}
+function stats(){var rows={};var tot={a:0,c:0};
+ BANK.forEach(function(q,i){var r=ST.res[i];if(!r)return;var k=q.bk*10+q.ch;var t=rows[k]||(rows[k]={a:0,c:0});t.a+=r.a;t.c+=r.c;tot.a+=r.a;tot.c+=r.c});
+ var o='<h1>الإحصائيات</h1><div class="hud"><span>🔥 أيام متتالية: '+ar(ST.streak)+'</span><span>الدقة الكلية: '+(tot.a?ar(Math.round(100*tot.c/tot.a))+'٪':'-')+'</span></div><table class="st"><tr><th>الدرس</th><th>محاولات</th><th>صح</th><th>الدقة</th></tr>';
+ for(var b=1;b<=8;b++){if(!CHAPT[b])continue;var ts=CHAPT[b].t;
+  for(var t=1;t<ts.length;t++){var r=rows[b*10+t]||{a:0,c:0};o+='<tr><td>'+CHAPT[b].n.split(": ")[0]+' | '+ts[t]+'</td><td>'+ar(r.a)+'</td><td>'+ar(r.c)+'</td><td>'+(r.a?ar(Math.round(100*r.c/r.a))+'٪':'-')+'</td></tr>'}}
+ o+='</table><p>أخطاء لسه محتاجة مراجعة: '+ar(Object.keys(ST.mist).length)+'</p><button class="btn" id="hm">رجوع</button><button class="btn sec" id="rs">مسح كل التقدم</button>';
+ $("app").innerHTML=o;$("hm").onclick=home;$("rs").onclick=function(){if(confirm("متأكد؟ هيتمسح كل التقدم")){ST={res:{},mist:{},days:{},streak:0,last:""};save();home()}}}
+function essays(){var ety={};ESS.forEach(function(e){ety[e.type]=1});
+ var o='<h1>مقالي</h1><p>اقرا السؤال واكتب إجابتك في ورقة الأول، وبعدين افتح الإجابة النموذجية وقارن. الإجابات النموذجية من إعداد نور على شرح الكتاب، مش من مفتاح رسمي.</p>';
+ o+='<label>الفصل<select id="eb">';var av={};ESS.forEach(function(e){av[e.bk]=1});
+ for(var b=1;b<=8;b++)if(av[b])o+='<option value="'+b+'">'+CHAPT[b].n+'</option>';
+ o+='</select></label><label>نوع السؤال<select id="et"><option value="">الكل</option>';
+ Object.keys(ety).forEach(function(t){o+='<option value="'+esc(t)+'">'+esc(t)+'</option>'});
+ o+='</select></label><div id="elist"></div><button class="btn" id="hm">رجوع</button>';
+ $("app").innerHTML=o;
+ function draw(){var bk=+$("eb").value,ty=$("et").value;var h='';var n=0;
+  ESS.forEach(function(e){if(bk&&e.bk!=bk)return;if(ty&&e.type!=ty)return;n++;
+   h+='<details><summary>'+ar(n)+'. '+esc(e.q)+'</summary><div class="src">'+esc(e.src)+' | '+CHAPT[e.bk].n.split(": ")[0]+' | '+(CHAPT[e.bk].t[e.ch]||"")+'</div>'+(e.img?'<img class="fig" src="'+e.img+'" alt="">':'')+'<div class="ans">'+e.a+'</div></details>'});
+  $("elist").innerHTML=h||'<p>مفيش أسئلة بالاختيارات دي.</p>'}
+ $("eb").onchange=draw;$("et").onchange=draw;$("hm").onclick=home;draw()}
+function paper(list){var o='<div class="noprint"><button class="btn" onclick="window.print()">طباعة</button><button class="btn sec" id="hm">رجوع</button><button class="btn sec" id="rr">امتحان جديد</button></div><div class="paper"><h1>امتحان فيزياء</h1><p>الاسم: ................ &nbsp; الدرجة: ........ / '+ar(list.length)+'</p>';
+ list.forEach(function(q,i){o+='<div class="q"><b>'+ar(i+1)+'.</b> '+esc(q.stem)+(q.img?'<img class="fig" src="'+q.img+'" alt="">':'')+'<div>'+q.opts.map(function(t,k){return lett(q,k)+') '+esc(t)}).join(' &nbsp; ')+'</div></div>'});
+ o+='<div class="pb"><h2>ورقة الإجابات</h2><p>'+list.map(function(q,i){return ar(i+1)+'-'+lett(q,q.ans)}).join(' &nbsp; ')+'</p></div></div>';
+ $("app").innerHTML=o;$("hm").onclick=home;$("rr").onclick=function(){paper(shuffle(pool()).slice(0,F.n))}}
+home();
+
+</script></body></html>
