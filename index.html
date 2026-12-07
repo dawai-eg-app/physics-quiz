@@ -64,7 +64,7 @@ function readF(){if(!$("ft"))return;var nb=+$("fbk").value;if(nb!=F.bk){F.bk=nb;
 function chlist(){var av={};BANK.forEach(function(q){av[q.bk]=1});var a=Object.keys(av).map(Number).sort();if(a.length<=1)return " على "+CHAPT[a[0]].n.split(": ")[0];return " على "+a.map(function(b){return CHAPT[b].n.split(": ")[0]}).join(" و ")}
 function home(){
  var p=pool(),nm=Object.keys(ST.mist).length;var d=ST.days[today()]||{a:0,c:0};
- var o='<h1>مصباح الفيزياء</h1><p>'+ar(BANK.length)+' سؤال و'+ar(ESS.length)+' سؤال مقالي'+(chlist())+'. باقي الفصول هتتضاف بالترتيب.</p>';
+ var o='<h1>مصباح الفيزياء</h1><p>'+ar(BANK.length)+' سؤال و'+ar(ESS.length)+' سؤال مقالي'+(chlist())+'. كل فصول الكتاب الثمانية متاحة.</p>';
  o+='<div class="hud"><span>🔥 أيام متتالية: '+ar(ST.streak)+'</span><span>اليوم: '+ar(d.a)+' سؤال، '+ar(d.c)+' صح'+(d.a?' ('+ar(Math.round(100*d.c/d.a))+'٪)':'')+'</span></div>';
  o+=filters();
  o+='<p>الأسئلة المطابقة: <b>'+ar(p.length)+'</b></p>';
