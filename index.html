@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#123f6d"><title>واحة الفيزياء</title>
+<meta name="theme-color" content="#123f6d"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/svg+xml" href="icon.svg"><link rel="apple-touch-icon" href="icon.svg"><title>مصباح الفيزياء</title>
 <style>
 *{box-sizing:border-box}body{margin:0;font-family:"Traditional Arabic","Noto Naskh Arabic","Droid Arabic Naskh",Tahoma,sans-serif;background:#eef2f6;color:#222;font-size:19px;line-height:1.7}
 main{max-width:760px;margin:0 auto;padding:14px}h1{margin:.3em 0;color:#123f6d;font-size:28px}h2{color:#123f6d;font-size:22px}
@@ -142,7 +142,7 @@ function filters(){var o='';
 function readF(){if(!$("ft"))return;var nb=+$("fbk").value;if(nb!=F.bk){F.bk=nb;F.topic=0}else F.topic=+$("ft").value;F.type=$("fy").value;F.figs=$("ff").checked;F.flag=$("fl").value}
 function home(){
  var p=pool(),nm=Object.keys(ST.mist).length;var d=ST.days[today()]||{a:0,c:0};
- var o='<h1>واحة الفيزياء</h1><p>'+ar(BANK.length)+' سؤال على الفصل الأول (التيار الكهربي وقانون أوم وقانونا كيرشوف)، ومعاهم أسئلة مقالي. باقي الفصول هتتضاف بالترتيب.</p>';
+ var o='<h1>مصباح الفيزياء</h1><p>'+ar(BANK.length)+' سؤال على الفصل الأول (التيار الكهربي وقانون أوم وقانونا كيرشوف)، ومعاهم أسئلة مقالي. باقي الفصول هتتضاف بالترتيب.</p>';
  o+='<div class="hud"><span>🔥 أيام متتالية: '+ar(ST.streak)+'</span><span>اليوم: '+ar(d.a)+' سؤال، '+ar(d.c)+' صح'+(d.a?' ('+ar(Math.round(100*d.c/d.a))+'٪)':'')+'</span></div>';
  o+=filters();
  o+='<p>الأسئلة المطابقة: <b>'+ar(p.length)+'</b></p>';
