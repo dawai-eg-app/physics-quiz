@@ -273,3 +273,7 @@ Answer grid for this section is complete on printed ٥٤ (`k2-055.png`, block «
   q8 uniform field into the page + a wire carrying I, points A, E, C, D: order by distance from the wire (needs the figure geometry to fix the order).
   q9 two parallel wires 0.5 m apart, same direction, 3I and I: 3I/r = I/(0.5−r) → r = 0.375 m from the 3I wire = **0.125 m from the weaker wire** (option أ if Y is the 1I wire).
 - Lesson 2 also has its own MCQ grid of 41 rows on printed ٥٤ («إجابات الفصل الثاني — الدرس الثاني — أولًا: أسئلة الاختيار من متعدد») — so the lesson-2 MCQ set runs ١-٤١ somewhere after this exam section; find its start page before building anything for lesson 2.
+
+## Exam-section answer grid, first read (crop /downloads/c2f/grid_exam.png from k3-055.png)
+Read rows ٧-٢٣ as (number → letter): ٧ أ, ٨ د, ٩ ج, ١٠ ب, ١١ د, ١٢ د, ١٣ ب, ١٤ أ, ١٥ د, ١٦ ب, ١٧ ج, ١٨ ج, ١٩ أ, ٢٠ ب, ٢١ د, ٢٢ د, ٢٣ ب. Rows ١-٦ were cut off (crop started too low).
+**Caveat:** the letter circle sits beside the number and the pairing may be off by one cell. Before using any of these, re-crop with the row ١-٦ header included and cross-check one question whose physics is certain (e.g. q9: 3I and I, 0.5 m apart, same direction → 0.125 m from the 1I wire; the grid read gives ٩ = ج, which is only right if X carries I).
