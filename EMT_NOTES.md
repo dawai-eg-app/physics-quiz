@@ -117,3 +117,10 @@
 - الرسومات: f1 (أشكال س١)، f2 (ملف دائري)، f3 (رسم بياني س٦)، f4 (وضعان)، f5 (ملفان x,y)، f6 (ملف يتحرك)، f7 (مكعبان)، f8 (شبكة فيض + حلقة)، f9 (ملف بزاوية 60°)، f10 (ملف بزاوية 30°)، f11 (ملف دوّار + ٤ رسومات س١٥ مركّبة عموديًا).
 - **درس مستفاد:** جدول إجابات الفصل الثاني غير موثوق (الأعمدة مش بترتيب، والأجزاء المتعددة بتلخبطه، وفيه خلية بتقول ج لسؤال ٣×٠.٠٤×٠.٢ اللي إجابته ٠.٠٠٨ = د). الحلول التفصيلية بتغطي الأسئلة المعلّمة ✳ بس وأرقامها مش مضمونة. الاعتماد على الحساب + مطابقة الحلول التفصيلية.
 - إجراء النشر: sudo mode على /settings/tokens/new بيتطلب كلمة سر الحساب → `tools vault fill --name "GitHub (dawai app)" --kind login --key password` على خانة Password. بعدها Note + public_repo + Generate token.
+
+## Batch 2 — chapter 2 lesson 1 (printed ص ١٤٢-١٤٣), commit d5a1c16
+- Published: 11 MCQ (app n=17..27), 7 figures (g17,g18,g19,g21,g22,g26,g28 in figs_c2_emt1b.js, global F_C2E1B). BANK 1057 -> 1068. sw v74.
+- Printed q20 (سلك ab، إلكترونات a→b، أنماط خطوط الفيض) DROPPED: the four options differ only in arrow sense on tiny circle drawings and I could not read them reliably at 150 dpi. Crop /downloads/c2f/g20.png kept if ever re-examined at higher dpi.
+- Answers (computed + cross-checked): 17 أ(5e-5 للداخل), 18 أ(منحنى عكسي), 19 ج(z), 20->printed21 ب(b), printed22 ب(b شمال غربي), printed23 د(0.04), printed24 د(7.81e19), printed25 ب(5e-7), printed26 أ(أكبر من 4e-6), printed27 د(3/2), printed28 ب(3/1).
+- Page geometry: renders are p-136..158.png = printed 130..152 (PDF-6). Figure crops need a wide margin; my first y-estimates from the grid overlay were off by 300-600 px on p-143/p-144 — always verify a crop before building.
+- Next: printed ص ١٤٤ = PDF 150 = /downloads/emt_c2/p-150.png, continuing from printed q29 to end of lesson 1 (q47 + 3 essays; essay answers at emt_ans PDF 52 = printed 51).
