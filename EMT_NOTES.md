@@ -231,3 +231,18 @@ Correction to an earlier note: the lesson-1 exercise block does NOT end at q69. 
   - q82 (n90) = د يقل ثم يزداد (path 1: distance to x grows to the corner then shrinks back); (n91) = ب لا يتغير (path 2 is a circle centred at x).
 - `node /tmp/verify.js` → BANK 1132, bad 0, all 9 figure refs resolve.
 - **Next: the 3 lesson-1 essays on printed ١٥٦-١٥٧ (renders p-157/p-158; answers at `/downloads/emt_ans/k2-052.png`) — that is the lesson-1 boundary and the next report point to the parent.**
+
+## Lesson-1 essays — the block is 10 questions, NOT 3 (transcribed from renders, not yet built)
+Renders: printed ١٥٦ = `p-157.png`, printed ١٥٧ = `p-158.png`. Page ١٥٦ opens «ثانيًا — أسئلة المقال» with a section header «الفيض المغناطيسي وكثافة الفيض» (q1-q3) then «السلك المستقيم» (q4-q10). Printed ١٥٧ ends the block at q10 and carries the lesson-1 footer. **There is no third essay page: p-159 belongs to lesson 2.**
+- **q1** سلك طوله 1 m لُف على شكل ملف من لفة واحدة عمودي على مجال 1 T: أوجد الفيض إذا كان الملف (١) دائري (٢) مربع. → (١) 2πr = 1 → r = 1/2π → A = 1/4π → φ = 7.96×10⁻² Wb. (٢) side 0.25 → A = 1/16 → φ = 6.25×10⁻² Wb. Figure: B arrows + vertical loop.
+- **q2** ملف في مجال منتظم، الفيض الحالي 4×10⁻² Wb: أقل زاوية دوران مع عقارب الساعة ليصبح الفيض (١) 2×10⁻² Wb → 60° ، (٢) −2×10⁻² Wb → 120° (φ = φmax cos θ). Figure: two vertical sides of a coil in a field.
+- **q3** graph φm vs θ (θ between the coil plane and the field): peak 0.1 Wb at 90°, zero at 0°/180°, z marked at the 30°/150° level → z = 0.1 sin30° = **0.05 Wb** (=1/20). Figure: the graph.
+- **q4** اتجاه المجال عند a و b: (١) سلك مستقيم أفقي بتيار I (a فوقه، b تحته)، (٢) حلقة دائرية تيارها خارج الصفحة (a أعلى الحلقة، b يمينها). **NEEDS a figure zoom** to read the arrow direction in (1).
+- **q5** سلك رأسي XY يخترق لوحًا أفقيًا ABCD: ارسم أربعة خطوط مجال على اللوح. Figure: the cardboard sheet + wire. Answer = circles centred on XY, counterclockwise seen from above (current up).
+- **q6** سلك طويل، ثلاث نقاط X (15 cm)، Y (10 cm)، Z (20 cm): قارن → B_Y > B_X > B_Z (B ∝ 1/r). **NEEDS a zoom** of the wire/points layout.
+- **q7** اكتب العلاقة الرياضية وميل الخط: (١) B ضد I → B = (μ₀/2πd)·I، الميل = μ₀/2πd = k/d. (٢) B ضد 1/d → B = (μ₀I/2π)(1/d)، الميل = μ₀I/2π = kI. Figures: two small graphs.
+- **q8** بم تفسر: تزداد B عند X عند غلق المفتاح K → غلق K يضيف مقاومة على التوازي فتقل المقاومة الكلية ويزداد التيار في السلك ab فيزداد المجال. Figure: circuit with R, R, K, cell and wire ab + point x.
+- **q9** grid figure: vertical wire (I), points y, x, z, k, l at d spacings — أي نقطة يصبح عندها الفيض B/2 في الاتجاه المضاد. **NEEDS a zoom** to read the distances of x and the candidate points.
+- **q10** بوصلة تحت سلك في مستوى الزوال المغناطيسي، شكل (1) قبل وشكل (2) بعد مرور التيار: حدد اتجاه التيار. **NEEDS a zoom** of the two photos.
+- Still to check: whether `k2-052.png` (essay answers, printed ٥١) covers these 10 — the older note described answers for a 1/4π + 1/16 Wb question, a 60°/120° question and a φmax = 0.2 Wb/z = √3/10 question, i.e. the same q1-q3 family but with a different z, so the key page is probably for this very block and must be read carefully.
+- Plan: one batch `data_c2_emt1e1.js`/`figs_c2_emt1e1.js` (essays are type "essay"? check `essay_3.js`/`essay_4.js` shape first), 10 rows, figures cropped for q1,q2,q3,q4,q5,q6,q7,q8,q9,q10. Then report to the parent (lesson-1 boundary).
