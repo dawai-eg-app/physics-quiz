@@ -211,3 +211,8 @@ Correction to an earlier note: the lesson-1 exercise block does NOT end at q69. 
 - **q73** three wires ⊙ (out of page): 40 A at 10 cm left of X, 10 A at 15 cm above, 10 A at 15 cm below. Top and bottom cancel; the 40 A gives k·40/0.1 = 8×10⁻⁵ T upward → **ب (8 × 10⁻⁵ T)**.
 - **q74** grid figure with a compass needle (N up, S down) between wires y and z, asking for the current directions in x and y. **Needs a zoom of the figure** to read the arrows/positions before answering.
 - Figures to crop from /downloads/emt_c2/p-154.png for the app: q71 (two wires + X + d), q72 (three wires + table is text), q73 (three ⊙ wires with distances), q74 (grid + needle).
+
+## Batch K — printed ص ١٥٣ (commit 054d601) — BUILT LOCALLY, NOT PUSHED YET
+- app n 78-81 = q70-q73, figures p71 (wires 1 A / 4 A, X, a, d), p72 (x,P,y,Q,z with d spacings), p73 (10 A ⊙ top, 40 A ⊙ left, X, 15/10/15 cm, 10 A ⊙ bottom). All three crops checked visually and complete. Global `F_C2E1K`, sw bumped to v83, index.html already updated.
+- `node /tmp/verify.js` → BANK 1122, no bad rows. **Next run: push 054d601 (+ this notes commit), verify live with /tmp/lc3.js, then delete the PAT and release the lease.**
+- Still to transcribe on printed ١٥٣: q74 (grid + compass needle between y and z, needs a zoom of the figure) and anything below it; then printed ١٥٤ onward.
