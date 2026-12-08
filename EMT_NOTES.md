@@ -152,3 +152,21 @@
 - Option layout on this page: 2x2 grid = أ top-right, ب top-left, ج bottom-right, د bottom-left. q50: أ=3e-5 ب=4e-5 ج=5e-5 د=6e-5 (answer is ج, not ب — always read the letters off the render).
 - Local verify: BANK 1098, ESS 150, bad opts 0, bad ans 0. Live check: swv masbah-phy-v77, swHasNew true, withImg/imgOk 39.
 - Next: printed ص ١٤٩-١٥٠ = p-150.png / p-151.png, q51 to end of lesson 1 (figures to crop), then the 3 lesson-1 essays (answers at emt_ans PDF p.52 = printed 51).
+
+## Batch F (commit 3aa1a47, sw v78)
+- Files: data_c2_emt1f.js + figs_c2_emt1f.js, global F_C2E1F, images f51..f55. Printed ص ١٤٩ = p-150.png. App n 58-62 (q51-q55).
+- q51 (n58) = أ 1:1. Perpendicular wires -> both fields perpendicular to the page; x and y have the two distances swapped, so |kI/a - kI/d| is equal at both.
+- q52 (n59) = د 6.7e-6 T. At P both fields out of page: 2e-5 (wire 2) + kI1/0.1 = 6e-5 -> I1 = 20 A. At Q: 2e-5 into page - 1.33e-5 out = 6.7e-6.
+- q53 (n60) = د 2B. Equal net at x,y -> I1 = I2; B_x = 1.5kI/d; B_z = 0.75kI/d = B.
+- q54 (n61) = د B/8. x midway -> B = 2kI/d; y at 2d right of wire (1): kI/2d - kI/4d = kI/4d.
+- q55 (n62) = ج B، إلى الخارج. Wire (2) = 2I gives 2B out of page vs wire (1) B into page.
+- Live: BANK 1103, bad [], swv masbah-phy-v78, withImg/imgOk 44.
+- Next: printed ص ١٥٠ = p-151.png, q56-q60 (transcribed + solved, see below), then the 3 lesson-1 essays (answers at emt_ans PDF p.52 = printed 51).
+
+### p-151 (printed ١٥٠) transcription — q56-q60, ready to build
+- q56: wire (1) left I down, wire (2) right 2I up, x is d right of wire (2), wires 2d apart. Initial at x: 2kI/d into page - kI/3d out. Raise wire (1) to 6I -> 2kI/d out cancels -> net zero. Answer ج (تصبح صفر). Options: أ تزداد إلى ثلاثة أمثال، ب تزداد إلى ستة أمثال، ج تصبح صفر، د تقل إلى الثلث.
+- q57: wire (1) left I up, wire (2) right 2I up; y outside left of wire (1) at a, x between at a right of wire (1). Which action raises the flux at BOTH x and y? Options: أ زيادة تيار (1) إلى 2I، ب زيادة تيار (1) إلى 3I، ج زيادة تيار (2) إلى 4I، د عدم إمرار تيار في السلك (2). NEEDS KEY CHECK (أ and ب both raise both points on my numbers).
+- q58: wire (2) left I2 up, wire (1) right I1 down, I1 > I2, m to the right of wire (1). Net = kI1/r1 - kI2/r2 out of page. Answer ج (عكس اتجاه التيار في أحد السلكين) — د (تقريب أحد السلكين) is ambiguous, also raises if wire (2) moves right. NEEDS KEY CHECK.
+- q59: I1 = 12 A (top wire, current right), uniform external field 2e-5 T into page, P is 10 cm below wire 1 and 10 cm above wire 2, net at P = 2e-5 T into page. Wire 1 gives 2.4e-5 into page; external 2e-5 into -> wire 2 must give 2.4e-5 out -> I2 = 12 A. Answer ج 12 A. Options: أ 24، ب 18، ج 12، د 6.
+- q60: wires a (⊙ I, out of page) and b (⊙ 2I) with y at the apex of a right-angled isoceles triangle (right angle at y, equal dashed sides marked). Field from a at y = B, from b = 2B, at 90° -> net = √5 B. Answer د √5B. Options: أ B، ب 2B، ج √3B، د √5B.
+- Figures for p-151 need cropping from p-151.png (bands already saved as p-151_b0/b1/b2.png).
