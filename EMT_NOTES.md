@@ -181,3 +181,12 @@
 - Key note: the chapter-2 lesson-1 MCQ grid (k2-047) only has rows 1-47, so q48-q60 have NO key row; my own solutions stand alone there.
 - Live: BANK 1108, bad [], swv masbah-phy-v79, withImg/imgOk 49, c2emt 76 rows numbered 1..67.
 - Lesson 1 MCQs are DONE (printed ص ١٣٦-١٥٠). Next: the 3 lesson-1 essay questions (answers at emt_ans PDF 52 = printed 51), then lesson 2 of chapter 2.
+
+## Batch H — printed ص ١٥١ (commit e27bd6b, sw v80)
+- app n 68-73, source «١٥١». Figures h61..h64 (global `F_C2E1H`, files `figs_c2_emt1h.js` + `data_c2_emt1h.js`).
+- q61 → two rows (n68 أكبر في الشكل (1) = أ، n69 نفس المقدار ومختلفتان في الاتجاه = ب), fig h61 (3 panels).
+- q62 → n70 أ (x): 3I/r = I/(4d−r) → r = 3d from the 3I wire = d from the I wire. **Figure reading matters: the arrows k,x,y,z are measured from the RIGHT wire (2)=I**, so x is the point d from the I wire. Fig h62.
+- q63 → n71 أ (بينهما وعلى بُعد 8 cm من M): 4/r = 12/(32−r) → r = 8. Fig h63.
+- q64 → two rows (n72 أ = X same direction، n73 ب = Y opposite), fig h64.
+- Verified live: `bad:[] BANK 1114 ESS 150 c2emt 82 withWhy 79 withImg 55 imgOk 55 swv masbah-phy-v80 swHasNew true`.
+- Next: printed ١٥٢ = `p-153.png`, bands b1/b2 (q67 → end of lesson-1 MCQs). q65 and q66 stems already read from b0; q66 geometry still unverified.
