@@ -126,7 +126,7 @@ function essays(){var ety={};ESS.forEach(function(e){ety[e.type]=1});
  $("app").innerHTML=o;
  function draw(){var bk=+$("eb").value,ty=$("et").value;var h='';var n=0;
   ESS.forEach(function(e){if(bk&&e.bk!=bk)return;if(ty&&e.type!=ty)return;n++;
-   h+='<details><summary>'+ar(n)+'. '+esc(e.q)+'</summary><div class="src">'+esc(e.src)+' | '+CHAPT[e.bk].n.split(": ")[0]+' | '+(CHAPT[e.bk].t[e.ch]||"")+'</div>'+(e.img?'<img class="fig" src="'+e.img+'" alt="">':'')+'<div class="ans">'+e.a+'</div></details>'});
+   h+='<details><summary>'+ar(n)+'. '+esc(e.q)+'</summary><div class="src">'+esc(e.src)+' | '+CHAPT[e.bk].n.split(": ")[0]+' | '+(CHAPT[e.bk].t[e.ch]||"")+'</div>'+(e.flag?'<div class="flag"><b>راجعها مع المدرس:</b> '+esc(e.flag)+'</div>':'')+(e.img?'<img class="fig" src="'+e.img+'" alt="">':'')+'<div class="ans">'+e.a+'</div></details>'});
   $("elist").innerHTML=h||'<p>مفيش أسئلة بالاختيارات دي.</p>'}
  $("eb").onchange=draw;$("et").onchange=draw;$("hm").onclick=home;draw()}
 function paper(list){list=list.map(shufQ);var o='<div class="noprint"><button class="btn" onclick="window.print()">طباعة</button><button class="btn sec" id="hm">رجوع</button><button class="btn sec" id="rr">امتحان جديد</button></div><div class="paper"><h1>امتحان فيزياء</h1><p>الاسم: ................ &nbsp; الدرجة: ........ / '+ar(list.length)+'</p>';
