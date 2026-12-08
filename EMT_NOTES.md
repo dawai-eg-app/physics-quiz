@@ -124,3 +124,11 @@
 - Answers (computed + cross-checked): 17 أ(5e-5 للداخل), 18 أ(منحنى عكسي), 19 ج(z), 20->printed21 ب(b), printed22 ب(b شمال غربي), printed23 د(0.04), printed24 د(7.81e19), printed25 ب(5e-7), printed26 أ(أكبر من 4e-6), printed27 د(3/2), printed28 ب(3/1).
 - Page geometry: renders are p-136..158.png = printed 130..152 (PDF-6). Figure crops need a wide margin; my first y-estimates from the grid overlay were off by 300-600 px on p-143/p-144 — always verify a crop before building.
 - Next: printed ص ١٤٤ = PDF 150 = /downloads/emt_c2/p-150.png, continuing from printed q29 to end of lesson 1 (q47 + 3 essays; essay answers at emt_ans PDF 52 = printed 51).
+
+## Batch C (commit 7ebf5ef) — الفصل الثاني، الدرس الأول، ص ١٤٤-١٤٥
+- 12 صفًا (app n 28-39) من 9 أسئلة مطبوعة: ص١٤٤ = q29-33، ص١٤٥ = q34-37 (كل من q29, q34, q35 منقسم إلى جزئين).
+- 9 أشكال: h29..h37 في /downloads/c2f، كلها مقصوصة من رندر الصفحة ومُتحقَّق منها بصريًا.
+- الملفات: data_c2_emt1c.js + figs_c2_emt1c.js (global F_C2E1C)، مضافان إلى index.html (figs قبل data) و sw.js ASSETS، الكاش v75.
+- **خريطة الصفحات المصححة: render p-NNN = printed (NNN-1)** أي printed = render − 1 (p-145 = ص١٤٤، p-146 = ص١٤٥، p-150 = ص١٤٩، p-151 = ص١٥٠). الـ +4 اللي كان مكتوب هنا غلط.
+- إجابات: q29 (1)ج (2)ج، q30 ب، q31 ب، q32 ج، q33 ج، q34 (1)ج (2)ب، q35 (1)ب (2)ج، q36 ب، q37 ج.
+- live بعد النشر: BANK 1080، c2emt 48 صفًا، withWhy 45، withImg/imgOk 27، sw v75.
