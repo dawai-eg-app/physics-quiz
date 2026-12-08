@@ -253,3 +253,13 @@ Renders: printed ١٥٦ = `p-157.png`, printed ١٥٧ = `p-158.png`. Page ١٥٦
 - The same key page also confirms three batch-L MCQs independently: q71 = 33.33 cm, q76 = 2B₀, q80 = صفر ✓.
 - Live check: `bad:[] BANK 1132 ESS 160 c2emt 100 swv masbah-phy-v85`.
 - **Lesson 1 of chapter 2 is now complete (MCQs printed ١٣٧-١٥٥ + essays ١٥٦-١٥٧) and the parent was reported.** Next: lesson 2 — printed ١٥٨ = render `p-159.png`.
+
+## Lesson 2 (chapter 2) — exercises start at printed ١٥٨ = render p-159.png (rendered now)
+The lesson-2 block is numbered **١١-١٦** (it continues the essay numbering of lesson 1). Printed ١٥٩ (p-160.png) is a separate section «أسئلة امتحانات على الدرس الأول» with previous-years MCQs numbered from ١ again (استرشادي ٢٥ / تجريبي يونيو ٢١ / دور أول ٢١). Solution pages: printed ٥٢-٥٣ (`k2-053.png`, `k2-054.png`).
+- **q11** two parallel wires x, y 0.3 m apart; y carries 2 A, x carries 3 A (as printed). احسب بُعد نقطة التعادل عن y إذا كان التياران (١) في نفس الاتجاه (٢) متضادين. Physics: (١) same direction → null BETWEEN them, closer to the smaller current → 0.12 m from y (0.18 m from x). (٢) opposite → null OUTSIDE on the smaller-current side → 0.6 m beyond y (0.9 m from x). **The key swaps the two wires**: it takes x = 2 A and y = 3 A and answers 0.18 m (part ١) and 0.9 m (part ٢) measured from y. Publish the question's own numbers + a flag «راجعها مع المدرس» explaining the key's swap.
+- **q12** wires (1) I and (2) 3/2 I, point C at 2d from (1) and d from (2): B₁ = μI/4πd into the page, B₂ = 3μI/4πd out of the page → **B_C = μI/2πd** (out of the page).
+- **q13** wires x (I) and y (2I) d apart, point a between them at d from y: B_a = B_y − B_x = μI/2πd; moving x by d/2 toward y makes B_a = 0 → **the field decreases gradually to zero** at a.
+- **q14** null point was at x midway (I₁ = I₂): (١) to move it to y, I₁/I₂ must be 1/3 → **increase I₂ to three times its value**; (٢) to move it to z, I₁/I₂ = 3/1 → **decrease I₂ to one third**.
+- **q15** three wires I₁, I₂, I₃ with Q between: B_Q = 0 → μI₁/2πd = μI₂/2πd + μI₃/4πd → I₁ = I₂ + I₃/2 → **I₁ < (I₂ + I₃)** ✓ (proved).
+- **q16** three wires x, y, z at equal perpendicular distance d from a, each current I: B = μI/2πd so Bx = By = Bz = B. (١) with y's current zero: **Bx = Bz**. (٢) with z's current zero: the answer continues on printed ٥٤ (`k2-055.png`, not rendered yet) — likely Bx = By with the resultant along the bisector; check before publishing.
+- Next steps: crop figures for q11-q16 from `p-159.png`, render `k2-055.png` for q16(٢) and any remaining lesson-2 answers, then build batch «الدرس الثاني» (type emt, ch 2, src «ص ١٥٨»).
