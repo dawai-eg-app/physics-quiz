@@ -263,3 +263,13 @@ The lesson-2 block is numbered **١١-١٦** (it continues the essay numbering o
 - **q15** three wires I₁, I₂, I₃ with Q between: B_Q = 0 → μI₁/2πd = μI₂/2πd + μI₃/4πd → I₁ = I₂ + I₃/2 → **I₁ < (I₂ + I₃)** ✓ (proved).
 - **q16** three wires x, y, z at equal perpendicular distance d from a, each current I: B = μI/2πd so Bx = By = Bz = B. (١) with y's current zero: **Bx = Bz**. (٢) with z's current zero: the answer continues on printed ٥٤ (`k2-055.png`, not rendered yet) — likely Bx = By with the resultant along the bisector; check before publishing.
 - Next steps: crop figures for q11-q16 from `p-159.png`, render `k2-055.png` for q16(٢) and any remaining lesson-2 answers, then build batch «الدرس الثاني» (type emt, ch 2, src «ص ١٥٨»).
+
+## Printed ١٥٩-١٦١+ = «أسئلة امتحانات على الدرس الأول» (previous years, numbered ١-٢٣)
+Answer grid for this section is complete on printed ٥٤ (`k2-055.png`, block «إجابات أسئلة الامتحانات على الدرس الأول», rows ١-٢٣) — a reliable key, but the letters need a zoomed crop to read. Source tags per question (استرشادي ٢٥ / دور أول ٢١ / دور أول ٢٢ / تجريبي ٢٣ ...).
+- printed ١٥٩ (p-160.png): q1-q4 — two wires x (3A), y (A) with a square/field figure; a straight wire with points x,y,z; wires x (I) and y (2I) with point P; four wires I₁..I₄ with points X,Y,Z,D. **Still to transcribe in full.**
+- printed ١٦٠ (p-161.png): q6-q9 —
+  q6 two wires 1, 2 perpendicular to the page each with current I out of the page, a compass needle midway: fields cancel → **needle stays without deviation** (option د). Figure: X top, Y right, Z bottom, needle at the middle.
+  q7 graph B vs I for three wires x, y, z: slope = μ/2πd so the steepest (x) is nearest and z is farthest → **x is nearer than y** (option ج).
+  q8 uniform field into the page + a wire carrying I, points A, E, C, D: order by distance from the wire (needs the figure geometry to fix the order).
+  q9 two parallel wires 0.5 m apart, same direction, 3I and I: 3I/r = I/(0.5−r) → r = 0.375 m from the 3I wire = **0.125 m from the weaker wire** (option أ if Y is the 1I wire).
+- Lesson 2 also has its own MCQ grid of 41 rows on printed ٥٤ («إجابات الفصل الثاني — الدرس الثاني — أولًا: أسئلة الاختيار من متعدد») — so the lesson-2 MCQ set runs ١-٤١ somewhere after this exam section; find its start page before building anything for lesson 2.
