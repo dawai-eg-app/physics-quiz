@@ -1,4 +1,4 @@
-var C='masbah-phy-v50';
+var C='masbah-phy-v51';
 /* كاشات التطبيق كلها بادئة بـ masbah-phy- والمسح محصور فيها، لأن Cache Storage مشترك
    على نفس الـorigin مع تطبيقات تانية (دوائي، الأحياء، الكيمياء، المصحف، الشيت الذكي). */
 var P='masbah-phy-';
