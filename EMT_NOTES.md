@@ -141,3 +141,14 @@
 - **مقياس الإحداثيات المهم**: صور الصفحات 2338×3385 لكن العرض المرئي ~487×706، أي معامل التحويل من تقديري البصري إلى الأصل ≈ 4.8 (مش 2.624). الأفضل: تحليل صفوف الحبر (row bands) لتحديد حدود الكتل.
 - إجابات: q38 (1)أ (2)أ (3)ج (4)ب، q39 ج (الشكل ذو الحلقات المنفصلة والخطوط بين السلكين لأسفل)، q40 ج = اتجاه (3)، q41 د = √(Ba²+Bb²) لأن ax=xb=xy فالمثلث قائم عند y، q42 د = k، q43 د (By>Bz>Bx)، q44 ج أعلى، q45 أ (نفس المقدار والاتجاه، التياران خارجان من الصفحة)، q46 (1)أ 1.33×10⁻⁵ (2)د 2.67×10⁻⁶.
 - تطابق مع شبكة الإجابات: 38-44 كلها متطابقة ✓.
+
+## Batch E (commit ff58e1a, sw v77)
+- Files: data_c2_emt1e.js + figs_c2_emt1e.js, global F_C2E1E, images f48/f49/f50.
+- Printed ص ١٤٨ = /downloads/emt_c2/p-149.png (printed = render − 1). App n 53-57.
+- q47 split into two rows (n53 same-direction 6.4e-4 = د; n54 opposite = صفر = أ). I_x = 2.5e20*1.6e-19 = 40 A = I_y; each 3.2e-4 T at the 2.5 cm midpoint.
+- q48 (n55): X is 10 cm from wire (2), 30 cm from wire (1); I1 = 9 A up -> I2 = 3 A down = من b إلى a = ج. Figure f48.
+- q49 (n56): wires move apart symmetrically -> P (midpoint) stays zero, C decreases = ب. Figure f49 (both up arrows, v arrows outward).
+- q50 (n57): perpendicular wires, X 10 cm from each -> 4e-5 and 3e-5 perpendicular -> 5e-5 = ج. Figure f50.
+- Option layout on this page: 2x2 grid = أ top-right, ب top-left, ج bottom-right, د bottom-left. q50: أ=3e-5 ب=4e-5 ج=5e-5 د=6e-5 (answer is ج, not ب — always read the letters off the render).
+- Local verify: BANK 1098, ESS 150, bad opts 0, bad ans 0. Live check: swv masbah-phy-v77, swHasNew true, withImg/imgOk 39.
+- Next: printed ص ١٤٩-١٥٠ = p-150.png / p-151.png, q51 to end of lesson 1 (figures to crop), then the 3 lesson-1 essays (answers at emt_ans PDF p.52 = printed 51).
