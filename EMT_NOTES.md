@@ -202,3 +202,12 @@
 - **q66 DROPPED (flawed as printed).** Square ABCD with the vertical wire (I, downward) and the horizontal wire (2I, to the right) both passing through the centre (measured: wire at 0.51 of the width, 0.51 of the height). At every corner the distances to both wires are equal, so the magnitudes are kI/(a/2) vs 2kI/(a/2) and can never cancel; also at A and D the two fields point the same way. No option (A/B/C/D) can be correct. Recorded here instead of publishing; tell the parent if a clearer copy or the teacher's answer turns up.
 - **Lesson-1 MCQs end at q69** (printed ١٥٢ carries the فهم/تطبيقات/تحليل section markers). Next: the 3 lesson-1 essays (answers at `emt_ans` PDF p.52 = printed 51), then lesson 2.
 - Verified live: `bad:[] BANK 1118 c2emt 86 withWhy 83 withImg 59 imgOk 59 swv masbah-phy-v82 swHasNew true`.
+
+## Printed ص ١٥٣ = render p-154.png — transcribed, ready to build (batch K)
+Correction to an earlier note: the lesson-1 exercise block does NOT end at q69. Printed ١٥٣ continues with q70-q74 (and likely more on printed ١٥٤). The فهم/تطبيقات/تحليل markers at the foot of ١٥٢ are difficulty labels inside the same block.
+- **q70** point between two parallel wires: 20 cm from the 2 A wire (south→north), 40 cm from the second. Zero deflection needs k·2/0.2 = k·I/0.4 → I = 4 A in the opposite direction → **أ (4 A، من الشمال للجنوب)**.
+- **q71** wires (1) 4 A and (2) 1 A, neutral point X at distance a from (2), separation d. 4/(d−a) = 1/a → d = 5a. Raising (2) to 4 A moves the neutral point to the midpoint d/2; displacement d/2 − d/5 = 3d/10 = 10 cm → **د (33.33 cm)**.
+- **q72** three wires x(I), y(I), z(2I) all up, points P (between x,y) and Q (between y,z), spacing d. At P: x and y cancel, z gives kI/d out of page. At Q: x+y give 1.5kI/d into page, z gives 2kI/d out of page → net 0.5kI/d out of page. Both out → **أ (خارج الصفحة، خارج الصفحة)**.
+- **q73** three wires ⊙ (out of page): 40 A at 10 cm left of X, 10 A at 15 cm above, 10 A at 15 cm below. Top and bottom cancel; the 40 A gives k·40/0.1 = 8×10⁻⁵ T upward → **ب (8 × 10⁻⁵ T)**.
+- **q74** grid figure with a compass needle (N up, S down) between wires y and z, asking for the current directions in x and y. **Needs a zoom of the figure** to read the arrows/positions before answering.
+- Figures to crop from /downloads/emt_c2/p-154.png for the app: q71 (two wires + X + d), q72 (three wires + table is text), q73 (three ⊙ wires with distances), q74 (grid + needle).
