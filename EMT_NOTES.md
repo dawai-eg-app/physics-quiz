@@ -170,3 +170,14 @@
 - q59: I1 = 12 A (top wire, current right), uniform external field 2e-5 T into page, P is 10 cm below wire 1 and 10 cm above wire 2, net at P = 2e-5 T into page. Wire 1 gives 2.4e-5 into page; external 2e-5 into -> wire 2 must give 2.4e-5 out -> I2 = 12 A. Answer ج 12 A. Options: أ 24، ب 18، ج 12، د 6.
 - q60: wires a (⊙ I, out of page) and b (⊙ 2I) with y at the apex of a right-angled isoceles triangle (right angle at y, equal dashed sides marked). Field from a at y = B, from b = 2B, at 90° -> net = √5 B. Answer د √5B. Options: أ B، ب 2B، ج √3B، د √5B.
 - Figures for p-151 need cropping from p-151.png (bands already saved as p-151_b0/b1/b2.png).
+
+## Batch G (commit 36476d7, sw v79) — end of lesson 1 MCQs
+- Files: data_c2_emt1g.js + figs_c2_emt1g.js, global F_C2E1G, images g56..g60. Printed ص ١٥٠ = p-151.png. App n 63-67 (q56-q60).
+- q56 (n63) = ج تصبح صفر. Wire (1) I down left, wire (2) 2I up right, x is d right of wire (2), wires 2d apart. 2kI/d into page vs kI/3d out; raise wire (1) to 6I -> 2kI/d out -> cancels.
+- q57 (n64) = ج زيادة تيار السلك (2) إلى 4I. Tick-mark convention: y is one gap left of wire (1), x is one gap right of wire (1) i.e. the midpoint. At x: kI/d in vs 2kI/d out -> net kI/d out; raising wire (1) to 2I makes it zero (decrease), 3I leaves it unchanged, removing wire (2) leaves the same magnitude. Raising wire (2) to 4I raises the dominant field at x and adds at y.
+- q58 (n65) = ج عكس اتجاه التيار في أحد السلكين. Net = kI1/r1 - kI2/r2 out of page; increasing I2 or decreasing I1 shrinks the difference; د is ambiguous because moving wire (1) toward wire (2) takes it away from m.
+- q59 (n66) = ج 12 A. Wire 1 gives 2.4e-5 into page + external 2e-5 into = 4.4e-5; net must be 2e-5 into -> wire 2 gives 2.4e-5 out -> I2 = 12 A to the right.
+- q60 (n67) = د √5 B. y equidistant from a and b, right angle at y -> fields perpendicular: sqrt(B^2 + 4B^2).
+- Key note: the chapter-2 lesson-1 MCQ grid (k2-047) only has rows 1-47, so q48-q60 have NO key row; my own solutions stand alone there.
+- Live: BANK 1108, bad [], swv masbah-phy-v79, withImg/imgOk 49, c2emt 76 rows numbered 1..67.
+- Lesson 1 MCQs are DONE (printed ص ١٣٦-١٥٠). Next: the 3 lesson-1 essay questions (answers at emt_ans PDF 52 = printed 51), then lesson 2 of chapter 2.
