@@ -190,3 +190,15 @@
 - q64 → two rows (n72 أ = X same direction، n73 ب = Y opposite), fig h64.
 - Verified live: `bad:[] BANK 1114 ESS 150 c2emt 82 withWhy 79 withImg 55 imgOk 55 swv masbah-phy-v80 swHasNew true`.
 - Next: printed ١٥٢ = `p-153.png`, bands b1/b2 (q67 → end of lesson-1 MCQs). q65 and q66 stems already read from b0; q66 geometry still unverified.
+
+## Batch I — printed ص ١٥٢ (commit cf77ff3, sw v81)
+- app n 74-76, figures k65/k68/k69 (global `F_C2E1I`).
+- q65 → n74 ج (عكس اتجاه التيار بأحد السلكين: equal opposite currents leave no null point anywhere; shifting or doubling only moves it). Fig k65 = two parallel wires both up, labels (1),(2).
+- q68 → n75 ب (B): kI/r = 2e-5 → r = 10 cm; wire current up, so field 10 cm to its left is out of page, opposing the inward uniform field. A=20cm, B=10cm, C=10cm, D=20cm (confirmed from the four "10 cm" labels). Fig k68.
+- q69 → n76 ج (16 A من a إلى b): B1 = 2e-7×4/0.02 = 4e-5 T into page at P; need 16 A in ab giving 4e-5 T out of page above it → a→b. Fig k69.
+
+## Batch J — printed ص ١٥٢ (commit 9407f01, sw v82)
+- app n 77 = q67 → ب (I₁ < I₂). Grid figure k67 (JPEG, 80 KB): c is ~2 squares from wire (1) and ~4 squares from the diagonal wire (2), so r₁ < r₂ → I₁ < I₂ for equal fields; directions are opposite at c (wire 1 into page, wire 2 out of page) so cancellation is possible.
+- **q66 DROPPED (flawed as printed).** Square ABCD with the vertical wire (I, downward) and the horizontal wire (2I, to the right) both passing through the centre (measured: wire at 0.51 of the width, 0.51 of the height). At every corner the distances to both wires are equal, so the magnitudes are kI/(a/2) vs 2kI/(a/2) and can never cancel; also at A and D the two fields point the same way. No option (A/B/C/D) can be correct. Recorded here instead of publishing; tell the parent if a clearer copy or the teacher's answer turns up.
+- **Lesson-1 MCQs end at q69** (printed ١٥٢ carries the فهم/تطبيقات/تحليل section markers). Next: the 3 lesson-1 essays (answers at `emt_ans` PDF p.52 = printed 51), then lesson 2.
+- Verified live: `bad:[] BANK 1118 c2emt 86 withWhy 83 withImg 59 imgOk 59 swv masbah-phy-v82 swHasNew true`.
