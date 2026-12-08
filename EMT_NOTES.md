@@ -216,3 +216,18 @@ Correction to an earlier note: the lesson-1 exercise block does NOT end at q69. 
 - app n 78-81 = q70-q73, figures p71 (wires 1 A / 4 A, X, a, d), p72 (x,P,y,Q,z with d spacings), p73 (10 A ⊙ top, 40 A ⊙ left, X, 15/10/15 cm, 10 A ⊙ bottom). All three crops checked visually and complete. Global `F_C2E1K`, sw bumped to v83, index.html already updated.
 - `node /tmp/verify.js` → BANK 1122, no bad rows. **Next run: push 054d601 (+ this notes commit), verify live with /tmp/lc3.js, then delete the PAT and release the lease.**
 - Still to transcribe on printed ١٥٣: q74 (grid + compass needle between y and z, needs a zoom of the figure) and anything below it; then printed ١٥٤ onward.
+
+## Batch L — printed ص ١٥٣-١٥٥ (q74-q82) — BUILT, sw v84
+- app n 82-91 = 10 rows from 9 printed questions (q82 split into (1)/(2)). Figures f74..f82 in `/downloads/c2f`, global `F_C2E1L`, files `figs_c2_emt1l.js` + `data_c2_emt1l.js`, index.html + sw.js updated.
+- Answers (no key rows for q74+; k2-047 grid stops at row 47, so these are my own solutions with the reasoning written into each `why`):
+  - q74 (n82) = أ (x,y خارج الصفحة). Needle equidistant from y,z and pointing north: z is out of page so its field at the needle is downward, so y must give an equal upward field → y out of page; those two cancel, leaving x's field which must point up → x out of page too.
+  - q75 (n83) = د (لأسفل، 2I). m equidistant; (c) gives kI/d into page and (a) gives kI/d into page, so (b) must give 2kI/d out of page; (b) is left of m → current downward, strength 2I.
+  - q76 (n84) = ب 2B₀. All three fields at c are in the same direction; z = 2I gives B₀, x and y = I give B₀/2 each.
+  - q77 (n85) = ج (في مستوى الصفحة وإلى يمين الصفحة). TL(out)+BR(in) both up-right, TR(out)+BL(in) both down-right; vertical cancels, horizontal adds to the right.
+  - q78 (n86) = د z < y = x. B_x = B_y = 3kI, B_z = 0.75kI (the two vertical wires oppose each other at z).
+  - q79 (n87) = د b,d. Connected at b and d the two paths are symmetric (one side of each wire), so branch currents are equal and opposite sides cancel.
+  - q80 (n88) = أ صفر. Current splits between the bottom side (R) and the three sides (3R), so the bottom side carries 3× the current: its 3B₀ out of page cancels the 3B₀ from ab+bc+cd.
+  - q81 (n89) = د B₂ = B₃ > B₁. Rotating 30° about x makes the perpendicular distance d cos30° in both (2) and (3).
+  - q82 (n90) = د يقل ثم يزداد (path 1: distance to x grows to the corner then shrinks back); (n91) = ب لا يتغير (path 2 is a circle centred at x).
+- `node /tmp/verify.js` → BANK 1132, bad 0, all 9 figure refs resolve.
+- **Next: the 3 lesson-1 essays on printed ١٥٦-١٥٧ (renders p-157/p-158; answers at `/downloads/emt_ans/k2-052.png`) — that is the lesson-1 boundary and the next report point to the parent.**
