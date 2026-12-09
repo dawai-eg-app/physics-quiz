@@ -767,3 +767,4 @@ F2 PUSHED 12:18 (4bcf04e), live v114, BANK 1271, imgOk 163, token deleted. NEXT:
 
 ## Batch F3 — امتحان الدرس الثاني س١٥–١٩ (مطبوع ١٩٢ = PDF 193) — built, sw v115
 data_c2_emt2ak.js / figs_c2_emt2ak.js (F_C2L2AK g1..g4 = q15,16,18,19), n 231–235, answers أ,ب,د,ج,ب — all agree with key (grid rows 5-7). Next: printed ١٩٣ (PDF 194), q20+.
+F3 PUSHED 13:03 (ba45cca), live v115, BANK 1276, imgOk 167, token deleted (find-based Delete ref works). NEXT: printed ١٩٣ (PDF 194) q20+ (key grid: q20 ب, q21 ج from rows 6-7; confirm).
