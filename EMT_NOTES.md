@@ -436,3 +436,15 @@ Still to do before building: zoom q8, q11, q14, q17 arrows, q20, q21, q23; crop 
 Do NOT eyeball small arrowheads, and do not trust a montage: crop each option separately from a 300 dpi render.
 Programmatic read that worked on q41: blue mask (B>100, B−R>40, B−G>20) → erode 3 px in 8 directions (kills the thin arcs, keeps solid arrowheads) → connected components ≥25 px → for each blob compare the mean column-sum of the first vs last 20% of its bbox: narrow side = tip. Blob y order gives the ring (smallest y = outermost).
 Letters: on printed ١٧٣ the four option figures run RIGHT to LEFT (rightmost = أ). Always crop the label circle itself and read the glyph; the labels sit ~y2400 at 300 dpi, i.e. ~640 px below the ring tops.
+
+## Batch X — printed ص ١٧٤ (q45-q49) — PUBLISHED, sw v97, commit 09dc370
+- 5 MCQ rows, app n 158-162, files `figs_c2_emt2x.js` + `data_c2_emt2x.js`, global `F_C2L2G`, figures: q45 v45fig, q47 v47fig, q48 v48row (الأسطورة (٤)(٣)(٢)(١) من الشمال لليمين زي الكتاب), q49 v49fig. q46 بدون شكل.
+- Answers (own derivation, the lesson-2 MCQ grid is untrusted for letter pairing):
+  - **q45 (n158) = ب 30 A من a إلى b.** الحلقة في الشكل **ثلاثة أرباع حلقة** نصف قطرها π cm وليست نصف حلقة: B = (3/4)·μ×2/(2×0.01π) = 3×10⁻⁵ T (داخل الورقة، التيار مع عقارب الساعة). μI/(2π×0.2) = 3×10⁻⁵ → I = 30 A. السلك على يسار X، فلكي يكون فيضه خارج الورقة يكون التيار لأسفل = من a إلى b. (التحقق: نصف حلقة كان يعطي 20 A، وهي مش في الاختيارات.)
+  - **q46 (n159) = ج 1.32 A.** لفة واحدة: μI′/(2πr) = μI/(2r) → I′ = πI = 3.14 × 0.42 = 1.32. (0.96 = 0.42×2.29، 1.07 = 0.42×2.55 — مش π.)
+  - **q47 (n160) = د 2B(السلك).** المحصلة صفر ⇒ B(السلك) = B(الملف) متعاكسان؛ بعد قلب الملف ينعكس فيضه ⇒ المحصلة = 2B(السلك). (مالهاش علاقة باتجاه الأسهم في الشكل.)
+  - **q48 (n161) = ج B₂ > B₃ = B₄ > B₁.** (٢) السلك في مستوى الحلقة وتياره لأسفل ⇒ فيضه عند المركز داخل الورقة (نفس اتجاه فيض النصف حلقة، اللي هو مع عقارب الساعة) ⇒ مجموع (أكبر). (١) تيار السلك لأعلى ⇒ فرق (أصغر). (٣)(٤) السلك عمودي على المستوى ⇒ الفيضان متعامدان ⇒ √(B²سلك + B²حلقة) = قيمة بينهم ومتساوية في الحالتين.
+  - **q49 (n162) = ج 3.2 × 10⁻⁴ T.** نصف قطر الحلقة 2 cm، والبعد عن المركز = 2 + 2 = **4 cm** (الشكل فيه تسميتين 2 cm: نصف القطر + المسافة من الحافة للسلك). B_حلقة = 3.14×10⁻⁴ T عمودي على الورقة، B_سلك = 0.5×10⁻⁴ T في مستوى الورقة ⇒ √(3.14²+0.5²) ≈ 3.2×10⁻⁴. (2.6 = فرق، 3.6 = جمع — الاختيارات الغلط بتأكد قراءة الـ4 cm.)
+- `node /tmp/verify.js` → BANK 1203, bad 0. Live: `bad:[] BANK 1203 ESS 166 c2emt 171 swv masbah-phy-v97`. PAT المؤقت اتمسح واتأكد إنه راح، والـlease اتقفل.
+- **الجاي: مطبوع ١٧٥ = render `p-176.png`.** الدرس الثاني لسه فيه أسئلة اختيار من متعدد بعده، وبعدها مقالي الدرس الثاني. الموقوف: q10 (شكل المفاتيح) + ٣ أسئلة وزارة.
+- ملاحظة قراءة: صفحات الكتاب الكبيرة بتتقري كويس لو قسّمتها شرائط عرض كامل 2338 → 1560 px؛ الأرقام الصغيرة والرموز (⊙/⊗) بتتأكد بقصّة ×2.5 من نفس الصفحة.
