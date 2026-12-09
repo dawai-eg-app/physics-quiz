@@ -775,3 +775,16 @@ F4 PUSHED 13:48 (7e318a5), live v116, BANK 1281, imgOk 171, token deleted. Since
 
 ## Batch F5 — امتحان الدرس الثاني س٢٥–٢٨ (مطبوع ١٩٤ = PDF 195) — built, sw v117
 data_c2_emt2am.js / figs_c2_emt2am.js (F_C2L2AM g1,g2), n 241–244, answers ج,د,أ,أ agree with key. Next: printed ١٩٥ (PDF 196), q29+ (key: 29 ج, 30 ب). Push pending.
+
+## Batch F6 — امتحان الدرس الثاني س٢٩–٣٧ (مطبوع ١٩٥–١٩٦ = PDF ١٩٦–١٩٧) — built, pushed 14:02 (1a83fa7), sw v118
+data_c2_emt2an.js / figs_c2_emt2an.js (F_C2L2AN g1..g8 = q29,q30,q31,q33,q34,q35,q36,q37), n 245–253.
+Answers: 29 ج, 30 ب(FLAG), 31 أ(FLAG), 32 ب, 33 ج, 34 د, 35 ج, 36 د, 37 د.
+Key row 11 = q31 أ, q32 ب, q33 ج (columns read right-to-left: q31 rightmost). Row 12 = q34 د, q35 ج, q36 د. Row 13 = q37 د.
+- q30 flag: printed order gives الملف=B, السلك=¾B → B₂=0.85B₁ (not an option). Key 0.72 needs الملف=¾B, السلك=B. Published key answer + flag.
+- q31 flag: both magnets hang N-left/S-right, coil ends are opposite poles → both must move the same way (ب or د). Option أ (one approaches, one recedes) is impossible. Key أ published + flag.
+- q33: current in both wires same direction → fields cancel; reversing one gives 2B ⊥ B → √5B = ج ✓ key.
+- q36: figure answer د verified (د has both upper and lower loop arrows pointing the same way = external field N→S; ج has contradictory arrows). Figure = 2x2 composite (f36all.png) so the phone shows it larger.
+- q37: K₄ = 2V/(0.5R+0.5R) = 2V/R max ✓ (K₃ has no resistor: 0.5V/0.5R = 1V/R).
+Verify: BANK 1294, ESS 194, bad opts 0, bad ans 0. Token deleted (tokens page shows none).
+NEXT: printed ١٩٧ (PDF 198), q38+ (key row 13: 38 أ, 39 ب; confirm).
+Figure crop boxes (300dpi, fractions): q29 f29 0.010-0.300/0.025-0.135; q30 0.080-0.348/0.280-0.372 (the wire is the ⊗ point, no line drawn); q31 0.015-0.445/0.482-0.628; q34 0.010-0.300/0.008-0.130; q35 0.010-0.310/0.238-0.380; q37 0.010-0.300/0.715-0.925; q36 cells x {a 0.738-0.968, b 0.498-0.728, g 0.258-0.488, d 0.018-0.248} y 0.528-0.690 → 2x2 composite.
