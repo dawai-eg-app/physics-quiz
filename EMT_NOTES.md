@@ -756,4 +756,4 @@ NEXT RUN: crop the six figures with the boxes above, base64 into figs_c2_emt2ai.
 - Commits: 2231531 (batch), 50e12dd, c50e245, 8939d6f (figure crops).
 - Figures visually checked in /downloads/c2f/sheet_ai.png, sheet_fix2.png, fig_g5.png. Crop boxes that finally worked (300dpi fractions): q1 0.015-0.220 / 0.125-0.300; q2 0.015-0.985 / 0.355-0.418; q5 0.250-0.725 / 0.745-0.852; q6 0.015-0.300 / 0.020-0.160; q8 0.015-0.245 / 0.380-0.492 (+ whiten x>0.76w, y>0.72h to drop the neighbouring column's "B/5"); q10 0.015-0.300 / 0.630-0.800.
 - REMAINING: push 8939d6f with a fresh config-c PAT, wait 60–85s, `node /tmp/lc3.js` (expect bad [] , ESS 194, swv v113, imgOk 154+6=160, swHasNew true), then log + commit notes.
-- After that: continue the lesson-2 exam from printed ١٩١ (PDF 197 → `pdftoppm -f 197 -l 197 -r 300 -png`), questions ١١ onwards.
+- After that: continue the lesson-2 exam from printed ١٩١. NOTE printed ١٨٩ was PDF 190 here, so render PDF 192 (`pdftoppm -f 192 -l 192 -r 300 -png`) and confirm the printed page number in the corner before trusting the offset.
