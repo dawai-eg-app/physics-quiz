@@ -797,3 +797,11 @@ Key row 13 = ٣٧ د, ٣٨ أ, ٣٩ ب. Key row 14 = ٤٠ د, ٤١ ب, ٤٢ أ.
 - q40 (circular coil r=10cm N=14 I=2A around a solenoid N=28 ℓ=10cm): B_coil = μ·14·2/(2·0.1) = 140μ; B_sol = μ·(28/0.1)·I = 280μI → I = 0.5 A OPPOSITE (ج). Key says د (2 A same direction) → DISAGREES, needs 300dpi option crop + figure check before publishing (probably publish key + flag).
 - q41 (battery r=0, R, solenoid R, lamp R): if the lamp filament burns, series circuit opens → B = 0 (تنعدم). Key says ب (تزداد) → DISAGREES; the figure must be read at 300dpi to see whether the lamp is in series or parallel before deciding. If parallel, burnout raises total R and B falls (أ), still not ب.
 NEXT WAKE: verify q40/q41 option letters at 300dpi + figure geometry, then build data_c2_emt2ap.js / figs_c2_emt2ap.js (F_C2L2AP), n from 254, and push with a fresh config-c PAT.
+
+## Printed 198 (PDF 199) — lesson 2 exam MCQ end — batch emt2aq (n 258-259)
+- Page has only q42, q43 (key rows 14-15: q42 أ, q43 أ).
+- q42 (n258): solenoid in external 1.5B field, rheostat R tripled→4R, current falls, coil field falls, net at C grows from 0 → أ ✓ (key matches). fig f42c.png.
+- q43 (n259): slider X→Y shortens rheostat in circuit → R falls → I rises → B rises → أ ✓ (key matches). fig f43f.png.
+- Pushed dfa59ad, sw v120, BANK 1300, imgOk 186, bad []. Live check ok.
+- Lesson 2 exam MCQ section COMPLETE at printed 198.
+- PAT: note collision issue — "Note has already been taken" if reusing a note; also the `repo` checkbox click silently did NOT apply once (token had empty scopes → push 403). Verify with execute-js that the repo checkbox value is checked before generating.
