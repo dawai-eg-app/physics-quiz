@@ -768,3 +768,6 @@ F2 PUSHED 12:18 (4bcf04e), live v114, BANK 1271, imgOk 163, token deleted. NEXT:
 ## Batch F3 — امتحان الدرس الثاني س١٥–١٩ (مطبوع ١٩٢ = PDF 193) — built, sw v115
 data_c2_emt2ak.js / figs_c2_emt2ak.js (F_C2L2AK g1..g4 = q15,16,18,19), n 231–235, answers أ,ب,د,ج,ب — all agree with key (grid rows 5-7). Next: printed ١٩٣ (PDF 194), q20+.
 F3 PUSHED 13:03 (ba45cca), live v115, BANK 1276, imgOk 167, token deleted (find-based Delete ref works). NEXT: printed ١٩٣ (PDF 194) q20+ (key grid: q20 ب, q21 ج from rows 6-7; confirm).
+
+## Batch F4 — امتحان الدرس الثاني س٢٠–٢٤ (مطبوع ١٩٣ = PDF 194) — built, sw v116
+data_c2_emt2al.js / figs_c2_emt2al.js (F_C2L2AL g1..g4 = q20,22,23,24), n 236–240, answers ب,ج,د,ب,أ... (index: 1,2,3,1,0), all agree with key. q20 caveat: «قطرها 10 cm» so r = 5 cm (my first pass used 10 as radius). Page also starts sub-heading «الملف اللولبي» (q24) still in lesson-2 exam, ch 2. Next: printed ١٩٤ (PDF 195), q25+ (key: 25 ج, 26 د, 27 أ).
