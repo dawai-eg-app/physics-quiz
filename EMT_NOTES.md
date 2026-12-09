@@ -490,3 +490,18 @@ Letters: on printed ١٧٣ the four option figures run RIGHT to LEFT (rightmost 
 - **q65(٢) (n182) = ب 2386.4 لفة.** N = n·ℓ = 3977.3 × 0.6.
 - `node /tmp/verify.js` → BANK 1223، bad 0، sw v102.
 - ملاحظة كروب: صفحة ٣٠٠dpi عرضها ٤٦٧٥ (مش ٣٥٦٠) — أول كروب للجدول قطع عمود «بوصلتان (١)». الجدول كامل من x 1550 لـ 4550.
+
+## Batch AC — printed ١٧٩ (PDF p180), q66-q69 — PUBLISHED
+- commit f111cc8, sw masbah-phy-v103, BANK 1223 -> 1230. Live verified (sw v103, index has data_c2_emt2ac.js, data file has n183-189, figs 406 KB). PAT deleted, lease released, github reported success.
+- rows: n183 q66(1) د 5.03e-4 T | n184 q66(2) أ 1.01e-3 T | n185 q67(1) ب 4.71e-3 T | n186 q67(2) أ 3.14e-3 T | n187 q68 د | n188 q69(1) ب (يقل) | n189 q69(2) أ (يزداد)
+- figs (global F_C2L2L): q67circ, q68both (graphs strip + circuit stacked), q69circ. Letter order verified from 300 dpi page: q67(1) أ3.14 ب4.71 ج6.22 د9.78 ; q67(2) أ3.14 ب5.19 ج6.03 د7.16 ; q66(1) أ2.15 ب4.11 ج3.17 د5.03 ; q66(2) أ1.01 ب3.09 ج2.17 د7.18 ; q68 labels printed right-to-left: أ=straight-up line, ب=horizontal, ج=increasing curve, د=decreasing curve (answer د) ; q69 أ=يزداد ب=يقل ج=لا يتغير د=لا يمكن تحديد.
+- NOTE: build_ac.py rewrites figs from /downloads/c2f/*.png; q68both must be rebuilt from the 300 dpi page (graphs strip = crop (900,3960)-(4420,4740) of p179b-180.png, trim, plus q68circ below).
+
+## NEXT: printed ١٨٠ (PDF page 181) — q70-q74, footer «الفصل 2 | 180», lesson 2 MCQs CONTINUE
+Render: pdftoppm -f 181 -l 181 -r 150 (and -r 300 -> q181-181.png, 4675x6769).
+Preliminary answers (NOT published):
+- q70 = ج 318.18 لفة/متر (ans 2). Graph B vs I straight through origin, at I=4 A -> B=16e-4 T; slope 4e-4 = μ0 N/ℓ -> N/ℓ=318.3.
+- q71 = ب (قلب الملف y) (ans 1). Same N, ℓy=4ℓx; graph x at 30 deg, y at 15 deg from I axis; tan30/tan15=2.154=4μx/μy -> μy>μx. Options: أ قلب x, ب قلب y, ج متساويان, د لا يمكن.
+- q72: coil 500 turns, ℓ=10π cm, B=2.4e-2 T at centre, pole D جنوبي. I = Bℓ/(μ0N) = 12 A. Options: أ 12 A من b إلى a, ب 12 A من a إلى b, ج 24 A من a إلى b, د 24 A من b إلى a. DIRECTION OPEN: need winding sense from q72_z.png (crop (150,2700)-(1900,3700) of q181-181.png). Inside field points S->N i.e. toward C (leftward); apply right-hand grip rule to the drawn turns to get current through R (a is left terminal, b right).
+- q73: long wire wound as a solenoid, poles at A (right) and B (left), battery V_B with current arrow I pointing left in the bottom wire. Options: أ شمالي،شمالي / ب شمالي،جنوبي / ج جنوبي،شمالي / د جنوبي،جنوبي. OPEN: read winding from q73_z.png (crop (150,3900)-(1700,5200)).
+- q74: coil above soft-iron piece on a balance reading W; two batteries with K1 and K2. Options: أ تزداد في الحالتين / ب تقل في الحالتين / ج تزداد في حالة وتقل في الأخرى / د تظل W. Soft iron is attracted either way -> أ likely; confirm from q74_z.png (crop (150,5050)-(1900,6600)) that both switches connect a battery that drives current through the coil (not a short).
