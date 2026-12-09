@@ -1097,3 +1097,15 @@ NEXT: **أسئلة مقال الدرس الثالث** (تبدأ من مطبوع 
 - **اتدفع** (269fc5e، مع notes commits اللي كانت معلقة): sw v142، index فيه emt3e1، data 200 (28352 بايت)، figs 200 (1.48 ميجا). التوكن اتحذف (قايمة التوكنز فاضية).
 - **الدرس الثالث خلص بالكامل**: ٩٦ اختياري (ص ١٩٩–٢٢١) + ٢٢ مقالي (ص ٢٢١–٢٢٤، ٢٩ صف). البنك: ١٤١٥ اختياري + ٢٢٣ مقالي.
 - **الجاي**: مطبوع ٢٢٥ (PDF ٢٢٦) — لسه مش متأكد إيه فيه (غالبًا امتحان الدرس الثالث أو بداية الدرس الرابع ٢٣٦). ابدأ برندر ٢٢٥–٢٢٧ وشوف.
+
+## Batch emt3x1 — أسئلة امتحانات على الدرس الثالث (ص ٢٢٥–٢٢٧)
+- commit d1b3162 pushed to main; sw v143; rows 375–387 (13 MCQ); BANK 1428 / ESS 223; badopts 0 badans 0.
+- Figures: /downloads/c3x/q01..q11.png (11 figs, 2 questions without figure), figs_c2_emt3x1.js (var F_C2L3X1).
+- Answer key grid for the lesson-3 exams: emt_ans PDF 74 = printed 73, header «إجابات أسئلة الامتحانات ✓ على الدرس الثالث». Layout: three consecutive numbers per row, RTL (1 2 3 | 4 5 6 | ...), rows step +3. Read at 500 dpi, crop top-right block. A second block on the same page continues the numbering further (21..110 seen in the left columns) — re-check numbering when the section grows.
+- Keys used and physics-checked: 1أ 2أ 3أ 4أ 5ب 6ج 7أ 8ب 9ج 10ب 11د 12أ 13ب.
+  - q1: I1 arrow points LEFT in the figure (easy to misread as right) -> force up -> أ.
+  - q5: y carries 2I and x carries I (y diagram sits on the right of the figure block, labelled (y)) -> F_y > F_x -> ب.
+  - q6: slope ratio = tan60/tan30 = 3 = (3/4)(Lx/Ly) -> Lx/Ly = 4 = 4/1 -> ج.
+  - q8: slider is wired to the coil end at B, so moving toward B shortens the resistance -> I up -> F up, same direction -> ب.
+  - q11: current arrow points LEFT and field is into the page -> magnetic force downward, same as weight -> 3F -> د.
+- Next: printed 228 (PDF 229) = r-229.png, question 14 onward. Section continues to about printed 235, then lesson 4.
