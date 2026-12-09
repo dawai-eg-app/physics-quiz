@@ -772,3 +772,6 @@ F3 PUSHED 13:03 (ba45cca), live v115, BANK 1276, imgOk 167, token deleted (find-
 ## Batch F4 — امتحان الدرس الثاني س٢٠–٢٤ (مطبوع ١٩٣ = PDF 194) — built, sw v116
 data_c2_emt2al.js / figs_c2_emt2al.js (F_C2L2AL g1..g4 = q20,22,23,24), n 236–240, answers ب,ج,د,ب,أ... (index: 1,2,3,1,0), all agree with key. q20 caveat: «قطرها 10 cm» so r = 5 cm (my first pass used 10 as radius). Page also starts sub-heading «الملف اللولبي» (q24) still in lesson-2 exam, ch 2. Next: printed ١٩٤ (PDF 195), q25+ (key: 25 ج, 26 د, 27 أ).
 F4 PUSHED 13:48 (7e318a5), live v116, BANK 1281, imgOk 171, token deleted. Since last parent report (10:56): 24 new MCQs.
+
+## Batch F5 — امتحان الدرس الثاني س٢٥–٢٨ (مطبوع ١٩٤ = PDF 195) — built, sw v117
+data_c2_emt2am.js / figs_c2_emt2am.js (F_C2L2AM g1,g2), n 241–244, answers ج,د,أ,أ agree with key. Next: printed ١٩٥ (PDF 196), q29+ (key: 29 ج, 30 ب). Push pending.
