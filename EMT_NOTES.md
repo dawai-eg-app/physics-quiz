@@ -760,3 +760,6 @@ NEXT RUN: crop the six figures with the boxes above, base64 into figs_c2_emt2ai.
 
 ## Batch F1 PUSHED 11:33 (5305fea), live sw v113, imgOk 160, token deleted, leases released.
 NEXT: lesson-2 exam from printed ١٩١, q11+ (render PDF 192 at 300dpi, confirm printed page number).
+
+## Batch F2 — امتحان الدرس الثاني س١١–١٤ (مطبوع ١٩١ = PDF 192) — built, committed, sw v114
+data_c2_emt2aj.js / figs_c2_emt2aj.js (F_C2L2AJ g1..g3), n 227–230, answers ب,د,ب,د — all agree with the key (grid rows 4-5). Option letters read at 300dpi. Next: printed ١٩٢ (PDF 193), q15+. Push pending until next token.
