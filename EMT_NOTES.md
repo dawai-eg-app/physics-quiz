@@ -805,3 +805,19 @@ NEXT WAKE: verify q40/q41 option letters at 300dpi + figure geometry, then build
 - Pushed dfa59ad, sw v120, BANK 1300, imgOk 186, bad []. Live check ok.
 - Lesson 2 exam MCQ section COMPLETE at printed 198.
 - PAT: note collision issue — "Note has already been taken" if reusing a note; also the `repo` checkbox click silently did NOT apply once (token had empty scopes → push 403). Verify with execute-js that the repo checkbox value is checked before generating.
+
+## الدرس الثالث (القوة المغناطيسية وعزم الازدواج) — printed 199 = PDF 200 opener + إرشادات، الأسئلة تبدأ printed 200 = PDF 201
+### مفتاح إجابات MCQ (emt_ans PDF 66 = printed 65؛ /downloads/emt_ans/g3-066.png، صفوف S1-S4)
+q1 د · q2 د · q3 ج · q4 أ · q5 (١) ج (٢) أ · q6 أ · q7 ب · q8 د · q9 ج · q10 ب · q11 ج · q12 د · q13 ج · q14 ج · q15 د · q16 ج · q17 ج · q18 ج · q19 (١) د (٢) ج · q20 ب · q21 د · q22 ج · q23 ب · q24 د · q25 ج · q26 (١) ج (٢) ب · q27 ج · q28 ج · q29 (١) ب (٢) ب · q30 (١) أ (٢) د · q31 (١) أ (٢) ج · q32 ج · q33 أ · q34 أ · q35 أ · q36 أ · q37 د · q38 ج · q39 ب · q40 أ · q41 أ · q42 ب · q43 د · q44 د · q45 (١) أ (٢) ب · q46 د · q47 ب · q48 ج · q49 ج · q50 ب · q51 (١) د (٢) ب · q52 د · q53 أ · q54 ج · q55 د · q56 د · q57 ب · q58 ب · q59 ج · q60 ج · q61 (١) د (٢) ب · q62 (١) ب · q63 ب · q64 ج · q65 ب · q66 ب · q67 أ · q68 د · q69 ب · q70 (١) د · q71 ب
+
+### batch emt3aa — n 260-269 (printed 200 = PDF 201: q1 فقط؛ printed 201 = PDF 202: q2-q6)
+- n260 q1 (أشكال أربعة، أي شكل اتجاه القوة صحيح) → د ✓ (شكل د: N أعلى/S أسفل فالمجال لأسفل، والتيار داخل الصفحة → القوة يسار). fig g1=f1.png.
+- n261 q2 (سلك خارج الصفحة في مجال داخل الصفحة) → صفرًا (د) ✓. fig g2=f2.png.
+- n262 q3 (ملف Q + سلك P عند المركز) → لا يتأثر (ج) ✓. fig g3=f3.png.
+- n263 q4 (10 A عمودي على 0.1 T) → 1 N/m (أ) ✓.
+- n264-268 q5 خمسة أجزاء (10 cm, 5 A, 1 Wb/m²): (١) 0°=صفر ج ✓ · (٢) 45°=0.354 أ ✓ · (٣) 90°=0.5 ب (مشتقة) · (٤) 135°=0.354 ب · (٥) 180°=صفر أ.
+- n269 q6 (30 cm, 4 A, 5 T, F=3 N → 30°) → أ ✓.
+- verify: BANK 1310، bad opts 0 bad ans 0. commit f829f7b، sw masbah-phy-v121. الملف المنشور 200 وحجمه 8935 بايت وF_C2L3AA فيه ✓.
+- التوكن القديم "emt2aq" اختفى من صفحة التوكنز؛ والتوكن الجديد اتحذف بعد الدفع.
+- ملاحظة: بعد إنشاء التوكن، submit بيعمل navigation فـ execute-js بيتموت؛ اقرا الصفحة بـ read-page --format text واستخرج ghp_ منه.
+NEXT: printed 202 = PDF 203 (r-203.png متولّد) → q7 onwards. البنك التالي emt3ab / F_C2L3AB.
