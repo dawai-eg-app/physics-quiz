@@ -717,3 +717,21 @@ Printed 190 (PDF 191) = questions 6-10.
 10. two coils, same centre, same turns, different currents; each alone gives B at the centre; table options. KEY ب. Figure + table to be cropped.
 
 PROCEDURE for the answer grid (600dpi, kz-065.png): crop x 0.03-0.51 w, then cut the three columns (0.03-0.19 = questions 3,6,9..; 0.21-0.35 = 2,5,8..; 0.37-0.51 = 1,4,7..). One row band is 0.035 h starting at 0.437 h, pitch 0.0296 h. Reading a single full row band (r1.png / r2.png style, 1500 px wide) is the only reliable way to get the pairing; per-column crops alone confuse ٢/٣/٤ and ٥/٠.
+
+## Lesson-2 exam q1-q10 FINAL (verified against 300dpi option crops)
+1 = د  (I = pi A)  agree with key
+2 = أ  (arc A, largest radius)  agree
+3 = أ  (1/4 B)  KEY DISAGREES with physics (same wire, N/4 -> B/16 = option د) -> publish key answer + flag + explain
+4 = د  (4/9 B)  agree
+5 = أ  (Bx = 2By)  agree
+6 = أ  (0.83 mu I / r = 0.5 + 0.25 + mu I/(4 pi r))  agree
+7 = أ  (B2 = 3 B1)  agree
+8 = ج  (B/3)  agree
+9 = ب  (3B/4)  agree
+10 = ب  (I2 = 2 I1, opposite -> zero)  agree
+Option letters verified at 300dpi: q6 أ=0.83 ب=0.67 ج=0.54 د=0.42; q7 أ=3B1 ب=B1 ج=B1/3 د=3B1/2; q4 أ=2/3B ب=2/9B ج=1/9B د=4/9B; q3 أ=1/4 ب=4 مرات ج=16 مرة د=1/16.
+
+## METHOD lesson (important)
+Reading option letters from the 150dpi page render is unreliable: it gave q7 as أ=3/2B1 when the 300dpi crop shows أ=3B1, and it confused q5's letters. ALWAYS crop the option row from q-NNN.png (300dpi) into a 2-half composite and read it before fixing the answer letter. Crop helper: crop y-band, split at W/2, stack left half over right half (rightmost option = أ).
+Figure crops are stored as base64 PNG data URIs in the figs file: F_C2L2xx.gN="data:image/png;base64,...".
+Next free batch name: data_c2_emt2ai.js / figs_c2_emt2ai.js, global F_C2L2AI (aa..ah, e1..e5, m,o..z are taken).
