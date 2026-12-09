@@ -525,3 +525,4 @@ Preliminary answers (NOT published):
 - **مفتاح إجابات الدرس الثاني لسه مش موجود:** صفحة answers PDF 65 = «إجابات أسئلة الامتحانات على الدرس الثاني» (حلول ١٦/١٧/٢٠)، مش جدول الاختيار من متعدد. جدول الدرس الثاني مكانه لسه متأكدش منه.
 - crops: `q75fig2.png` = (280,440)-(1170,1640) من `q182-182.png`؛ `q79fig.png` = (160,3960)-(1470,4840).
 - **الجاي: النشر أولًا** (PAT + config-c)، تحقق live بعد ~80 ثانية بـ`/tmp/lc3.js` (متوقع BANK 1241, swv v105, nums فيها 195-200)، مسح الـPAT، قفل الـlease، وبعدها مطبوع ١٨٢ = PDF 183.
+- **PUBLISHED** (٦:٥٨ ص): push ebc4479..cef2c75، تحقق live: bad []، BANK 1241، swv masbah-phy-v105، nums فيها 195-200، withImg/imgOk 145/145، c2emt 209. الـPAT اتمسح (401) والـlease اتقفل، github.com report success/submitted.
