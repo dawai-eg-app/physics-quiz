@@ -735,3 +735,14 @@ Option letters verified at 300dpi: q6 أ=0.83 ب=0.67 ج=0.54 د=0.42; q7 أ=3B1
 Reading option letters from the 150dpi page render is unreliable: it gave q7 as أ=3/2B1 when the 300dpi crop shows أ=3B1, and it confused q5's letters. ALWAYS crop the option row from q-NNN.png (300dpi) into a 2-half composite and read it before fixing the answer letter. Crop helper: crop y-band, split at W/2, stack left half over right half (rightmost option = أ).
 Figure crops are stored as base64 PNG data URIs in the figs file: F_C2L2xx.gN="data:image/png;base64,...".
 Next free batch name: data_c2_emt2ai.js / figs_c2_emt2ai.js, global F_C2L2AI (aa..ah, e1..e5, m,o..z are taken).
+
+## Figure crop boxes that work (300dpi q-190.png / q-191.png, fractions x0,x1,y0,y1)
+q1 190 0.015 0.220 0.125 0.300  (narrow x to drop the question text on the right)
+q2 190 0.015 0.985 0.355 0.450  (four arcs A-D; stop above the option row)
+q5 190 0.250 0.700 0.740 0.880  (two coils x,y)
+q6 191 0.015 0.300 0.020 0.160  (straight wire + two rings, radii r and 2r)
+q8 191 0.015 0.300 0.380 0.545  (two rings, centre O)
+q10 191 0.015 0.300 0.630 0.800 (two rings I1,I2, radii r and 2r)
+Trim helper: mask = grey < 235, keep rows/cols with >=3 dark px, pad 12 px.
+Verified visually: all six crops contain the intended drawing. Crops already saved as /downloads/c2f/fig_q1.png ... fig_q10.png (need re-crop with the narrower x above).
+STILL TO VERIFY at 300dpi before writing rows: option letters for q1, q2, q5 (q3,q4,q6,q7,q9 done; q8/q10 letters come from the grid + option text already read).
