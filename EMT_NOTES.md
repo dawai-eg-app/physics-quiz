@@ -665,3 +665,6 @@ A_X = A_Y/2 ⇒ R_X = 2R_Y ⇒ I_X = I_Y/2، والطول واحد ⇒ نفس ن
 - **١٠** (بداية قسم «الملف اللولبي»): أثبت أن B = μV/(ℓR) عند منتصف محور ملف لولبي مقاومة اللفة R وطوله ℓ وفرق الجهد V.
   الحل: B = μ₀nI، n = N/ℓ، والمقاومة الكلية = NR ⇒ I = V/(NR) ⇒ B = μ₀(N/ℓ)(V/(NR)) = **μ₀V/(ℓR)**.
 - **١١**: أربعة مقترحات لزيادة B لملف لولبي قلبه هوائي: (١) زيادة شدة التيار. (٢) زيادة عدد اللفات لكل وحدة طول (لفات أكثر أو طول أقل). (٣) وضع قلب من مادة عالية النفاذية (حديد مطاوع). (٤) تقليل طول الملف مع الحفاظ على عدد اللفات (نفس معنى ٢ لكن بصيغة مستقلة).
+
+## Batch E3 (printed ١٨٦ essays ٦-١١) built, sw v110, global F_C2L2E3, ESS 171->178
+Key (emt_ans pdf p.62-63 = kx-062/063/064): q7 concentric rings currents are OPPOSITE (outer cw, inner ccw) -> answer: halve inner current (my earlier same-direction reading was wrong). q8: repulsion = weight of Y. q9: B=Bring+Bx-By; double x -> increases, double y -> decreases not zero. q6 I=2A. Two rows for q9 (one per sub-part). Next: printed ١٨٧ (PDF 188).
