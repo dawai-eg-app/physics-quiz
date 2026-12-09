@@ -788,3 +788,12 @@ Key row 11 = q31 أ, q32 ب, q33 ج (columns read right-to-left: q31 rightmost).
 Verify: BANK 1294, ESS 194, bad opts 0, bad ans 0. Token deleted (tokens page shows none).
 NEXT: printed ١٩٧ (PDF 198), q38+ (key row 13: 38 أ, 39 ب; confirm).
 Figure crop boxes (300dpi, fractions): q29 f29 0.010-0.300/0.025-0.135; q30 0.080-0.348/0.280-0.372 (the wire is the ⊗ point, no line drawn); q31 0.015-0.445/0.482-0.628; q34 0.010-0.300/0.008-0.130; q35 0.010-0.310/0.238-0.380; q37 0.010-0.300/0.715-0.925; q36 cells x {a 0.738-0.968, b 0.498-0.728, g 0.258-0.488, d 0.018-0.248} y 0.528-0.690 → 2x2 composite.
+
+## Page printed ١٩٧ = PDF 198 — read, NOT built yet (next wake)
+Rendered p-198.png / q-198.png. Questions 38, 39, 40, 41.
+Key row 13 = ٣٧ د, ٣٨ أ, ٣٩ ب. Key row 14 = ٤٠ د, ٤١ ب, ٤٢ أ.
+- q38 (two solenoids 2ℓ/R and ℓ/3R, equal B): I₁=2I₂ → V₁/V₂ = 2R/3R = 2/3 = أ ✓ key. Figure: two coils with R and 3R.
+- q39 (cut the coil to half length): n unchanged, R halves → current doubles, B doubles → the quantity that halves is المقاومة الأومية = ب ✓ key.
+- q40 (circular coil r=10cm N=14 I=2A around a solenoid N=28 ℓ=10cm): B_coil = μ·14·2/(2·0.1) = 140μ; B_sol = μ·(28/0.1)·I = 280μI → I = 0.5 A OPPOSITE (ج). Key says د (2 A same direction) → DISAGREES, needs 300dpi option crop + figure check before publishing (probably publish key + flag).
+- q41 (battery r=0, R, solenoid R, lamp R): if the lamp filament burns, series circuit opens → B = 0 (تنعدم). Key says ب (تزداد) → DISAGREES; the figure must be read at 300dpi to see whether the lamp is in series or parallel before deciding. If parallel, burnout raises total R and B falls (أ), still not ب.
+NEXT WAKE: verify q40/q41 option letters at 300dpi + figure geometry, then build data_c2_emt2ap.js / figs_c2_emt2ap.js (F_C2L2AP), n from 254, and push with a fresh config-c PAT.
