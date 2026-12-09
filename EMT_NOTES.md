@@ -505,3 +505,13 @@ Preliminary answers (NOT published):
 - q72: coil 500 turns, ℓ=10π cm, B=2.4e-2 T at centre, pole D جنوبي. I = Bℓ/(μ0N) = 12 A. Options: أ 12 A من b إلى a, ب 12 A من a إلى b, ج 24 A من a إلى b, د 24 A من b إلى a. DIRECTION OPEN: need winding sense from q72_z.png (crop (150,2700)-(1900,3700) of q181-181.png). Inside field points S->N i.e. toward C (leftward); apply right-hand grip rule to the drawn turns to get current through R (a is left terminal, b right).
 - q73: long wire wound as a solenoid, poles at A (right) and B (left), battery V_B with current arrow I pointing left in the bottom wire. Options: أ شمالي،شمالي / ب شمالي،جنوبي / ج جنوبي،شمالي / د جنوبي،جنوبي. OPEN: read winding from q73_z.png (crop (150,3900)-(1700,5200)).
 - q74: coil above soft-iron piece on a balance reading W; two batteries with K1 and K2. Options: أ تزداد في الحالتين / ب تقل في الحالتين / ج تزداد في حالة وتقل في الأخرى / د تظل W. Soft iron is attracted either way -> أ likely; confirm from q74_z.png (crop (150,5050)-(1900,6600)) that both switches connect a battery that drives current through the coil (not a short).
+
+## Batch AD — printed ١٨٠ (q70-q74، ٥ صفوف) — PUBLISHED
+- commit ebc4479، sw masbah-phy-v104، BANK 1230 → 1235. Live verified: bad []، BANK 1235، swv v104، nums فيها 190-194، withImg/imgOk 143/143. PAT اتمسح (stillThere false)، github report success/submitted، lease released (config-c).
+- rows: n190 q70 ج 318.18 لفة/م | n191 q71 ب قلب y | n192 q72 ب 12 A من a إلى b | n193 q73 ب (A شمالي، B جنوبي) | n194 q74 أ (تزداد في الحالتين).
+- أشكال (global F_C2L2M): q70graph، q71graph، q72circ، q73circ، q74circ — كلها من q181-181.png (300 dpi) مع trim تلقائي + pad 14.
+- **طريقة قراءة اتجاه اللف (اتأكدت في q72 و q73):** الخطوط المائلة على الوجه الأمامي بتهبط ناحية +x (slope +0.17 لـ q72 و +0.13 لـ q73، بالقياس على الـmask الأزرق). في q73 الـcore مستطيل والخطين الاتنين مرسومين، والمميز هو سلك البطارية المتقطع (dashed = خلف الـcore) وبعده القوس فوق الحافة ثم السلك الأمامي. القاعدة: تيار على الوجه الأمامي لأعلى ⇒ المجال ناحية اليسار (N عند الطرف الأيسر).
+  - q72: D جنوبي ⇒ N عند C ⇒ التيار الأمامي لازم لأعلى ⇒ التيار يدخل الملف من طرف D ويخرج من C ⇒ في R من a إلى b.
+  - q73: البطارية + على الشمال (الخط الطويل) والسهم I ناحية الشمال ⇒ التيار يدخل من B ⇒ التيار الأمامي لأسفل ⇒ N عند A (اليمين).
+- ملاحظة: بطارية q72 مرسومة كمستطيل أحمر من غير أقطاب، فالاتجاه اتحدد من الحقل المعطى (D جنوبي) مش من البطارية.
+- الجاي: مطبوع ١٨١ = PDF page 182 (pdftoppm -f 182 -l 182 -r 150). لو الصفحة خلصت الدرس الثاني → تقرير نهاية الدرس + المقالي.
