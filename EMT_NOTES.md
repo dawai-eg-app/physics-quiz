@@ -763,3 +763,4 @@ NEXT: lesson-2 exam from printed ١٩١, q11+ (render PDF 192 at 300dpi, confirm
 
 ## Batch F2 — امتحان الدرس الثاني س١١–١٤ (مطبوع ١٩١ = PDF 192) — built, committed, sw v114
 data_c2_emt2aj.js / figs_c2_emt2aj.js (F_C2L2AJ g1..g3), n 227–230, answers ب,د,ب,د — all agree with the key (grid rows 4-5). Option letters read at 300dpi. Next: printed ١٩٢ (PDF 193), q15+. Push pending until next token.
+F2 PUSHED 12:18 (4bcf04e), live v114, BANK 1271, imgOk 163, token deleted. NEXT: printed ١٩٢ (PDF 193) q15+. Lesson: when deleting the PAT, grab the Delete ref from find/read-page (not grep), and verify 'physics-quiz push' count 0 before releasing.
