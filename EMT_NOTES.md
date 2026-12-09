@@ -993,3 +993,17 @@ Live: the site's own counter reads ١٣٨٠ سؤال ✓ (the browser session hu
 Token "emt3ao push 1209k" deleted ✓ (fresh navigation shows an empty token list).
 **Geometry fix**: in this chapter printed = PDF − 1 (the footer of PDF 216 reads 215). The older "−6" note is wrong for ch.2 lesson 3.
 Next: printed 216 = PDF 217, q68 onward → emt3ap (F_C2L3AP), n from 340. Keys already known: 68=د، 69=ب، 70(١)=د، 70(٢)=أ، 70(٣)=ج، 71=ب (check on the page whether 70 is the three-part question).
+
+## emt3ap — printed 216 (PDF 217), q68–q73, n340–348
+Key grid on g3-066 ends at 71 (last rows: 68=د 69=ب 70(١)=د 70(٢)=أ 70(٣)=ج 71=ب). No grid entries for 72, 73 — their answers come from the written solutions on answer-book printed pages 68–69 (`/downloads/emt_ans/s-069.png`, `s-070.png`, PDF pages 69–70 of emt_ans.pdf).
+- n340 q68 (g1=fig68): five wires x,y,z,k,l spacing d; k=(μ/2π)I²/d → x=l: 1+½+⅓+¼ ≈ 2.08; y=k: 1−1−½−⅓ ≈ 0.83; z: 1+½−1−½ = 0 ⇒ x=l>y=k>z = د ✓ مفتاح.
+- n341 q69: τ max when plane ∥ B (normal ⊥ B) = ب ✓ مفتاح.
+- n342-344 q70(١)(٢)(٣) (g2=fig70, coil abcd between N/S, vertical axis): ab ∥ axis ⇒ F constant = د ✓; bc turns from ∥ B (F=0) to ⊥ B (F max) ⇒ يزداد = أ ✓; torque max → 0 over the quarter turn ⇒ يقل حتى ينعدم = ج ✓.
+- n345 q71: plane ∥ B ⇒ I = 20/(0.4×0.03×200) = 8.33 A = ب ✓ مفتاح.
+- n346 q72: τ = 0.25×10×0.2×500×sin30 = 125 N.m = د (no grid entry; exact and unique among the options; matches the written-solution method).
+- n347-348 q73(١)(٢): A=0.02 m², plane 60° ⇒ normal 30° ⇒ τ = 0.4×3×0.02×200×0.5 = 2.4 = ب; plane ⊥ B ⇒ τ = 0 = د — both confirmed by the written solution on printed 69.
+BANK 1389 + 194 essays, sw masbah-phy-v136, commit 8b54e04.
+Live: الموقع بيقول ١٣٨٩ سؤال ✓ (web_fetch بياخد نسخة مخزّنة — لازم ?v=timestamp عشان تشوف العدّاد الجديد).
+Token "emt3ap push 1209m" deleted ✓، الـlease اتقفل success/submitted ✓.
+**ملاحظة**: كتب الحلول (printed 68–69) فيها ثلاث إجابات لسؤال 73 (2.4 / 0 / 4.8) — الصفحة المطبوعة 216 فيها جزئين بس. لو ظهر جزء (٣) في أول ص 217 نضيفه.
+Next: printed 217 = PDF 218، من q74 → emt3aq (F_C2L3AQ)، n من 349. مفاتيح معروفة من كتب الحلول: 74=د (4.52 N.m)، 75=د (1.57 N.m)، 76=أ (1 A.m²)، 79=ب.
