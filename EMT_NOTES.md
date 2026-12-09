@@ -1109,3 +1109,12 @@ NEXT: **أسئلة مقال الدرس الثالث** (تبدأ من مطبوع 
   - q8: slider is wired to the coil end at B, so moving toward B shortens the resistance -> I up -> F up, same direction -> ب.
   - q11: current arrow points LEFT and field is into the page -> magnetic force downward, same as weight -> 3F -> د.
 - Next: printed 228 (PDF 229) = r-229.png, question 14 onward. Section continues to about printed 235, then lesson 4.
+
+## Batch emt3x2 — أسئلة امتحانات على الدرس الثالث (ص ٢٢٨–٢٣٠)
+- commit ccd7eaa pushed; sw v144; rows 388–401 (14 MCQ); BANK 1442 / ESS 223; badopts 0 badans 0.
+- Figures: /downloads/c3y/q14..q27.png (14 figs, all have images), figs_c2_emt3x2.js (var F_C2L3X2).
+- Keys used and physics-checked: 14أ 15أ 16ب 17أ 18ب 19ج 20ج 21د 22د 23أ 24ج 25أ 26ب 27أ.
+  - q14: key (أ) «فرق كثافة الفيض أعلى وأسفل السلك» — flagged راجعها مع المدرس in why (true reason = force on moving free electrons).
+  - q22: X current arrow points DOWN -> net force left -> د. Verified at 2x zoom.
+  - q23: mutual force uses the overlapping length only = 50 cm from the figure (not the full 1 m of x) -> 2.67e-6 -> أ.
+- Next: printed 231 (PDF 232 = r-232.png) question 28 onward. Section runs to about printed 235, then lesson 4.
