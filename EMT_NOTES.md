@@ -689,3 +689,31 @@ Key (emt_ans pdf p.62-63 = kx-062/063/064): q7 concentric rings currents are OPP
 **الدرس الثاني (الملف الدائري) خلص بالكامل: اختياري + مقالي (ص١٨٥-١٨٨).**
 ### Next
 مطبوع ١٨٩ = PDF 190: «أسئلة امتحانات على الدرس الثاني» (اختياري من متعدد) — رندر: `cd /downloads/emt_c2 && pdftoppm -f 190 -l 190 -r 150 -png ../emt_q.pdf p`. مفتاحها في /downloads/emt_ans/kx-066 (إجابات الدرس الثالث) — **لأ**، ده مفتاح الدرس التالت؛ دور على مفتاح امتحانات الدرس الثاني (kx-064/065 فيه «إجابات أسئلة الامتحانات على الدرس الثاني» grid في أسفل kx-065).
+
+## Lesson-2 exam answer grid (answer key printed p65 = kx-065, re-rendered at 600dpi as kz-065)
+Layout: 3 columns read right-to-left, 15 rows. Col A = 1,4,7,...,43; col B = 2,5,8,...,41; col C = 3,6,9,...,42.
+Read from 600dpi crops split per column (gc0=colC, gc1=colB, gc2=colA) plus gtop.png for rows 1-2.
+1=د 2=أ 3=أ 4=د 5=أ 6=أ 7=أ 8=ج 9=ب (uncertain ب/ج) 10=ب 11=ب 12=د 13=ب 14=د 15=أ
+16=ب 17=د 18=ج 19=ب 20=ب 21=ج 22=د 23=ب 24=أ 25=ج 26=د 27=أ 28=أ 29=ج 30=ب
+31=د 32=ب 33=ج 34=ج 35=ج 36=د 37=د 38=أ 39=ب 40=د 41=ب 42=أ 43=أ
+RULE: grid is a cross-check, not gospel. Solve each question myself; where we disagree, re-crop that single entry at native 600dpi and re-read.
+
+## Lesson-2 exam section (printed 189-190 = PDF 190-191), questions 1-10 solved
+Options are laid out RTL: أ is the RIGHTMOST option. Always confirm a letter by cropping the option row at 300dpi (q-NNN.png) and reading it, never from the 150dpi page.
+
+Printed 189 (PDF 190) = questions 1-5. Note the book misprints q2's number as "1" again; the exam's own numbering runs 1..43 and matches the grid.
+1. two wires x (1 A) and y (2 A) with a semicircular arc of radius d whose centre is M, d from M to the wire x. The straight part of y lies on the line through M so its field at M is zero; arc gives mu*2A/(4d), wire x gives mu*I/(2*pi*d) -> I = pi A = option د. KEY د. agree.
+2. four half-rings, least B at centre = largest radius r1 = arc A = option أ. KEY أ. agree.
+3. same wire rewound from N to N/4 turns, same current: length fixed -> r grows 4x -> B' = B/16 = option د. KEY أ = 1/4 B. DISAGREE -> publish the key's answer with the flag راجعها مع المدرس and explain that 1/4 only holds if the radius stayed the same.
+4. same wire rewound to 2N/3 turns, same current: r grows 3/2 -> B' = (2/3)^2 B = 4B/9 = option د. KEY د. agree.
+5. two identical coils, x has twice y's turns -> Bx = 2By = option أ. KEY أ. agree.
+Options verified at 300dpi: q3 أ=1/4, ب=4 مرات, ج=16 مرة, د=1/16. q4 أ=2/3B, ب=2/9B, ج=1/9B, د=4/9B.
+
+Printed 190 (PDF 191) = questions 6-10.
+6. concentric rings, same centre, each carries I; figure radii/directions to be cropped (answer candidates 0.42/0.54/0.67/0.83 * mu I / r). KEY أ.
+7. coil N turns radius r current I -> B1; current becomes 3I -> B2 = 3B1. KEY أ = 3/2 B1 as read -> CONFLICT, re-crop q7's option row from q-191.png at 300dpi before deciding.
+8. two rings same centre same current I, resultant B; one current reversed -> B/3 = ج. KEY ج. agree (implies the outer ring has twice the radius).
+9. coil N turns radius r current I -> B; a quarter of the turns cut, same current -> 3B/4 = ج. KEY ب or ج in the grid (entry 9 was the uncertain one) -> physics says ج.
+10. two coils, same centre, same turns, different currents; each alone gives B at the centre; table options. KEY ب. Figure + table to be cropped.
+
+PROCEDURE for the answer grid (600dpi, kz-065.png): crop x 0.03-0.51 w, then cut the three columns (0.03-0.19 = questions 3,6,9..; 0.21-0.35 = 2,5,8..; 0.37-0.51 = 1,4,7..). One row band is 0.035 h starting at 0.437 h, pitch 0.0296 h. Reading a single full row band (r1.png / r2.png style, 1500 px wide) is the only reliable way to get the pairing; per-column crops alone confuse ٢/٣/٤ and ٥/٠.
