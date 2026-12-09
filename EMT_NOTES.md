@@ -308,3 +308,17 @@ Lesson-2 essays are therefore DONE. What remains in this book section is the pre
 - **q22** hollow cylinder radius R, P on the surface and Q at 4R from the axis → B_P = **4 B_Q** (option ج).
 - **q23** long wire in three positions (30°, 60°) around P: B ∝ 1/sin θ → **B₁ > B₂ > B₃** (option أ) — confirm the option order by zoom.
 Still to do before building: zoom q8, q11, q14, q17 arrows, q20, q21, q23; crop one figure per question; then build the MCQ batch (ch 1, type كتاب الامتحان, src «ص ١٥٩» ... «ص ١٦٣»).
+
+## Batch N — c2 lesson1 exam block, questions ١-٨ (printed ١٥٩-١٦٠) — PUBLISHED
+- commit `2266b70`, sw `masbah-phy-v87`, files `data_c2_emt2m.js` + `figs_c2_emt2m.js` (global `F_C2E2M`, keys x01,x02,x03,x04s,x06,x07,x08).
+- Live confirmed 2:38 AM: `bad:[] BANK 1140 ESS 166 swv masbah-phy-v87 swHasNew true`.
+- Rows: n92 = exam q1 (استرشادي ٢٥) ans د ١/٣ **flagged** (exact ratio with the 30° tilt is 0.38, not in the options);
+  n93 = q2 (تجريبي/يونيو ٢١) ans ب `B_y < B_x`; n94 = q3 ans ج 3B₁/5 عكس الاتجاه;
+  n95 = q4 (دور أول ٢١) ans د I₄; n96 = q5 (دور أول ٢٣) ans ج 0.125 m من X;
+  n97 = q6 (دورات ٢١) ans د «يظل في موضعه دون انحراف»; n98 = q7 (دورات ٢١) ans ج «أقرب للسلك x عن السلك y»;
+  n99 = q8 (دور أول ٢٢) ans د `B_E > B_C > B_D > B_A`.
+- **q9 (تجريبي ٢٣، printed ١٦١) هو نسخة مطابقة حرفيًا لـ q5** (نفس الأرقام والاختيارات) → لم يُضف تكرارًا.
+- Corrections made this run: q6's real options are (أ تجاه X / ب تجاه Y / ج تجاه Z / د يظل في موضعه) — my earlier transcription of «القطب الشمالي... ينحرف ناحية السلك» was wrong; q7's options are أقرب/أبعد بين الأسلاك.
+- q8 option order settled by a zoomed crop of the four letter circles: أ = `B_C>B_D>B_A>B_E` (TR), ب = `B_D>B_C>B_E>B_A` (TL), ج = `B_A>B_C>B_D>B_E` (BR), د = `B_E>B_C>B_D>B_A` (BL). The 2×2 rule holds.
+- The exam answer grid (k2-055) is **not** reliable for letter pairing: it reads ٢ = د where the physics is ب, so from here on solve each exam question from physics and use the grid only as a hint.
+- Next: exam q10-q23 (printed ١٦١-١٦٣, renders p-162..p-164), then the lesson-2 MCQ set (41 rows, printed ٥٤ grid) after printed ١٦٣.
