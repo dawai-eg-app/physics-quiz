@@ -414,3 +414,25 @@ Still to do before building: zoom q8, q11, q14, q17 arrows, q20, q21, q23; crop 
 - دروس المقاسات: قصّ الأشكال من hw-172.png (300dpi) بالإحداثيات: q19 (560,770,1450,1920)، q20 (330,1940,1000,2860)، q21 (700,3100,1450,3950)، q24 (340,5500,1000,6350) — ثم تقليم bbox.
 - ملاحظة: عند إنشاء PAT جديد، لو صفحة التوكن ظهرت على /settings/tokens اقرأ التوكن من body.innerText (regex ghp_) — عناصر code/span مش بتلقطه.
 - التالي: مطبوع ١٧٢ (p-173.png) وكل ما بعده.
+
+## Batch V — printed ١٧٢ (p-173.png), lesson-2 MCQs q25–q29 → rows n146–n152
+- commit `3647c34`, sw v95, figs `figs_c2_emt2v.js` global `F_C2L2E` (q25, q28, q29)
+- q25 → د (3I): B_in=μI/2r, B_out=μI/4r; outer must exceed 2I to flip.
+- q26(١) → ج 40.2×10⁻³ (8.8+31.4) · q26(٢أ) → أ 22.6×10⁻³ (diff) · q26(٢ب) → ب 32.6×10⁻³ (√sum²).
+- q27 → د 200 لفة (N₂=N₁r₂/r₁).
+- q28 → د μ/8r: inner semicircle r → μI/4r, outer 2r → μI/8r, opposite; straight parts pass through c.
+- q29 → ب 80°: μI/2r = 9μIθ/(8πr) → θ=4π/9.
+- Figure reading: v28/v29 needed two re-crops; the figure row of a page sits ~y5460–6300 at 300 dpi, and the printed-172 q28 figure is at y4560–5260.
+
+## Batch W — printed ١٧٣ (p-174.png), lesson-2 MCQs q40–q44 → rows n153–n157
+- commit `b382280`, sw v96, figs `figs_c2_emt2w.js` global `F_C2L2F` (q41 grid, q42, q43)
+- q40 → ج 2/3: B₂=3B₁, r_out=2r_in → N₂=1.5N₁.
+- q41 → ج: radii r,2r,3r; weights 1,0.5,0.333; sums أ=1.83, ب=1.17, ج=0.167, د=0.83 (all four distinct — good self-check).
+- q42 → ج 2.7I مع عقارب الساعة: radii 2r,3r,5r; B_x=μI/4r, B_z=μI/5r (z carries 2I) → 0.45μI/r → I_y=2.7I opposite.
+- q43 → أ للخارج: arcs r,2r,3r,4r in series with alternating senses; out = μI/4r+μI/12r = 0.333, in = μI/8r+μI/16r = 0.1875.
+- q44 → أ أكبر من d (r=πd).
+
+### Reliable method for reading arrow directions (multi-ring option figures)
+Do NOT eyeball small arrowheads, and do not trust a montage: crop each option separately from a 300 dpi render.
+Programmatic read that worked on q41: blue mask (B>100, B−R>40, B−G>20) → erode 3 px in 8 directions (kills the thin arcs, keeps solid arrowheads) → connected components ≥25 px → for each blob compare the mean column-sum of the first vs last 20% of its bbox: narrow side = tip. Blob y order gives the ring (smallest y = outermost).
+Letters: on printed ١٧٣ the four option figures run RIGHT to LEFT (rightmost = أ). Always crop the label circle itself and read the glyph; the labels sit ~y2400 at 300 dpi, i.e. ~640 px below the ring tops.
