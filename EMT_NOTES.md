@@ -556,3 +556,35 @@ Preliminary answers (NOT published):
 - التيار في الاتنين من نفس الناحية وبنفس اتجاه اللف ⇒ وجه التيار الأمامي لأسفل ⇒ المجال داخل كل ملف ناحية اليمين ⇒ **N عند الطرف اليمين لكل ملف**.
 - الأطراف المتقابلة: يمين y = N ، شمال x = S ⇒ **تجاذب ⇒ ب**.
 - ملاحظة مهمة: لو اللفّين كانوا متعاكسين (مرايا) كان الاتجاه هيبقى تنافر؛ الحكم بيعتمد على «نفس اتجاه اللف + التيار من نفس الناحية» وده اللي اتأكد من الكروبات.
+
+## Batch AG — printed ١٨٢/١٨٣ (2026-12-09 ~07:45 EET), sw v107
+Files: `figs_c2_emt2ag.js` (global `F_C2L2P`, keys q83/q84), `data_c2_emt2ag.js`; index.html + sw.js patched to v107 (script tag + ASSETS, figures file before data file).
+
+| n | printed | question | answer |
+|---|---|---|---|
+| 203 | ١٨٢ q83 | ملفان لولبيان متماثلان، 2I و I، اتجاه المجال الكلي عند X | ج إلى أعلى الصفحة |
+| 204 | ١٨٢ q84 | جهاز الملفين على زنبركات، ماذا يحدث عند غلق K | ب يتجاذبان |
+| 205 | ١٨٣ q85(1) | ملفان داخل بعضهما، تياران في نفس الاتجاه | أ 125.71×10⁻⁶ T |
+| 206 | ١٨٣ q85(2) | نفس الملفين، تياران متضادان | ج 75.43×10⁻⁶ T |
+| 207 | ١٨٣ q87 | ملف دائري → لولبي طوله 20r | ب B/10 |
+| 208 | ١٨٣ q88 | نصف قطر 2.2 cm → طول 110 cm | د 0.04 B |
+| 209 | ١٨٣ q89 | لولبي → ملف دائري (r = 5 cm) | ج 8×10⁻⁵ T |
+| 210 | ١٨٣ q90(1) | لولبي + ملف دائري، نفس الاتجاه | ج 5.87×10⁻⁴ T |
+| 211 | ١٨٣ q90(2) | نفس الوضع، اتجاهان متضادان | أ 4.19×10⁻⁴ T |
+
+All numeric answers reproduce an exact option value (self-check).
+
+### q83 winding sense — settled by measurement, not by eye
+The 900px render `prevAG_q83.png` (in /downloads/c2f) has black bands on a grey body. Column scan inside each coil, 3 columns per coil, 11 band crossings each:
+- left coil: y of the k-th crossing 150 → 156 → 162 as x goes 275 → 300 → 325 ⇒ bands **descend to the right** ("\").
+- right coil: 156 → 150 → 146 as x goes 620 → 645 → 668 ⇒ bands **rise to the right** ("/") — mirrored.
+Current enters at the BOTTOM of both coils (bottom lead arrow points into the coil, top lead arrow points away).
+⇒ left (2I): front-face current LEFT ⇒ internal field DOWN ⇒ N at bottom ⇒ outside field at X is UP.
+⇒ right (I): front-face current RIGHT ⇒ internal field UP ⇒ N at top ⇒ outside field at X is DOWN.
+2I dominates ⇒ net UP ⇒ **ج**. (Earlier eye-read of the 5x crops had the two senses swapped; the column scan is the reliable read.)
+
+### q86 (printed ١٨٣) — HELD, not published
+Two identical coils, battery V_B and r = 0 in each branch, switch K on one, field at the shared midpoint p. With identical windings and opposing currents the net field at p is zero both open and closed, so both «لا تتغير» and «تصبح صفر» can be argued. Ask the parent for a decision.
+
+### Next
+Printed ١٨٤ = PDF page 185: `cd /downloads/emt_c2 && pdftoppm -f 185 -l 185 -r 150 -png ../emt_q.pdf p`.
