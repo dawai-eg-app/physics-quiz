@@ -746,3 +746,6 @@ q10 191 0.015 0.300 0.630 0.800 (two rings I1,I2, radii r and 2r)
 Trim helper: mask = grey < 235, keep rows/cols with >=3 dark px, pad 12 px.
 Verified visually: all six crops contain the intended drawing. Crops already saved as /downloads/c2f/fig_q1.png ... fig_q10.png (need re-crop with the narrower x above).
 STILL TO VERIFY at 300dpi before writing rows: option letters for q1, q2, q5 (q3,q4,q6,q7,q9 done; q8/q10 letters come from the grid + option text already read).
+Option letters now verified at 300dpi for all ten: q1 أ=π/2 A ب=π/4 A ج=2π A د=π A; q2 أ=A ب=B ج=C د=D; q5 أ=2By ب=By ج=½By د=4By. (q1's options sit in a 2x2 block: right column أ/ج, left column ب/د.)
+So all ten answer letters are confirmed: 1د 2أ 3أ(flagged) 4د 5أ 6أ 7أ 8ج 9ب 10ب.
+NEXT RUN: crop the six figures with the boxes above, base64 into figs_c2_emt2ai.js, write the ten rows in data_c2_emt2ai.js with an Arabic why each, patch index.html + sw.js (bump sw), verify, push, live-check, log.
