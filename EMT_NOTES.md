@@ -968,3 +968,28 @@ Key letters: 53=أ 54=ج 55=د 56=د 57=ب — all matched derivation, no flags.
 Note: q55 option pairs print RTL — displayed "2 A، 6 A" reads logically as (I₁=6, I₂=2); app stores logical order.
 BANK 1368 + 194 essays, sw masbah-phy-v133, commit 49ddff5.
 Next: printed 214 = PDF 215, q58 onward → emt3an (F_C2L3AN), n from 328.
+
+## emt3an — printed 214 (PDF 215), q58–q62, n328–334
+Key letters: 58=ج 59=ج 60=ج 61(١)=د 61(٢)=ب 62(١)=ب 62(٢)=د — all matched derivation, no flags.
+- n328 q58 (g1=fig58): X(I) Y(3I) Z(2I) all up, X–Y d, Y–Z 2d → pulls on Y equal and opposite ⇒ zero = ب.
+- n329 q59 (g2=fig59): z(2I) y(I) x(I), d,d → units 4 / 2 / 6 ⇒ z largest = ج.
+- n330 q60 (g3=fig60): a,b,c all down, a–b 2d, b–c d → pull from c (d) beats a (2d) ⇒ in plane to the right = ج.
+- n331 q61(١) (g4=fig61): 5 A each, 20/40 cm, a,c same dir → 2e-7×25×(5−2.5) = 12.5e-6 = د.
+- n332 q61(٢): opposite ⇒ sum 7.5 ⇒ 37.5e-6 = ب.
+- n333 q62(١): 2/x = 3/(10−x) ⇒ x = 4 cm = ب.
+- n334 q62(٢): B = 2e-7(2/0.04 + 3/0.06) = 2e-5, F = 2e-5×5×0.1 = 1e-5 = د.
+BANK 1375 + 194 essays, sw masbah-phy-v134, commit 8346afc (also carried notes commit 345dfdc).
+Correction: an earlier summary had 62(٢)=ج — wrong; grid re-read gives د and the physics gives 1e-5 = د ✓.
+
+## emt3ao — printed 215 (PDF 216), q63–q67, n335–339
+Key grid (crop kG.png, rows 61–71): 61(١)=د 61(٢)=ب 62(١)=ب 62(٢)=د 63=ب 64=ج 65=ب 66=ب 67=أ 68=د 69=ب 70(١)=د 70(٢)=أ 70(٣)=ج 71=ب — all matched, no flags.
+- n335 q63 (g1=fig63): (1) 12 A up at 40 cm, (2) 5 A down at 10 cm, net on (3) = 3e-6 left → with I₃ up: 10e-6·I₃ left − 6e-6·I₃ right = 4e-6·I₃ ⇒ I₃ = 0.75 A from a to b = ب.
+- n336 q64 (g2=fig64): P,R both into page ⇒ attract ⇒ force down; P,Q opposite ⇒ repel ⇒ force left ⇒ diagonal down-left = (C) = ج.
+- n337 q65 (g3=fig65): z(I₂ up) y(2 A down) x(I₁ down) ⇒ F = (μ/2π)(2/d)(I₁+I₂); reversing x gives (μ/2π)(2/d)(I₁−I₂) = ½F ⇒ I₁ = 3I₂ = ب.
+- n338 q66 (g4=fig66): x 2I, y I, z 2I, k I, spacing d ⇒ on z: 2+2 left vs 2 right ⇒ (μ/2π)(2I²/d) = μI²/(πd) = ب.
+- n339 q67 (g5=fig67): x,y,z,m all I, spacing d ⇒ F on z = k/2, on m = (11/6)k ⇒ (11/3)F = أ.
+BANK 1380 + 194 essays, sw masbah-phy-v135, commit 4a33a8a.
+Live: the site's own counter reads ١٣٨٠ سؤال ✓ (the browser session hung on page navigation twice; the rendered counter is the check that landed).
+Token "emt3ao push 1209k" deleted ✓ (fresh navigation shows an empty token list).
+**Geometry fix**: in this chapter printed = PDF − 1 (the footer of PDF 216 reads 215). The older "−6" note is wrong for ch.2 lesson 3.
+Next: printed 216 = PDF 217, q68 onward → emt3ap (F_C2L3AP), n from 340. Keys already known: 68=د، 69=ب، 70(١)=د، 70(٢)=أ، 70(٣)=ج، 71=ب (check on the page whether 70 is the three-part question).
