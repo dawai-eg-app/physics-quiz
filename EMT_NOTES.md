@@ -282,3 +282,29 @@ Read rows ٧-٢٣ as (number → letter): ٧ أ, ٨ د, ٩ ج, ١٠ ب, ١١ د,
 ## BATCH M published — chapter 2, lesson 2 essays (printed ١٥٨), commit b2bd606, sw v86
 Six essay rows ١١-١٦ in ESS (`data_c2_emt2e1.js`, figures `figs_c2_emt2e1.js`, global `F_C2E2E1`, images e12-e16 cropped from a 300 dpi render `hi-159.png`; q11 has no figure). Every answer cross-checked against the book's key on printed ٥٢-٥٣. Live check: `bad:[] BANK 1132 ESS 166 swv masbah-phy-v86 swHasNew true`, PAT created and deleted (tokens page clean), lease released, github.com reported.
 Lesson-2 essays are therefore DONE. What remains in this book section is the previous-years exam block on lesson 1 (printed ١٥٩ onwards, questions ١-٢٣) and, after it, the lesson-2 MCQ set (41 rows in its own grid).
+
+## Exam section «أسئلة امتحانات على الدرس الأول» — transcriptions and solutions (printed ١٥٩-١٦٣)
+- **q1** two rectangular coils (x), (y) of areas A and 3A in a uniform field; coil x's plane is perpendicular to B (φ = BA), coil y is tilted so its plane makes 60° with B (normal makes 30°) → ratio φx/φy = AB ÷ (3AB cos30) = 2/(3√3) = **2√3/9** (option ب).
+- **q2** a long straight wire, points x, y, z in the wire's plane at increasing distance → B_x > B_y > B_z → **B_y < B_x** (option ب).
+- **q3** wires (x) I downward and (y) 2I upward (opposite currents), P at 2d from x and d from y: fields add, B₁ = 0.5 + 2 = 2.5 units; reversing x makes them oppose → 2 − 0.5 = 1.5 = **3/5 B₁** (option ج).
+- **q4** four wires I₁..I₄ with equal B at points X, Y, Z, D; pixel-measured perpendicular distances are X 42, Y 60, Z 79, D 99 px, and I ∝ d for equal B → **I₄ is the largest** (option د).
+- **q5** two parallel wires 0.5 m apart, currents I (wire X) and 3I (wire Y) in the same direction: null point between them, closer to X → 3r_X = 1(0.5 − r_X)... solve 1/r_X = 3/(0.5−r_X) → r_X = 0.125 m → **0.125 m from wire X** (option ج).
+- **q6** two wires perpendicular to the page each with I out of the page, compass needle midway: fields cancel → **no deviation** (option د).
+- **q7** graph B vs I for three wires: slope = μ/2πd so the steepest (x) is nearest → **x is nearer than y** (option ج).
+- **q8** uniform field into the page plus a wire: order by distance from the wire (geometry still to confirm from a zoom).
+- **q9** parallel wires 0.5 m apart, 3I and I, same direction → **0.125 m from the weaker wire** (option أ if Y carries I).
+- **q10** wires (A) 2 A and (C), null point at Z with Z at X from C and 4X from A → I_C = 0.5 A, same direction as (A) → **option ب**.
+- **q11** wire carrying I, points Y and Z at the same perpendicular distance d in one vertical plane → equal magnitudes; the directions differ (needs the figure zoom to state same/opposite) — the key reads د «B_Y > B_Z same direction», which contradicts equal distances, so check the figure before publishing.
+- **q12** wires (1) I₁ and (2) I₂, null at y (d beyond wire 2, which is 2d from wire 1) → I₂ = I₁/3 in the opposite direction → **option د (I₁/3 لأسفل)**.
+- **q13** wire carrying current from a battery through a resistor: only a **longer wire** (larger resistance → smaller current) reduces B → option ب.
+- **q14** ratio B_x:B_y:B_z for a straight wire — distances from the figure give 1/r ratios; confirm the tick spacing by zoom before publishing.
+- **q15** B–I graph through (5 A, 25×10⁻⁶ T) → d = μI/2πB = **4 cm** (option د).
+- **q16** wires (1) I₁ and (2) I₂ same direction, point c outside both → fields add → B_c = μI₁/2πd + μI₂/6πd, a straight line starting positive at I₂ = 0 → **option أ**.
+- **q17** wires I₁ = 10 A and I₂, point x midway (20 cm each): B₁ = 1×10⁻⁵ T, resultant 2×10⁻⁵ T; if the currents are in the same direction (both arrows up) the fields oppose → B₂ = 3×10⁻⁵ → I₂ = **30 A** (option ج). Confirm the arrows.
+- **q18** two wires 10 A each, same direction, point x outside at 10 cm from the nearer and 20 cm from the farther: fields add → 2×10⁻⁵ + 1×10⁻⁵ = **3×10⁻⁵ T** (option ب).
+- **q19** wires X, Y; reversing X's current: at K (between them) the fields go from opposing to adding → increases; at L (outside both) from adding to opposing → decreases → **يزداد، يقل** (option ب).
+- **q20** wires X 4I, Y I, Z 3I; B from Y at P = B → the resultant at P needs the exact P position (zoom: if P is 0.5d from Y toward X the answer is **2B**, option ب).
+- **q21** two perpendicular wires I and 2I, which of x, y, z, n has zero field — geometry needs a zoom.
+- **q22** hollow cylinder radius R, P on the surface and Q at 4R from the axis → B_P = **4 B_Q** (option ج).
+- **q23** long wire in three positions (30°, 60°) around P: B ∝ 1/sin θ → **B₁ > B₂ > B₃** (option أ) — confirm the option order by zoom.
+Still to do before building: zoom q8, q11, q14, q17 arrows, q20, q21, q23; crop one figure per question; then build the MCQ batch (ch 1, type كتاب الامتحان, src «ص ١٥٩» ... «ص ١٦٣»).
