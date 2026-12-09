@@ -957,3 +957,14 @@ Key letters (grid): 49=ج 50=ب 51(١)=د 51(٢)=ب 52=د — all matched my der
 - n322 q52 (g4=fig52): diagonal b–d ⇒ opposite sides carry same-direction currents ⇒ attraction ⇒ all sides bow inward = د.
 BANK 1363 + 194 essays, sw masbah-phy-v132, commit ebddd01.
 Next: printed 213 = PDF 214, q53 onward → emt3al→emt3am (F_C2L3AM), n from 323.
+
+## emt3am — printed 213 (PDF 214), q53–q57, n323–327
+Key letters: 53=أ 54=ج 55=د 56=د 57=ب — all matched derivation, no flags.
+- n323 q53 (g1=fig53): suspension; 2e-7×80×I₂/0.2 = 0.12e-3×10 → I₂=15 A = أ.
+- n324 q54 (g2=fig54): currents opposite (I₁ left, I₂ right) so fields at midpoint add: (2e-7/0.1)(I₁+10)=6e-5 → I₁=20 A; F = 2e-7×200/0.2×0.5 = 1e-4 N = ج.
+- n325 q55 (g3=fig55): neutral point x 10 cm from I₂, 30 cm from I₁, currents opposite → I₁=3I₂; I₁I₂=12 → I₁=6, I₂=2 = د.
+- n326 q56 (g4=fig56): 2e-7×50×50/d×1 = 5e-3×10 → d=0.01 m = د.
+- n327 q57 (g5=fig57): top side 1 cm, bottom 10 cm; 2e-7×50×I×0.25×(100−10)=0.045 → I=200 A; top side must carry current same way as the wire (right) ⇒ clockwise = ب.
+Note: q55 option pairs print RTL — displayed "2 A، 6 A" reads logically as (I₁=6, I₂=2); app stores logical order.
+BANK 1368 + 194 essays, sw masbah-phy-v133, commit 49ddff5.
+Next: printed 214 = PDF 215, q58 onward → emt3an (F_C2L3AN), n from 328.
