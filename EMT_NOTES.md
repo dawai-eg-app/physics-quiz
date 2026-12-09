@@ -947,3 +947,13 @@ NEXT: printed 211 = PDF 212 → q45 onwards. البنك التالي emt3ak / F_
 - verify: BANK 1358، bad opts 0 bad ans 0. commit 2ca4e4a (شامل notes emt3aj). المنشور: index 200 (23086 بايت، فيه emt3ak)، data_c2_emt3ak.js 200 (5531 بايت)، figs_c2_emt3ak.js 200 (1203742 بايت)، sw masbah-phy-v131 ✓.
 - التوكن ("emt3ak push 1209f") اتحذف ✓، الـlease اتقفل success/submitted ✓.
 NEXT: printed 212 = PDF 213 → q49 onwards (المفتاح معروف: 49=ج، 50=ب، 51(١)=د، 51(٢)=ب، 52=د). البنك التالي emt3al / F_C2L3AL، n من 318. (commit الملاحظات ده محلي وهيتدفع مع الدفعة الجاية.)
+
+## emt3al — printed 212 (PDF 213), q49–q52, n318–322
+Key letters (grid): 49=ج 50=ب 51(١)=د 51(٢)=ب 52=د — all matched my derivation, no flags.
+- n318 q49 (figs g1=fig49): F ∝ I_A·I_B with 8 A split; equal split 4×4=16 max → ج (أ12، ب15، ج16، د12).
+- n319 q50 (g2=fig50): field into page, both currents up → field force on each same (left), mutual attraction adds on (1) and subtracts on (2) → F₁>F₂ = ب.
+- n320 q51(١) (g3=fig51): B from y at x = 4e-5 T out of page + external 2e-5 out = 6e-5 → 1.2e-4 N/m = د.
+- n321 q51(٢) (g3): B from x at y = 4e-5 into page vs external 2e-5 out → net 2e-5 → 4e-5 N/m = ب.
+- n322 q52 (g4=fig52): diagonal b–d ⇒ opposite sides carry same-direction currents ⇒ attraction ⇒ all sides bow inward = د.
+BANK 1363 + 194 essays, sw masbah-phy-v132, commit ebddd01.
+Next: printed 213 = PDF 214, q53 onward → emt3al→emt3am (F_C2L3AM), n from 323.
