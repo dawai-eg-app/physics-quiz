@@ -1194,3 +1194,15 @@ NEXT: **أسئلة مقال الدرس الثالث** (تبدأ من مطبوع 
 - **خلصت أسئلة الاختيار في الدرس الرابع: n 427-552 = ١٢٦ سؤال.**
 - **ص ٢٥٧ تحت النص: بداية «ثانيًا: أسئلة المقال» للدرس الرابع — أول عنوان «◄ جهاز الجلفانومتر ذو الملف المتحرك» وسؤال (١) بفرعين: (١) عند مرور تيار ينحرف المؤشر ثم يثبت عند قراءة معينة، (٢) عند انقطاع التيار يعود مؤشر الجلفانومتر إلى وضع الصفر.**
 - **الجاي**: كمّل قراءة أسئلة المقال من ص ٢٥٧ لآخر الدرس (مطبوع ~٢٥٧-٢٦٠)، وبعدين حلّها من كتاب الإجابات (emt_ans — قسم «إجابات أسئلة المقال»، زي الدرس الثالث اللي كان في ص ٧٠-٧٢)، واكتبها كصفوف essay في البنك.
+
+## Batch logs — lesson 4 essays (كتاب الامتحان)
+- e1 `data_c2_emt4e1.js` PREFIX F_C2L4E1: Q1-Q6, printed 257, 1 fig (q4e6_circ, ohmmeter circuit — re-cropped from r-258, verified).
+- e2 `data_c2_emt4e2.js` PREFIX F_C2L4E2: Q7-Q14, printed 258, 4 figs (q9_graph, q11_circ, q13_circ, q14_circ — all verified visually).
+  - Corrections after re-reading the key (ans printed 82, `b-083.png`): Q11(1) answer is 0.12 A (pointer at the 2nd of 5 divisions = 0.02 A → Is = 0.1 A), Q13 ratio is 2/3 (not 3/4).
+- e3 `data_c2_emt4e3.js` PREFIX F_C2L4E3: Q15-Q27, printed 259-260, 9 figs (q15_circ, q16_circ, q17_circ, q19_graphs, q20_circ, q21_circ, q22_circ, q25_dial, q27_graph — all verified via montage).
+  - Key page mapping: ans printed 82 = `b-083.png`, ans printed 83 = `b-084.png`, ans printed 84 = PDF page 85 (`pdftoppm -f 85`), i.e. printed = PDF − 1 for the answer book too.
+  - Key answers confirmed from the page: Q15 (0.12 A, 12.5 Ω), Q16 (x), Q17 (0.1 V), Q19 (slopes = sensitivity, Ig, IgRg), Q20 (0.25 A/2.5 V → 0.255 A/2.42 V), Q21 (2R, 2R, R), Q22 (2/1 — the two multipliers are in parallel branches), Q23, Q24, Q25 (1 mA, 666.67 Ω), Q26, Q27 (400 μA, 3.75 kΩ, 26.25 kΩ).
+  - Lesson-4 essay set is complete at Q1-Q27 (27 rows, 14 with figures).
+- Exam-questions answer grid («إجابات أسئلة الامتحانات على الدرس الرابع», 15 questions) sits on ans printed 84 (`x85-085.png`, right column):
+  1 أ · 2 ب · 3 ب · 4 ب · 5 أ · 6 ب · 7 د · 8 ب · 9 ب · 10 ب · 11 د · 12 د · 13 ب · 14 ب · 15 أ
+  (a second, longer grid on the same page covers Q16-Q50 of a later set: 16 د 17 د 18 د 19 ب 20 د 21 ج 22 د 23 ب 24 ج 25 ب 26 د 27 ب 28 ب 29 ج 30 د 31 ب 32 ج 33 ب 34 ب 35 ب 36 أ 37 د 38 ب 39 أ 40 ب 41 ب 42 أ 43 د 44 ج 45 د 46 ب 47 ب 48 ج 49 ب 50 أ)
