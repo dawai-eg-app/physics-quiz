@@ -1409,3 +1409,38 @@ NEXT: **أسئلة مقال الدرس الثالث** (تبدأ من مطبوع 
 - **س٢٤ — محسوم (١٠ ديسمبر، ٢:١٨ م):** المفتاح (أ) مؤكد من قصّة 300 dpi (`/tmp/k24b.png`، صف 24 = أ). والفيزياء توافق المفتاح: في (أ) السلك تحت الحلقة وتياره لليسار ويزداد ⇒ المجال عند الحلقة داخل الصفحة ويزداد ⇒ التيار المستحث يعكس عقارب الساعة، والسهم المرسوم أسفل الحلقة لليمين = عكس عقارب الساعة ✓. **ملاحظة: الشكل (ب) كذلك متوافق** (سلك فوق الحلقة وتياره لليمين ويتناقص ⇒ السهم أعلى الحلقة لليمين = مع عقارب الساعة ✓)، فالسؤال فيه شكلان صحيحان والمفتاح اختار (أ). يُنشر (أ) بدون flag مع تنبيه قصير في الشرح.
 - **س٥١ — محسوم (١٠ ديسمبر، ٢:١٨ م):** الأشكال: (أ) مستطيل ⇒ ℓ ثابت ⇒ تيار ثابت · (ب) مثلث رأسه للأمام ⇒ ℓ يزيد ⇒ تيار يزيد · (ج) مثلث قاعدته للأمام ⇒ ℓ يقل ⇒ تيار يقل ✓ · (د) نصف دائرة قوسها للأمام ⇒ ℓ يبدأ من صفر ويزيد ⇒ تيار يزيد. **الإجابة (ج) = فهرس 2** بدون flag. (القراءة القديمة اللي قالت إن (د) بتقل كانت غلط — القوس هو المقدّم مش الضلع المستقيم.)
 - الصفحة التالية: مطبوع ٢٩٤ (PDF 295).
+
+## 6x6 / 6x7 (Q54, Q56, Q57, Q58) — 2:25-2:35 PM
+
+**IMPORTANT — key grid correction.** The 40..83 grid used earlier was NOT lesson 1: it is
+the continuation grid on printed 92 of the answer book whose header belongs to another block.
+The lesson-1 grid is on printed 92 (PDF 93), bottom-right block = Q1-39, and top-left block =
+Q40-83. Read at 400 dpi from /tmp/k93hi-093.png (crops /tmp/g58.png). Verified lesson-1 key:
+49=ج 50=د 51=د | 52=«أجب بنفسك» 53=ب | 54=أ 55=ج 56=ب | 57=ج 58=ب 59=ب | 60=د 61=ب 62=ج | 63=ب 64=أ 65=ج
+(RTL grid: letter sits to the LEFT of its question number; rows run 40,41,42 / 43,44,45 ...)
+
+**Published in v181 (commit cb901a8, local only — NOT pushed yet):**
+- Q54 (ص293): frames x,y over a straight wire; key=أ (only x) and physics agrees (y symmetric,
+  net flux stays zero) → published أ, no flag. Fig /downloads/c3f/q54.png (crop of PDF 294).
+- Q56 (ص293): trapezoid flux; emf = neg plateau → 0 → larger positive = (ب); key=ب ✓ → no flag.
+  Fig composite /downloads/c3f/q56.png (flux + four panels).
+- Q57 (ص294): half-sine flux; physics = S-curve (د); key=ج → published ج + flag + why.
+  Options RTL: أ square step, ب positive hump, ج negative dip, د S-curve.
+- Q58 (ص294): zigzag flux; physics = B and D (د); key=ب (C,D) → published ب + flag + why.
+- Checked after build: MCQ 1740, ESS 258, errs 0, missingFigs 0, imgs 738 broken 0, sw v181.
+
+**Open review item:** the same key grid disagrees with earlier published rows —
+24 (published أ, key ب), 51 (published ج, key د), 53/2 (published أ, key ب), 55 (published
+55/1=د, 55/2=أ; key gives one letter ج). Re-check these against the corrected grid before
+touching them; do not silently republish.
+
+**Blocked:** push of cb901a8 failed on the browser side: config-c settings/tokens/new rendered
+blank twice (lease L-5uubhv4ydgyie6ouegd7cijj6ykxaxlq, reported failed, released), config-b's
+saving browser is held by another agent, and the retry lease on config-c
+(L-f6kt6qgvlmukhnra64zkwxzaftjp67xe) DID load the form (refs: note textbox n22, repo
+checkbox n25) but the run hit its time limit. Next run: fill note + tick n25 + Generate token,
+read ghp_…, push "https://x-access-token:$PAT@github.com/dawai-eg-app/physics-quiz.git" main,
+verify sw.js = v181, delete the token, report --outcome success --did submitted, release.
+
+**Next content:** printed 295 = PDF 296 (Q59 onward: printed 294 already shows Q59, Q60, Q61).
+Lesson 2 starts at printed 329.
