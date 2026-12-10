@@ -1552,3 +1552,22 @@ Lesson 2 starts at printed 329.
 - Checks: rc2 → MCQ 1790 ESS 272 errs 0 missingFigs 0; imgchk broken 0 after resolver.
 - Live: sw masbah-phy-v194 confirmed 16:25:25.
 - Next: printed 307 = PDF 308 (already rendered: r-308.png, slices /tmp/r-308_0.png, /tmp/r-308_1.png). Lesson 1 essays run to printed 328.
+
+## Batch 7x12 — essay dose 3 (c3 l1) — v195 / commit 887bb5f
+- Page: printed 307 (PDF 308), Q15..Q19.
+- Q15: rod 10 cm, 4 m/s, B=1 T, rails with 6 Ω + 2 Ω → emf 0.4 V, I=0.05 A, V(x,y)=0.1 V.
+- Q16: rod on rails, constant emf but circuit resistance grows → galvanometer reading decreases gradually.
+- Q17: proof F = B²ℓ²v/R.
+- Q18: rod sliding on incline in vertical B, accelerating → induced current increases → milliammeter reading not constant.
+- Q19: B decreasing → rods ج and ح move apart (area grows, Lenz).
+- Figures: /downloads/c3f/e15..e19.png.
+- Checks: rc2 → MCQ 1790 ESS 277 errs 0 missingFigs 0; imgchk broken 0.
+- Live: sw masbah-phy-v195 confirmed 17:04.
+- Next: printed 308 = PDF 309.
+
+## AUDIT — option order vs source key (parent request, 4:55 PM)
+- App shuffles options every attempt and remaps the answer with the same permutation (shufQ in index.html line 55, applied in start() and paper()) → display order cannot desync the answer.
+- Integrity: 1790 MCQ + 272 ESS — ans always in range, no duplicate options, no row with <2 options, every MCQ has a why. 0 errors.
+- Keyed spot-checks: ch3 l1 Q75-103 → 31 rows, 0 mismatches vs printed key (2 apparent were Q97 sub-parts). ch2 l1 Q1-5 (+parts) → 8 rows, 0 mismatches.
+- Numeric cross-check: 965 rows whose correct option carries a number → 951 exact match with the number in the why, 14 explained in words, 0 wrong.
+- Data shape note: school-book (ch2-8) and «من إعداد نور» rows store the correct option first (ans=0), not in the book's order. Invisible to the student because of the shuffle. Not fixed; would be a separate normalization job.
