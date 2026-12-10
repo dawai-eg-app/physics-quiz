@@ -1528,3 +1528,16 @@ Lesson 2 starts at printed 329.
 - Q102 (سلك U، ab=ℓ، bc=2ℓ، يتحرك لليسار): **أ** صفر ✓ مفتاح أ — الجزءان الرأسيان يتعارضان وbc لا يقطع.
 - Q103 (سلك L، جزآن ℓ و2ℓ، اتجاهات 1 و2 و3): **ب** V3>V1>V2 ✓ مفتاح ب — (1) أفقي يقطع الجزء الرأسي 2ℓ، (2) رأسي يقطع الأفقي ℓ، (3) 45° يقطع الاثنين ⇒ 3Bℓv/√2.
 - الصفحة فيها كمان بداية «ثانيًا: أسئلة مقالية» — سؤال مقالي واحد (سلك حلقى وسلك مستقيم) تحت عنوان «قانون فاراداي وقاعدة لنز». المقالي كامل يبدأ من هنا، وده مصدر جرعة المقالي للدرس الأول.
+
+## Batch 7x10 — essay dose 1 (c3 l1) — v193 / commit 573847a
+- Page: printed 304 (PDF 305) = essay section start «ثانيًا: أسئلة المقال» + Q1; printed 305 (PDF 306) = Q2..Q6.
+- Q1: wire in plane of ring (a) vs on its axis (b) → (a) current induced, (b) none.
+- Q2: square frame beside long wire: ① parallel → none; ② away → clockwise.
+- Q3: three panels (field dots moving out / between N-S poles / quarter turn about in-plane axis).
+- Q4: magnet S approaching solenoid → top face S, current clockwise seen from above (Lenz + grip rule); soft iron core → bigger momentary deflection.
+- Q5: two cases, opposite deflections, case (2) larger → v2 > v1 and opposite directions.
+- Q6: bulb brightness: dims (approaching) / original (stationary) / brightens (withdrawing).
+- Figures: /downloads/c3f/e1..e6.png (e1 from r-305-305, e2..e6 from r-306-306).
+- Checks: rc2 → MCQ 1790 ESS 264 errs 0 missingFigs 0; imgchk → broken 0 after resolver.
+- Live: sw masbah-phy-v193 confirmed 16:21:39.
+- Next: printed 306 (PDF 307) onward, still essay section; lesson 1 runs to printed 328.
