@@ -1541,3 +1541,14 @@ Lesson 2 starts at printed 329.
 - Checks: rc2 → MCQ 1790 ESS 264 errs 0 missingFigs 0; imgchk → broken 0 after resolver.
 - Live: sw masbah-phy-v193 confirmed 16:21:39.
 - Next: printed 306 (PDF 307) onward, still essay section; lesson 1 runs to printed 328.
+
+## Batch 7x11 — essay dose 2 (c3 l1) — v194 / commit 586b469
+- Page: printed 306 (PDF 307), Q7..Q14.
+- Q7 rheostat R↑ → induced current in abcd same direction as original current. Q8 Al ring on electromagnet core jumps up (Lenz repulsion at switch-on). Q9 A (open ring) lands first, B (closed) slowed by Lenz.
+- Q10 numeric: r=10 cm, R per turn 1 Ω, N turns, B=0.1 T→0 in 0.01 s → I = 0.314 A (independent of N).
+- Q11 numeric: r=22 cm, B=0.05 T, rotated 80° in 0.25 s → emf = 2.5×10⁻² V.
+- Q12 proof Q = Φm/R. Q13 damping of copper pendulum = eddy currents. Q14 U-magnet + wire AB: deflects / reverses / no deflection when moving parallel to field lines.
+- Figures: /downloads/c3f/e7,e8,e9,e13,e14.png (from r-307.png). Q10-Q12 text-only.
+- Checks: rc2 → MCQ 1790 ESS 272 errs 0 missingFigs 0; imgchk broken 0 after resolver.
+- Live: sw masbah-phy-v194 confirmed 16:25:25.
+- Next: printed 307 = PDF 308 (already rendered: r-308.png, slices /tmp/r-308_0.png, /tmp/r-308_1.png). Lesson 1 essays run to printed 328.
