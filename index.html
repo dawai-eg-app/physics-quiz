@@ -57,7 +57,7 @@ function MX(s){if(s==null)return s;s=String(s);
    if(ARX.test(plain)||!LTX.test(plain)){out+=buf.join('');buf=[];return}
    var lead='',trail='';
    while(buf.length&&buf[0].length===1&&PUN.test(buf[0]))lead+=buf.shift();
-   while(buf.length&&buf[buf.length-1].length===1&&PUN.test(buf[buf.length-1])){if(plain.length>34&&buf[buf.length-1]==='.')break;trail=buf.pop()+trail}
+   while(buf.length&&buf[buf.length-1].length===1&&PUN.test(buf[buf.length-1])&&buf[buf.length-1]!=='.'){trail=buf.pop()+trail}
    var core=buf.join('');buf=[];
    if(!core){out+=lead+trail;return}
    core=ital(core);
