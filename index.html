@@ -11,7 +11,7 @@ button{font:inherit;cursor:pointer}.btn{background:#123f6d;color:#fff;border:0;b
 .opt.r{background:#dff3df;border-color:#2a7a2a}.opt.w{background:#fbdcdc;border-color:#b33}.opt.sel{border-color:#123f6d;background:#e6eef4}
 .fb{border-radius:10px;padding:10px 14px;margin:10px 0}.fb.r{background:#e8f6e8}.fb.w{background:#fdeaea}
 .bar{height:8px;background:#ddd;border-radius:4px;overflow:hidden}.bar div{height:100%;background:#123f6d}.src{color:#666;font-size:15px;margin:6px 0}
-.stem{font-size:21px;font-weight:700}.fig{max-width:100%;border:1px solid #ccd;border-radius:8px;background:#fff;margin:8px 0;display:block}
+.stem{font-size:21px;font-weight:700}.mx{unicode-bidi:isolate;direction:ltr}.nw{white-space:nowrap}.mxb{display:block;direction:ltr;unicode-bidi:isolate;text-align:left;margin:2px 0}.fig{max-width:100%;border:1px solid #ccd;border-radius:8px;background:#fff;margin:8px 0;display:block}
 .hud{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;background:#fff;border-radius:10px;padding:6px 12px;margin:8px 0;font-size:16px;font-weight:700;color:#123f6d}
 .flag{background:#fff3c4;border:2px solid #e0b000;border-radius:8px;padding:6px 10px;margin:8px 0;font-size:16px}.flag b{color:#8a5a00}
 .note{background:#fff3c4;padding:10px;border-radius:8px;font-size:16px;margin-top:16px}
@@ -32,7 +32,45 @@ var LET=["أ","ب","ج","د","هـ"];
 function lett(q,k){return q.kind=="tf"?(k==0?"✓":"✗"):LET[k]}
 var $=function(id){return document.getElementById(id)};
 function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;")}
-function brk(s){return esc(s).replace(/&lt;br\s*\/?&gt;/gi,"<br>")}
+function brk(s){return esc(s).replace(/&lt;br\s*\/?>?/gi,"<br>")}
+function MX(s){if(s==null)return s;s=String(s);
+ var ARX=/[\u0600-\u06FF\u0750-\u077F\uFB50-\uFDFF\uFE70-\uFEFF]/;
+ var LTX=/[0-9A-Za-z\u00b2\u00b3\u2070-\u209f\u03c0\u03a9\u03bc\u221a\u00d7\u00f7\u2212]/;
+ var PUN=/^[\s\u060c.:;\u061b\u00bb\u00ab"'()\-=]$/;
+ function iso(line){
+  var toks=[],re=/<[^>]*>|[\s\S]/g,m;
+  while((m=re.exec(line))!==null)toks.push(m[0]);
+  var out='',buf=[];
+  function flush(){
+   if(!buf.length)return;
+   var plain=buf.join('').replace(/<[^>]*>/g,'');
+   if(ARX.test(plain)||!LTX.test(plain)){out+=buf.join('');buf=[];return}
+   var lead='',trail='';
+   while(buf.length&&buf[0].length===1&&PUN.test(buf[0]))lead+=buf.shift();
+   while(buf.length&&buf[buf.length-1].length===1&&PUN.test(buf[buf.length-1]))trail=buf.pop()+trail;
+   var core=buf.join('');buf=[];
+   if(!core){out+=lead+trail;return}
+   out+=lead+'<span class="'+(plain.length<=34?'mx nw':'mx')+'">'+core+'</span>'+trail;
+  }
+  toks.forEach(function(t){
+   if(t.length>1&&t.charAt(0)==='<'){buf.push(t);return}
+   if(ARX.test(t)){flush();out+=t;return}
+   buf.push(t);
+  });
+  flush();
+  return out;
+ }
+ return s.split(/(<br\s*\/?>)/i).map(function(line){
+  if(!line)return line;
+  if(/^<br\s*\/?>$/i.test(line))return line;
+  var plain=line.replace(/<[^>]*>/g,'');
+  var na=(plain.match(/[\u0600-\u06FF\u0750-\u077F\uFB50-\uFDFF\uFE70-\uFEFF]/g)||[]).length;
+  var nl=(plain.match(/[0-9A-Za-z]/g)||[]).length;
+  var longRun=plain.split(/[\u0600-\u06FF\u0750-\u077F\uFB50-\uFDFF\uFE70-\uFEFF]+/).some(function(p){return p.replace(/[\s.]+$/,'').length>34});
+  if(nl>0&&(nl>=na||longRun))return '<span class="mxb">'+line+'</span>';
+  return iso(line);
+ }).join('')}
+
 function today(){var d=new Date();return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate()}
 function yest(){var d=new Date(Date.now()-864e5);return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate()}
 var LS="waha_phy_v1",ST;
@@ -53,7 +91,7 @@ function pool(){return BANK.map(function(q,i){q.id=i;return q}).filter(function(
  if(F.flag=="only"&&!q.flag)return false;if(F.flag=="no"&&q.flag)return false;return true})}
 function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
 function shufQ(q){var ix=q.opts.map(function(_,k){return k});ix=shuffle(ix);var o={};for(var k in q)o[k]=q[k];o.opts=ix.map(function(j){return q.opts[j]});o.ans=ix.indexOf(q.ans);return o}
-function qhtml(q){return '<div class="src">'+esc(q.src)+' | '+CHAPT[q.bk].n.split(": ")[0]+' | '+CHAPT[q.bk].t[q.ch]+'</div>'+(q.flag?'<div class="flag"><b>راجعها مع المدرس:</b> '+esc(q.flag)+'</div>':'')+'<div class="stem">'+esc(q.stem)+'</div>'+(q.img?'<img class="fig" src="'+q.img+'" alt="">':'')}
+function qhtml(q){return '<div class="src">'+esc(q.src)+' | '+CHAPT[q.bk].n.split(": ")[0]+' | '+CHAPT[q.bk].t[q.ch]+'</div>'+(q.flag?'<div class="flag"><b>راجعها مع المدرس:</b> '+esc(q.flag)+'</div>':'')+'<div class="stem">'+MX(esc(q.stem))+'</div>'+(q.img?'<img class="fig" src="'+q.img+'" alt="">':'')}
 function filters(){var o='';
  o+='<label>الفصل<select id="fbk"><option value="0"'+(F.bk==0?' selected':'')+'>كل الفصول</option>';
  var avail={};BANK.forEach(function(q){avail[q.bk]=1});
@@ -95,7 +133,7 @@ function tick(){var r=Math.max(0,S.end-Date.now());var e=$("tm");if(e)e.textCont
 function show(){var q=S.list[S.i];var ex=S.mode=="exam";
  var o='<div class="hud"><span>سؤال '+ar(S.i+1)+' من '+ar(S.list.length)+'</span>'+(ex?'<span>⏱ <b id="tm"></b></span>':'<span>صح: '+ar(S.ok)+'</span>')+'</div><div class="bar"><div style="width:'+(100*S.i/S.list.length)+'%"></div></div>';
  o+=qhtml(q);
- q.opts.forEach(function(t,k){o+='<button class="opt" data-k="'+k+'"><span class="l">'+lett(q,k)+'</span><span>'+esc(t)+'</span></button>'});
+ q.opts.forEach(function(t,k){o+='<button class="opt" data-k="'+k+'"><span class="l">'+lett(q,k)+'</span><span>'+MX(esc(t))+'</span></button>'});
  o+='<div id="fb"></div><div><button class="btn" id="nx" disabled>'+(S.i+1<S.list.length?'التالي':'النتيجة')+'</button><button class="btn sec" id="qt">خروج</button></div>';
  $("app").innerHTML=o;if(ex)tick();
  var bs=document.querySelectorAll(".opt");
@@ -107,12 +145,12 @@ function pick(k){var q=S.list[S.i];var ex=S.mode=="exam";if(S.ans[S.i]!==undefin
  if(ex){for(var j=0;j<bs.length;j++)bs[j].className="opt"+(j==k?" sel":"");$("nx").disabled=false;return}
  var ok=k==q.ans;if(ok)S.ok++;record(q.id,ok);
  for(var j=0;j<bs.length;j++){if(j==q.ans)bs[j].className="opt r";else if(j==k)bs[j].className="opt w"}
- $("fb").innerHTML='<div class="fb '+(ok?'r':'w')+'"><b>'+(ok?'صح، ممتاز 👏':'غلط. الصح: '+lett(q,q.ans))+'</b><p>'+brk(q.why||"")+'</p></div>';$("nx").disabled=false}
+ $("fb").innerHTML='<div class="fb '+(ok?'r':'w')+'"><b>'+(ok?'صح، ممتاز 👏':'غلط. الصح: '+lett(q,q.ans))+'</b><p>'+MX(brk(q.why||""))+'</p></div>';$("nx").disabled=false}
 function finish(){clearInterval(timer);var ex=S.mode=="exam";var wrong=[];
  if(ex){S.ok=0;S.list.forEach(function(q,i){var ok=S.ans[i]===q.ans;if(ok)S.ok++;record(q.id,ok);if(!ok)wrong.push(i)})}
  var pct=Math.round(100*S.ok/S.list.length);
  var o='<h1>النتيجة</h1><div class="hud"><span>'+ar(S.ok)+' من '+ar(S.list.length)+'</span><span>'+ar(pct)+'٪</span></div>';
- if(ex){o+='<h2>مراجعة الأخطاء والأسئلة المتروكة</h2>';wrong.forEach(function(i){var q=S.list[i];o+='<div class="fb w">'+qhtml(q)+'<p>إجابتك: '+(S.ans[i]===undefined?'متروك':lett(q,S.ans[i]))+' | الصح: <b>'+lett(q,q.ans)+' '+esc(q.opts[q.ans])+'</b></p><p>'+brk(q.why||"")+'</p></div>'})}
+ if(ex){o+='<h2>مراجعة الأخطاء والأسئلة المتروكة</h2>';wrong.forEach(function(i){var q=S.list[i];o+='<div class="fb w">'+qhtml(q)+'<p>إجابتك: '+(S.ans[i]===undefined?'متروك':lett(q,S.ans[i]))+' | الصح: <b>'+lett(q,q.ans)+' '+esc(q.opts[q.ans])+'</b></p><p>'+MX(brk(q.why||""))+'</p></div>'})}
  o+='<button class="btn" id="hm">الرئيسية</button>';$("app").innerHTML=o;$("hm").onclick=home}
 function stats(){var rows={};var tot={a:0,c:0};
  BANK.forEach(function(q,i){var r=ST.res[i];if(!r)return;var k=q.bk*10+q.ch;var t=rows[k]||(rows[k]={a:0,c:0});t.a+=r.a;t.c+=r.c;tot.a+=r.a;tot.c+=r.c});
@@ -131,11 +169,11 @@ function essays(){var ety={};ESS.forEach(function(e){ety[e.type]=1});
  $("app").innerHTML=o;
  function draw(){var bk=+$("eb").value,ty=$("et").value;var h='';var n=0;
   ESS.forEach(function(e){if(bk&&e.bk!=bk)return;if(ty&&e.type!=ty)return;n++;
-   h+='<details><summary>'+ar(n)+'. '+esc(e.q)+'</summary><div class="src">'+esc(e.src)+' | '+CHAPT[e.bk].n.split(": ")[0]+' | '+(CHAPT[e.bk].t[e.ch]||"")+'</div>'+(e.flag?'<div class="flag"><b>راجعها مع المدرس:</b> '+esc(e.flag)+'</div>':'')+(e.img?'<img class="fig" src="'+e.img+'" alt="">':'')+'<div class="ans">'+e.a+'</div></details>'});
+   h+='<details><summary>'+ar(n)+'. '+MX(esc(e.q))+'</summary><div class="src">'+esc(e.src)+' | '+CHAPT[e.bk].n.split(": ")[0]+' | '+(CHAPT[e.bk].t[e.ch]||"")+'</div>'+(e.flag?'<div class="flag"><b>راجعها مع المدرس:</b> '+esc(e.flag)+'</div>':'')+(e.img?'<img class="fig" src="'+e.img+'" alt="">':'')+'<div class="ans">'+MX(e.a)+'</div></details>'});
   $("elist").innerHTML=h||'<p>مفيش أسئلة بالاختيارات دي.</p>'}
  $("eb").onchange=draw;$("et").onchange=draw;$("hm").onclick=home;draw()}
 function paper(list){list=list.map(shufQ);var o='<div class="noprint"><button class="btn" onclick="window.print()">طباعة</button><button class="btn sec" id="hm">رجوع</button><button class="btn sec" id="rr">امتحان جديد</button></div><div class="paper"><h1>امتحان فيزياء</h1><p>الاسم: ................ &nbsp; الدرجة: ........ / '+ar(list.length)+'</p>';
- list.forEach(function(q,i){o+='<div class="q"><b>'+ar(i+1)+'.</b> '+esc(q.stem)+(q.img?'<img class="fig" src="'+q.img+'" alt="">':'')+'<div>'+q.opts.map(function(t,k){return lett(q,k)+') '+esc(t)}).join(' &nbsp; ')+'</div></div>'});
+ list.forEach(function(q,i){o+='<div class="q"><b>'+ar(i+1)+'.</b> '+MX(esc(q.stem))+(q.img?'<img class="fig" src="'+q.img+'" alt="">':'')+'<div>'+q.opts.map(function(t,k){return lett(q,k)+') '+MX(esc(t))}).join(' &nbsp; ')+'</div></div>'});
  o+='<div class="pb"><h2>ورقة الإجابات</h2><p>'+list.map(function(q,i){return ar(i+1)+'-'+lett(q,q.ans)}).join(' &nbsp; ')+'</p></div></div>';
  $("app").innerHTML=o;$("hm").onclick=home;$("rr").onclick=function(){paper(shuffle(pool()).slice(0,F.n))}}
 (function(){var R=function(o){if(o&&typeof o.img==="string"&&o.img.indexOf("data:")!==0){var v=null;try{v=eval(o.img)}catch(e){}if(typeof v==="string"&&v.indexOf("data:")===0)o.img=v}};BANK.forEach(R);ESS.forEach(R)})();
