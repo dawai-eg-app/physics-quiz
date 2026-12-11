@@ -11,7 +11,7 @@ button{font:inherit;cursor:pointer}.btn{background:#123f6d;color:#fff;border:0;b
 .opt.r{background:#dff3df;border-color:#2a7a2a}.opt.w{background:#fbdcdc;border-color:#b33}.opt.sel{border-color:#123f6d;background:#e6eef4}
 .fb{border-radius:10px;padding:10px 14px;margin:10px 0}.fb.r{background:#e8f6e8}.fb.w{background:#fdeaea}
 .bar{height:8px;background:#ddd;border-radius:4px;overflow:hidden}.bar div{height:100%;background:#123f6d}.src{color:#666;font-size:15px;margin:6px 0}
-.stem{font-size:21px;font-weight:700}.mx{unicode-bidi:isolate;direction:ltr}.nw{white-space:nowrap}.mxb{display:block;direction:ltr;unicode-bidi:isolate;text-align:left;margin:2px 0}.fig{max-width:100%;border:1px solid #ccd;border-radius:8px;background:#fff;margin:8px 0;display:block}
+.stem{font-size:21px;font-weight:700}.mx{unicode-bidi:isolate;direction:ltr;display:inline-block;max-width:100%;text-align:left;vertical-align:baseline}.nw{white-space:nowrap}.mxb{display:block;direction:ltr;unicode-bidi:isolate;text-align:left;margin:2px 0}.fig{max-width:100%;border:1px solid #ccd;border-radius:8px;background:#fff;margin:8px 0;display:block}
 .hud{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;background:#fff;border-radius:10px;padding:6px 12px;margin:8px 0;font-size:16px;font-weight:700;color:#123f6d}
 .flag{background:#fff3c4;border:2px solid #e0b000;border-radius:8px;padding:6px 10px;margin:8px 0;font-size:16px}.flag b{color:#8a5a00}
 .note{background:#fff3c4;padding:10px;border-radius:8px;font-size:16px;margin-top:16px}
@@ -36,7 +36,7 @@ function brk(s){return esc(s).replace(/&lt;br\s*\/?>?/gi,"<br>")}
 function MX(s){if(s==null)return s;s=String(s);
  var ARX=/[\u0600-\u06FF\u0750-\u077F\uFB50-\uFDFF\uFE70-\uFEFF]/;
  var LTX=/[0-9A-Za-z\u00b2\u00b3\u2070-\u209f\u03c0\u03a9\u03bc\u221a\u00d7\u00f7\u2212]/;
- var PUN=/^[\s\u060c.:;\u061b\u00bb\u00ab"'()\-=]$/;
+ var PUN=/^[\s\u060c.:;\u061b\u00bb\u00ab"'\-=]$/;
  function iso(line){
   var toks=[],re=/<[^>]*>|[\s\S]/g,m;
   while((m=re.exec(line))!==null)toks.push(m[0]);
@@ -47,7 +47,7 @@ function MX(s){if(s==null)return s;s=String(s);
    if(ARX.test(plain)||!LTX.test(plain)){out+=buf.join('');buf=[];return}
    var lead='',trail='';
    while(buf.length&&buf[0].length===1&&PUN.test(buf[0]))lead+=buf.shift();
-   while(buf.length&&buf[buf.length-1].length===1&&PUN.test(buf[buf.length-1]))trail=buf.pop()+trail;
+   while(buf.length&&buf[buf.length-1].length===1&&PUN.test(buf[buf.length-1])){if(plain.length>34&&buf[buf.length-1]==='.')break;trail=buf.pop()+trail}
    var core=buf.join('');buf=[];
    if(!core){out+=lead+trail;return}
    out+=lead+'<span class="'+(plain.length<=34?'mx nw':'mx')+'">'+core+'</span>'+trail;
@@ -66,8 +66,7 @@ function MX(s){if(s==null)return s;s=String(s);
   var plain=line.replace(/<[^>]*>/g,'');
   var na=(plain.match(/[\u0600-\u06FF\u0750-\u077F\uFB50-\uFDFF\uFE70-\uFEFF]/g)||[]).length;
   var nl=(plain.match(/[0-9A-Za-z]/g)||[]).length;
-  var longRun=plain.split(/[\u0600-\u06FF\u0750-\u077F\uFB50-\uFDFF\uFE70-\uFEFF]+/).some(function(p){return p.replace(/[\s.]+$/,'').length>34});
-  if(nl>0&&(nl>=na||longRun))return '<span class="mxb">'+line+'</span>';
+  if(nl>0&&nl>=na)return '<span class="mxb">'+line+'</span>';
   return iso(line);
  }).join('')}
 
