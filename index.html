@@ -108,7 +108,7 @@ function chlist(){var av={};BANK.forEach(function(q){av[q.bk]=1});var a=Object.k
 function home(){
  var p=pool(),nm=Object.keys(ST.mist).length;var d=ST.days[today()]||{a:0,c:0};
  var o='<h1>مصباح الفيزياء</h1><p>'+ar(BANK.length)+' سؤال و'+ar(ESS.length)+' سؤال مقالي'+(chlist())+'. كل فصول الكتاب الثمانية والنماذج الاسترشادية متاحة.</p>';
- o+='<div class="hud"><span>🔥 أيام متتالية: '+ar(ST.streak)+'</span><span>اليوم: '+ar(d.a)+' سؤال، '+ar(d.c)+' صح'+(d.a?' ('+ar(Math.round(100*d.c/d.a))+'٪)':'')+'</span></div>';
+ o+='<div class="hud"><span>أيام متتالية: '+ar(ST.streak)+'</span><span>اليوم: '+ar(d.a)+' سؤال، '+ar(d.c)+' صح'+(d.a?' ('+ar(Math.round(100*d.c/d.a))+'٪)':'')+'</span></div>';
  o+=filters();
  o+='<p>الأسئلة المطابقة: <b>'+ar(p.length)+'</b></p>';
  o+='<label>عدد الأسئلة<input type="number" id="fn" min="1" max="100" value="'+F.n+'"></label>';
@@ -144,7 +144,7 @@ function pick(k){var q=S.list[S.i];var ex=S.mode=="exam";if(S.ans[S.i]!==undefin
  if(ex){for(var j=0;j<bs.length;j++)bs[j].className="opt"+(j==k?" sel":"");$("nx").disabled=false;return}
  var ok=k==q.ans;if(ok)S.ok++;record(q.id,ok);
  for(var j=0;j<bs.length;j++){if(j==q.ans)bs[j].className="opt r";else if(j==k)bs[j].className="opt w"}
- $("fb").innerHTML='<div class="fb '+(ok?'r':'w')+'"><b>'+(ok?'صح، ممتاز 👏':'غلط. الصح: '+lett(q,q.ans))+'</b><p>'+MX(brk(q.why||""))+'</p></div>';$("nx").disabled=false}
+ $("fb").innerHTML='<div class="fb '+(ok?'r':'w')+'"><b>'+(ok?'صح، ممتاز':'غلط. الصح: '+lett(q,q.ans))+'</b><p>'+MX(brk(q.why||""))+'</p></div>';$("nx").disabled=false}
 function finish(){clearInterval(timer);var ex=S.mode=="exam";var wrong=[];
  if(ex){S.ok=0;S.list.forEach(function(q,i){var ok=S.ans[i]===q.ans;if(ok)S.ok++;record(q.id,ok);if(!ok)wrong.push(i)})}
  var pct=Math.round(100*S.ok/S.list.length);
@@ -153,7 +153,7 @@ function finish(){clearInterval(timer);var ex=S.mode=="exam";var wrong=[];
  o+='<button class="btn" id="hm">الرئيسية</button>';$("app").innerHTML=o;$("hm").onclick=home}
 function stats(){var rows={};var tot={a:0,c:0};
  BANK.forEach(function(q,i){var r=ST.res[i];if(!r)return;var k=q.bk*10+q.ch;var t=rows[k]||(rows[k]={a:0,c:0});t.a+=r.a;t.c+=r.c;tot.a+=r.a;tot.c+=r.c});
- var o='<h1>الإحصائيات</h1><div class="hud"><span>🔥 أيام متتالية: '+ar(ST.streak)+'</span><span>الدقة الكلية: '+(tot.a?ar(Math.round(100*tot.c/tot.a))+'٪':'-')+'</span></div><table class="st"><tr><th>الدرس</th><th>محاولات</th><th>صح</th><th>الدقة</th></tr>';
+ var o='<h1>الإحصائيات</h1><div class="hud"><span>أيام متتالية: '+ar(ST.streak)+'</span><span>الدقة الكلية: '+(tot.a?ar(Math.round(100*tot.c/tot.a))+'٪':'-')+'</span></div><table class="st"><tr><th>الدرس</th><th>محاولات</th><th>صح</th><th>الدقة</th></tr>';
  for(var b=1;b<=9;b++){if(!CHAPT[b])continue;var ts=CHAPT[b].t;
   for(var t=1;t<ts.length;t++){var r=rows[b*10+t]||{a:0,c:0};o+='<tr><td>'+CHAPT[b].n.split(": ")[0]+' | '+ts[t]+'</td><td>'+ar(r.a)+'</td><td>'+ar(r.c)+'</td><td>'+(r.a?ar(Math.round(100*r.c/r.a))+'٪':'-')+'</td></tr>'}}
  o+='</table><p>أخطاء لسه محتاجة مراجعة: '+ar(Object.keys(ST.mist).length)+'</p><button class="btn" id="hm">رجوع</button><button class="btn sec" id="rs">مسح كل التقدم</button>';
