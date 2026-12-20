@@ -2192,3 +2192,13 @@ Lesson 2 starts at printed 329.
 - تحقق: `node verify_c4t.mjs <url> live_c4t.png` → {bank:3022, emt:28, figs:27, flags:5, quiz:28}.
 - **اللي لسه (بدون push)**: جزء «أجب عما يأتي» ص ٥١٠ = PDF ٥١١ (سؤال ٢٩ نسبة XL مع غلق K، سؤال ٣٠ دينامو V) كبلوك ESS داخل نفس ملف الاختبار. الصفحة عند `lo/lq-511.jpg` / اعمل رندر 250 dpi من emt_q.pdf ص٥١١.
 - ملاحظة push: مفيش credentials جاهزة؛ اعمل PAT من config-c (sudo mode + vault «GitHub (dawai app)» password) وامسحه بعدين — تم في هذه الجولة واتمسح (tokens page نضيفة).
+
+## Chapter 5 — Lesson 1 (MCQ block) transcription state (14 Dec 12:15)
+- Block = printed 512–529 (PDF 513–530). Printed 529 starts «ثانيا: أسئلة المقال» (essays: blackbody Q1–Q6, then thermal/photoelectric Q7+); essays not started.
+- 89 printed MCQs (the book prints «1» twice: red/UV question on printed 512 and the lamp question on printed 513) + sub-parts = 103 app rows.
+- Transcription file: /downloads/emt_c5/L1c5.tsv — cols: n | printed | page | stem | opts (|-separated) | fig(0/1). 38 rows flagged with a figure.
+- Answer key: answer-book printed 142 (emt_c5/a143-143.png) carries the lesson-1 MCQ table, rows 1–25, numbering continuous from the red/UV question. Verified by content: 16→1/4, 17→300 K, 18→309.9 K, 21→IR, 23(2)→part (4), 23(3)→part (2), 24(1)→أ.
+- Answer-book numbering diverges from the question book after Q25 (edition mismatch). Printed 143–145 are the «الإجابات التفصيلية للأسئلة المشار إليها بالعلامة» numbered 70–98 but matching my Q35–Q88 by content (their 70=my Q35 eV=1000 V; 74=my Q63; 75=my Q76; 76=my Q67; 86=my Q79 h=6.624e-34; 87=my Q81 νc=3e15; 88=my Q84(1..3); 89=my Q82; 90=my Q87; 91=my Q85). Every worked answer matches my own computation.
+- Conflict to flag: Q29 (shape on the screen when the beam-deflection system is off) — book key ج = grid of dots, physics = single dot (د). Display book key + «راجعها مع المدرس».
+- Figures: crop5l1.py builds fig/qNNN.png from a box list in preview coords (891×1290) scaled to the hi PNG (3117×4513; page 513 is 2338×3385). First pass is misaligned on several pages (e.g. printed 514/515) — re-derive boxes from a coordinate grid overlaid on each hi page before trusting the crops.
+- Not built, not pushed: no data_c5_l1.js yet.
