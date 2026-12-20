@@ -1,9 +1,9 @@
-var C='masbah-phy-v524';
+var C='masbah-phy-v525';
 /* كل تطبيقات دوائي على نفس الـorigin، وCache Storage مشترك بينهم.
    فالكاش هنا متسمّى ببادئة خاصة (masbah-phy-) والمسح محصور في البادئة دي بس،
    عشان ما نمسحش أوفلاين تطبيق تاني (الأحياء، الكيمياء، دوائي، المصحف). */
 var P='masbah-phy-';
-var ASSETS=['./','index.html','data.js','index_meta.js','b1.js','bess.js','icon.svg','manifest.webmanifest'];
+var ASSETS=['./','index.html','data.js','index_meta.js','b1.js','bess.js','icon.svg','icon-192.png','icon-512.png','icon-512-maskable.png','apple-touch-icon.png','manifest.webmanifest'];
 self.addEventListener('install',function(e){self.skipWaiting();e.waitUntil(caches.open(C).then(function(c){
   return Promise.all(ASSETS.map(function(u){return c.add(new Request(u,{cache:'reload'})).catch(function(){})}));
 }))});
