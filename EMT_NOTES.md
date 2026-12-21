@@ -2202,3 +2202,11 @@ Lesson 2 starts at printed 329.
 - Conflict to flag: Q29 (shape on the screen when the beam-deflection system is off) — book key ج = grid of dots, physics = single dot (د). Display book key + «راجعها مع المدرس».
 - Figures: crop5l1.py builds fig/qNNN.png from a box list in preview coords (891×1290) scaled to the hi PNG (3117×4513; page 513 is 2338×3385). First pass is misaligned on several pages (e.g. printed 514/515) — re-derive boxes from a coordinate grid overlaid on each hi page before trusting the crops.
 - Not built, not pushed: no data_c5_l1.js yet.
+
+## الفصل الخامس — الدرس الأول (اختيار من متعدد) — BUILT, PUSHED 7b24503, LIVE-VERIFIED (sw v526)
+- 103 صف exam (bk:5, ch:1) من كتاب الامتحان ص ٥١٢–٥٢٩ (٨٨ سؤال مطبوع + أجزاء فرعية) + ٤٠ شكل WebP ≤800px q60 في `figs_c5_l1.js` (global F_C5L1).
+- البناء: `emt_c5/build_l1.py` (بيقرا L1c5.tsv + قاموس الإجابات والشرح جواه، ويطلّع data_c5_l1.js + figs_c5_l1.js).
+- الحقن في b5.js: الأشكال بعد سطر `__n0`، والصفوف قبل `]);` الأخير، مع تمديد META.gids['5'] بـ١٠٣ وtotal 3022→3125 وbyBk5 69→172 وlessons1 4→107.
+- المفتاح: جدول ص١٤٢ بيغطي ١–٢٥ بس وترقيمه من طبعة تانية (بيختلف بعد س٢٢: الكتاب عنده ٢٣ بثلاث أجزاء والإجابات عنده ٢٣ مفردة). الباقي محلول بالفيزياء؛ الحلول التفصيلية ص١٤٣–١٤٥ طابقت حسابي (٧٠، ٧٣، ٧٦، ٧٧، ٧٩، ٨٠، ٨١، ٨٤، ٨٨). صفر flags.
+- تحقق لايف: /tmp/count.mjs → {bank:505, emt:103, figs:40, flags:0, session:103}.
+- **اللي لسه**: أسئلة المقال ص ٥٢٩ (ثانيا: أسئلة المقال) → ESS، وبعدها الدرس الثاني من الفصل الخامس.
