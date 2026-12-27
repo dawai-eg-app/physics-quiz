@@ -18,7 +18,7 @@ button{font:inherit;cursor:pointer}.btn{background:#123f6d;color:#fff;border:0;b
 table.st{border-collapse:collapse;width:100%;background:#fff}table.st td,table.st th{border:1px solid #cfd8e3;padding:6px;font-size:16px}
 details{background:#fff;border:1px solid #cfd8e3;border-radius:10px;margin:8px 0;padding:8px 12px}summary{font-weight:bold;cursor:pointer}
 .ans{background:#eef6ee;border-radius:8px;padding:8px 12px;margin-top:8px}
-.paper{background:#fff;padding:14px}.paper .q{margin:14px 0;page-break-inside:avoid}.paper .fig{max-height:260px}
+.paper{background:#fff;padding:14px}.paper .q{margin:14px 0;page-break-inside:avoid}.paper .fig{max-height:260px}.figph{border:1px dashed #9ab;border-radius:8px;background:#f3f7fb;color:#567;font-size:15px;padding:18px;text-align:center;margin:8px 0}
 @media print{body{background:#fff;font-size:14px}.noprint{display:none}main{padding:0}.pb{page-break-before:always}}
 </style><script>var F_E3={},F_E4={};</script><script src="data.js"></script><script src="index_meta.js"></script></head><body><main id="app"></main>
 <script>
@@ -97,7 +97,7 @@ function pool(){return BANK.map(function(q,i){q.id=(q.gid!==undefined?q.gid:i);r
 function orderedPool(){var p=pool();return (F.bk===10||F.bk===9&&F.topic>=5)&&F.topic?p:shuffle(p)}
 function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
 function shufQ(q){if(q.bk===10||q.bk===9&&q.ch>=5)return q;var ix=q.opts.map(function(_,k){return k});ix=shuffle(ix);var o={};for(var k in q)o[k]=q[k];o.opts=ix.map(function(j){return q.opts[j]});o.ans=ix.indexOf(q.ans);return o}
-function qhtml(q){return '<div class="src">'+esc(q.src)+' | '+CHAPT[q.bk].n.split(": ")[0]+' | '+CHAPT[q.bk].t[q.ch]+'</div>'+(q.flag?'<div class="flag"><b>راجعها مع المدرس:</b> '+esc(q.flag)+'</div>':'')+'<div class="stem">'+MX(esc(q.stem))+'</div>'+(q.img?'<img class="fig" src="'+q.img+'" alt="">':'')}
+function qhtml(q){return '<div class="src">'+esc(q.src)+' | '+CHAPT[q.bk].n.split(": ")[0]+' | '+CHAPT[q.bk].t[q.ch]+'</div>'+(q.flag?'<div class="flag"><b>راجعها مع المدرس:</b> '+esc(q.flag)+'</div>':'')+'<div class="stem">'+MX(esc(q.stem))+'</div>'+FIGH(q.img)}
 function filters(){var o='';
  o+='<label>الفصل<select id="fbk"><option value="0"'+(F.bk==0?' selected':'')+'>كل الفصول</option>';
  var avail=META.byBk;
@@ -116,9 +116,23 @@ function chlist(){var a=Object.keys(META.byBk).map(Number).sort();if(a.length<=1
 var LOADED={},PEND={};
 function loadB(k){k=String(k);if(LOADED[k])return Promise.resolve();if(PEND[k])return PEND[k];
  PEND[k]=new Promise(function(res,rej){var sc=document.createElement("script");sc.src="b"+k+".js";
-  sc.onload=function(){LOADED[k]=1;try{resolveImgs()}catch(e){}res()};
+  sc.onload=function(){LOADED[k]=1;try{resolveImgs()}catch(e){}try{loadF(k)}catch(e){}res()};
   sc.onerror=function(){PEND[k]=null;rej(new Error("net"))};document.head.appendChild(sc)});
  return PEND[k]}
+var FIGK={7:1,8:1},FLD={},FLP={};
+function loadF(k){k=String(k);if(!FIGK[k])return Promise.resolve();if(FLD[k])return Promise.resolve();if(FLP[k])return FLP[k];
+ FLP[k]=new Promise(function(res){var sc=document.createElement("script");sc.src="f"+k+".js";
+  sc.onload=function(){FLD[k]=1;try{resolveImgs()}catch(e){}try{fillFigs()}catch(e){}res()};
+  sc.onerror=function(){FLP[k]=null;res()};document.head.appendChild(sc)});
+ return FLP[k]}
+function FIGH(src){if(!src)return '';var s=String(src);
+ if(s.indexOf('data:')===0)return '<img class="fig" src="'+s+'" alt="">';
+ var v=null;try{v=eval(s)}catch(e){}
+ if(typeof v==='string'&&v.indexOf('data:')===0)return '<img class="fig" src="'+v+'" alt="">';
+ return '<div class="figph" data-k="'+esc(s)+'">الصورة بتحمّل…</div>'}
+function fillFigs(){var ph=document.querySelectorAll('.figph');for(var i=0;i<ph.length;i++){
+ var k=ph[i].getAttribute('data-k'),v=null;try{v=eval(k)}catch(e){}
+ if(typeof v==='string'&&v.indexOf('data:')===0){var im=document.createElement('img');im.className='fig';im.src=v;im.alt='';ph[i].parentNode.replaceChild(im,ph[i])}}}
 function needBk(){return F.bk?loadB(F.bk):Promise.all(Object.keys(META.byBk).map(loadB))}
 function allLoaded(){return Object.keys(META.byBk).every(function(k){return LOADED[k]})}
 function busy(msg,cb){$("app").innerHTML='<h1>مصباح الفيزياء</h1><p>'+msg+'</p><div class="bar"><div style="width:70%"></div></div>';setTimeout(cb,30)}
@@ -191,13 +205,13 @@ function essays(){var ety={};ESS.forEach(function(e){ety[e.type]=1});
  function draw(){var bk=+$("eb").value,ty=$("et").value,ch=+$("ec").value;var h='';var n=0;
   ESS.forEach(function(e){if(bk&&e.bk!=bk)return;if(ch&&e.ch!=ch)return;if(ty&&e.type!=ty)return;n++;
    var oldMinistry=e.bk===10&&e.ch===11; var provenance='<div class="src">'+esc(e.src)+' | '+CHAPT[e.bk].n.split(": ")[0]+' | '+(CHAPT[e.bk].t[e.ch]||"")+'</div>';
-   h+='<details><summary>'+(oldMinistry?provenance:"")+ar(n)+'. '+MX(esc(e.q))+'</summary>'+(oldMinistry?"":provenance)+(e.flag?'<div class="flag"><b>راجعها مع المدرس:</b> '+esc(e.flag)+'</div>':'')+(e.img?'<img class="fig" src="'+e.img+'" alt="">':'')+'<div class="ans"><b>شرحنا:</b> '+MX(e.a)+'</div></details>'});
+   h+='<details><summary>'+(oldMinistry?provenance:"")+ar(n)+'. '+MX(esc(e.q))+'</summary>'+(oldMinistry?"":provenance)+(e.flag?'<div class="flag"><b>راجعها مع المدرس:</b> '+esc(e.flag)+'</div>':'')+FIGH(e.img)+'<div class="ans"><b>شرحنا:</b> '+MX(e.a)+'</div></details>'});
   $("elist").innerHTML=h||'<p>مفيش أسئلة بالاختيارات دي.</p>'}
  function chooseBook(){var bk=+$("eb").value;var groups=[...new Set(ESS.filter(function(e){return e.bk===bk && CHAPT[bk].t[e.ch]}).map(function(e){return e.ch}))].sort(function(a,b){return a-b});
  var modelGroups=bk===9||bk===10;$("ecl").hidden=!modelGroups;$("ec").innerHTML='<option value="">الكل</option>'+(modelGroups?groups.map(function(ch){return '<option value="'+ch+'">'+esc(CHAPT[bk].t[ch])+'</option>'}).join(''):'');draw()}
  $("eb").onchange=chooseBook;$("ec").onchange=draw;$("et").onchange=draw;$("hm").onclick=home;chooseBook()}
 function paper(list){list=list.map(shufQ);var o='<div class="noprint"><button class="btn" onclick="window.print()">طباعة</button><button class="btn sec" id="hm">رجوع</button><button class="btn sec" id="rr">امتحان جديد</button></div><div class="paper"><h1>امتحان فيزياء</h1><p>الاسم: ................ &nbsp; الدرجة: ........ / '+ar(list.length)+'</p>';
- list.forEach(function(q,i){o+='<div class="q"><b>'+ar(i+1)+'.</b> '+MX(esc(q.stem))+(q.img?'<img class="fig" src="'+q.img+'" alt="">':'')+'<div>'+q.opts.map(function(t,k){return lett(q,k)+') '+MX(esc(t))}).join(' &nbsp; ')+'</div></div>'});
+ list.forEach(function(q,i){o+='<div class="q"><b>'+ar(i+1)+'.</b> '+MX(esc(q.stem))+FIGH(q.img)+'<div>'+q.opts.map(function(t,k){return lett(q,k)+') '+MX(esc(t))}).join(' &nbsp; ')+'</div></div>'});
  o+='<div class="pb"><h2>ورقة الإجابات</h2><p>'+list.map(function(q,i){return ar(i+1)+'-'+lett(q,q.ans)}).join(' &nbsp; ')+'</p></div></div>';
  $("app").innerHTML=o;$("hm").onclick=home;$("rr").onclick=function(){paper(orderedPool().slice(0,F.n))}}
 function resolveImgs(){var R=function(o){if(o&&typeof o.img==="string"&&o.img.indexOf("data:")!==0){var v=null;try{v=eval(o.img)}catch(e){}if(typeof v==="string"&&v.indexOf("data:")===0)o.img=v}};BANK.forEach(R);ESS.forEach(R)}
