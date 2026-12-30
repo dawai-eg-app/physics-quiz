@@ -103,7 +103,7 @@ var TYPES=[["all","الكل"],["tf","صح وغلط"],["book","أسئلة الك�
 function tmatch(q,t){if(t=="all")return true;if(t=="tf")return q.kind=="tf";return q.type==t}
 var F={bk:1,topic:0,type:"all",figs:false,flag:"all",n:20,min:30};
 function pool(){return BANK.map(function(q,i){q.id=(q.gid!==undefined?q.gid:i);return q}).filter(function(q){
- if(F.bk&&q.bk!=F.bk)return false;if(F.topic&&q.ch!=F.topic)return false;if(!tmatch(q,F.type))return false;
+ if(q.hid)return false; if(F.bk&&q.bk!=F.bk)return false;if(F.topic&&q.ch!=F.topic)return false;if(!tmatch(q,F.type))return false;
  if(F.figs&&!q.img)return false;
  if(F.flag=="only"&&!q.flag)return false;if(F.flag=="no"&&q.flag)return false;return true})}
 function orderedPool(){var p=pool();return (F.bk===10||F.bk===9&&F.topic>=5)&&F.topic?p:shuffle(p)}
