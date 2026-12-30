@@ -159,6 +159,7 @@ function home(){
  o+='<div class="hud"><span>أيام متتالية: '+ar(ST.streak)+'</span><span>اليوم: '+ar(d.a)+' سؤال، '+ar(d.c)+' صح'+(d.a?' ('+ar(Math.round(100*d.c/d.a))+'٪)':'')+'</span></div>';
  o+=filters();
  o+='<p>الأسئلة المطابقة: <b>'+ar(p.length)+'</b></p>';
+ o+=(F.bk==4?'<div class="note">إجابات أسئلة الفصل الرابع محسوبة ولسه مااتراجعتش على المفتاح المطبوع — راجعها مع المدرس قبل ما تعتمد عليها.</div>':'');
  o+='<label>عدد الأسئلة<input type="number" id="fn" min="1" max="100" value="'+F.n+'"></label>';
  o+='<button class="btn" id="bp">تدريب</button><button class="btn sec" id="bm"'+(nm?'':' disabled')+'>أخطائي ('+ar(nm)+')</button>';
  o+='<label>مدة الامتحان التجريبي بالدقائق<input type="number" id="fm" min="5" max="180" value="'+F.min+'"></label>';
