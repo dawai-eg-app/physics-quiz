@@ -4,7 +4,7 @@
 const fs = require('fs'), vm = require('vm');
 
 // صفحات المقالي المدققة (تتحدث يدويًا بعد كل صفحة تخلص)
-const AUDITED = new Set([122]);
+const AUDITED = new Set([122,123]);
 
 const ar = s => String(s).replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d));
 const pg = r => { const m = /ص\s*([٠-٩]+)/.exec(r.src || ''); return m ? +ar(m[1]) : null; };
