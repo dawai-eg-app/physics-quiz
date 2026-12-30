@@ -28,7 +28,7 @@ var LET=["أ","ب","ج","د","هـ"];
 function lett(q,k){return q.kind=="tf"?(k==0?"✓":"✗"):LET[k]}
 var $=function(id){return document.getElementById(id)};
 function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;")}
-function whyBlock(t){t=String(t==null?"":t);if(!t)return "";return t.split(/<br\s*\/?>/i).map(function(l){l=l.trim();if(!l)return "";var ar=/[\u0600-\u06FF]/.test(l);return '<span style="display:block;line-height:1.5;margin:0;'+(ar?"direction:rtl;text-align:right":"direction:ltr;text-align:left")+'">'+l+"</span>"}).join("")}
+function whyBlock(t){t=String(t==null?"":t);if(!t)return "";var isl=function(x){return x.replace(/[^\u0600-\u06FF\u060C\u061B\u061F]+/g,function(m){var c=m.replace(/^\s+|\s+$/g,"");if(!c)return m;return m.replace(c,'<span dir="ltr" style="unicode-bidi:isolate;white-space:nowrap">'+c+"</span>")})};return t.split(/<br\s*\/?>/i).map(function(l){l=l.trim();if(!l)return "";var ar=/[\u0600-\u06FF]/.test(l);return '<span style="display:block;line-height:1.5;margin:0;'+(ar?"direction:rtl;text-align:right":"direction:ltr;text-align:left")+'">'+(ar?isl(l):l)+"</span>"}).join("")}
 function brk(s){return esc(s).replace(/&lt;(\/?)(br|p|b|i|u|sub|sup|small|span)(?=[\s\/>])((?:(?!>).)*?)>/gi,"<$1$2$3>")}
 function MX(s){if(s==null)return s;s=String(s);
  var ARX=/[\u0600-\u06FF\u0750-\u077F\uFB50-\uFDFF\uFE70-\uFEFF]/;
