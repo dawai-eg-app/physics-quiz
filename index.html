@@ -28,7 +28,7 @@ var LET=["أ","ب","ج","د","هـ"];
 function lett(q,k){return q.kind=="tf"?(k==0?"✓":"✗"):LET[k]}
 var $=function(id){return document.getElementById(id)};
 function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;")}
-function whyBlock(t){t=String(t==null?"":t);if(!t)return "";var lat=/[A-Za-z]/.test(t);return '<span style="display:block;line-height:1.5;margin:0;'+(lat?"direction:ltr;text-align:left":"direction:rtl;text-align:right")+'">'+t+"</span>"}
+function whyBlock(t){t=String(t==null?"":t);if(!t)return "";return t.split(/<br\s*\/?>/i).map(function(l){l=l.trim();if(!l)return "";var ar=/[\u0600-\u06FF]/.test(l);return '<span style="display:block;line-height:1.5;margin:0;'+(ar?"direction:rtl;text-align:right":"direction:ltr;text-align:left")+'">'+l+"</span>"}).join("")}
 function brk(s){return esc(s).replace(/&lt;(\/?)(br|p|b|i|u|sub|sup|small|span)(?=[\s\/>])((?:(?!>).)*?)>/gi,"<$1$2$3>")}
 function MX(s){if(s==null)return s;s=String(s);
  var ARX=/[\u0600-\u06FF\u0750-\u077F\uFB50-\uFDFF\uFE70-\uFEFF]/;
