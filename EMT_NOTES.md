@@ -4163,3 +4163,14 @@ BANK في الصفحة ٦٢١ صفًا، منها ٦١٩ للفصل الأول (
 - الأشكال: `F_C4L3.q487_23` (I مع f وقمة عند 60 Hz) · `q487_24` (منحنى الدائرتين ١ و٢) · `q487_25` (رسم I مع f + جدول الاختيارات «أكبر/أقل» في صورة واحدة) · `q487_26` (دائرة C وR وL ومصدر f = 50 Hz).
 - الدرس الثالث بلا مفتاح مطبوع ⇒ كل الإجابات محسوبة والـflag مكتوب عليها.
 - ملاحظة تحقق: بوابة المتصفح على اللايف لسه متعثرة بعد ص٤٨٦ (الـCDN edge اللي المتصفح بيقرأ منه بيرجع نسخة قديمة، وحقن b4.js مرة بيرجع BANK فاضي). التحقق من محتوى الملف نفسه (curl) سليم للصفحتين.
+
+## بوابة العرض المحلية (بديل المتصفح السحابي) — وصفة مجرّبة
+المشكلة: تحميل b4.js (13 ميجا) في المتصفح السحابي بيتعلّق أحيانًا (BANK يفضل صفر وreadyState على interactive).
+الحل المجرّب:
+1. نزّل من اللايف: index.html · index_meta.js · data.js · b4.js إلى /downloads/pq_live.
+2. اعمل /downloads/pq_mini فيه: index.html وindex_meta.js وdata.js (منسوخة)، وb4.js صغير مبني من صفوف الصفحة الجديدة + ثوابت صورها، **وأول سطر فيه**: `var F_C4L3=(typeof F_C4L3!=="undefined")?F_C4L3:{};` — من غيره ثوابت الصور بتفشل وبتظهر بلاسهولدر «الصورة تحتاج تحميل».
+3. index.html بيحمّل ملف الفصل ديناميكيًا عن طريق `loadB(k)` (مش src ثابت)، وبيحمّل data.js. لازم تنده `loadB(4)` بنفسك.
+4. شغّل: `google-chrome --headless=new --remote-debugging-port=PORT --disable-gpu --no-sandbox --allow-file-access-from-files --user-data-dir=/tmp/prof about:blank` (في نفس الـbash call، لأن العمليات الخلفية بتتقتل بعد نهاية النداء).
+5. سكربت node (Node 22 فيه WebSocket عالمي): اتصل على http://127.0.0.1:PORT/json، خد webSocketDebuggerUrl، Page.enable، Page.navigate على file:///downloads/pq_mini/index.html، استنى ثانية، نده `loadB(4)`، poll على BANK.length كل ثانية (وقت حقيقي مش virtual)، وبعدين `paper(BANK)` + `resolveImgs()` + `fillFigs()`، ثم Emulation.setDeviceMetricsOverride(width 1200) وPage.captureScreenshot(captureBeyondViewport). السكربت جاهز في /downloads/cdp.cjs.
+6. راجع الصورة: الصفوف + الأشكال + ورقة الإجابات (الحروف لازم تطابق الإجابات).
+النتيجة: بيفتح فورًا (ملف ٣٣٠ كيلو بدل ١٣ ميجا) — يعني التعليق في المتصفح السحابي سببه تحميل الملف الكبير من الشبكة، مش كود التطبيق.
