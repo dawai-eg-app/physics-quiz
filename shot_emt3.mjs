@@ -16,13 +16,13 @@ let ok=false;for(let i=0;i<150;i++){if(await ev('document.readyState==="complete
 console.log('bank size',await ev('BANK.length'));
 for(let k=0;k<frags.length;k++){
   const f=frags[k];
-  const r=await ev(`(()=>{const q=BANK.find(r=>r.type==='emt'&&r.stem.indexOf(${JSON.stringify(f)})>=0);if(!q)return 'MISS';F.min=60;start([q],'train');pick(S.list[0].ans);return {stem:q.stem.slice(0,60),ans:q.ans,opts:q.opts};})()`);
+  const r=await ev(`(()=>{const q=BANK.filter(Boolean).find(r=>r.type==='emt'&&r.stem.indexOf(${JSON.stringify(f)})>=0);if(!q)return 'MISS';F.min=60;start([q],'train');pick(S.list[0].ans);return {stem:q.stem.slice(0,60),ans:q.ans,opts:q.opts};})()`);
   if(r==='MISS'){console.log('MISS',k,f);continue;}
   await pause(700);
   console.log('HASLINE',await ev("document.body.innerText.indexOf('إجابة الكتاب الرسمية')>=0"));
   console.log('TAIL',JSON.stringify(await ev('document.body.innerText.slice(-260)')));
   await ev('window.scrollTo(0,0)');await pause(300);
-  const rect=await ev("(()=>{const el=document.querySelector('#fb')||document.body;const r=el.getBoundingClientRect();return {x:r.left+window.scrollX,y:r.top+window.scrollY,w:r.width,h:r.height};})()");
+  const rect={x:0,y:0,w:430,h:1000};
   const z=await call('Page.captureScreenshot',{format:'png',clip:{x:rect.x,y:rect.y,width:rect.w,height:rect.h,scale:2},captureBeyondViewport:true});
   fs.writeFileSync(prefix+'_'+(k+1)+'.png',Buffer.from(z.data,'base64'));
   console.log('shot',k+1,JSON.stringify(r),JSON.stringify(rect));
